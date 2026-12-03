@@ -1,0 +1,1 @@
+Az utazások saját lapra kerültek, így az Átváltás újra csak az átváltásról szól. Amíg egy utazás tart, az Átváltás lapon a + Hozzáadás továbbra is egy koppintással ment.

@@ -1,0 +1,1 @@
+Trips moved into its own tab, so Convert is back to just converting. While a trip is running, + Add on Convert still saves with one tap.
