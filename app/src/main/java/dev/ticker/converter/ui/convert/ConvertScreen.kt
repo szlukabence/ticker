@@ -49,19 +49,15 @@ import dev.ticker.converter.ui.components.ThemeButton
 import dev.ticker.converter.ui.theme.TickerColors
 import dev.ticker.converter.ui.theme.TickerIcons
 import dev.ticker.converter.ui.theme.tile
-import dev.ticker.converter.core.systemLocale
 import dev.ticker.converter.trips.Reason
 import dev.ticker.converter.ui.trips.SavedLine
 import dev.ticker.converter.ui.trips.TripAddButton
-import dev.ticker.converter.ui.trips.TripChip
-import dev.ticker.converter.ui.trips.TripEditorDialog
-import dev.ticker.converter.ui.trips.TripEditorViewModel
 import androidx.compose.ui.text.style.TextOverflow
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
 @Composable
-fun ConvertRoute(container: AppContainer, onOpenTrip: (String) -> Unit = {}) {
+fun ConvertRoute(container: AppContainer) {
     val vm: ConvertViewModel = viewModel {
         ConvertViewModel(
             container.rates, container.settings, container.catalog,
@@ -74,15 +70,13 @@ fun ConvertRoute(container: AppContainer, onOpenTrip: (String) -> Unit = {}) {
         onPauseOrDispose { vm.setVisible(false) }
     }
     val state by vm.state.collectAsStateWithLifecycle()
-    ConvertScreen(state, vm, container, onOpenTrip)
+    ConvertScreen(state, vm, container)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container: AppContainer, onOpenTrip: (String) -> Unit) {
+private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container: AppContainer) {
     var picking by remember { mutableStateOf(false) }
-    var tripEditorOpen by remember { mutableStateOf(false) }
-    var tripEditorSeq by remember { mutableStateOf(0) } // every open gets its own editor, so no old draft comes back
     var feeSheet by remember { mutableStateOf(false) }
     var about by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -111,9 +105,8 @@ private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container
             }
             if (!state.editing) {
                 if (state.trip != null && state.addBlocked != Reason.ZERO_AMOUNT) {
-                    TripAddButton(state.addBlocked, vm::onAddToTrip, Modifier.padding(end = 6.dp))
+                    TripAddButton(state.addBlocked, vm::onAddToTrip)
                 }
-                TripChip(state.trip, { tripEditorSeq += 1; tripEditorOpen = true }, { state.trip?.let { onOpenTrip(it.id) } })
             }
         }
         SavedLine(state.saved, vm::onUndoAdd, Modifier.padding(bottom = 4.dp))
@@ -172,12 +165,6 @@ private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container
     }
     if (about) {
         AboutScreen { about = false }
-    }
-    if (tripEditorOpen) {
-        val editor: TripEditorViewModel = viewModel(key = "trip-editor-$tripEditorSeq") {
-            TripEditorViewModel(container.trips, container.catalog, container.catalog.defaultFavorites(systemLocale()).first(), null)
-        }
-        TripEditorDialog(editor, container.catalog, onDismiss = { tripEditorOpen = false }, onDone = { tripEditorOpen = false })
     }
     if (feeSheet) {
         FeeSheet(state.feeBps, vm::onSetFee) { feeSheet = false }

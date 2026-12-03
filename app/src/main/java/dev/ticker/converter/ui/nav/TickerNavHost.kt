@@ -68,7 +68,7 @@ fun TickerNavHost(container: AppContainer, appDark: Boolean, activity: Component
                 bottomBar = { BottomBar(current, select) },
             ) { padding ->
                 NavHost(nav, startDestination = Tab.CONVERT.route, modifier = Modifier.padding(padding)) {
-                    composable(Tab.CONVERT.route) { ConvertRoute(container, onOpenTrip = { nav.navigate("trip/$it") }) }
+                    composable(Tab.CONVERT.route) { ConvertRoute(container) }
                     composable("trip/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
                         TripRoute(
                             container, back.arguments?.getString("id").orEmpty(),

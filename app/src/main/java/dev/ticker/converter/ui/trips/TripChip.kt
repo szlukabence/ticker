@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,18 +36,6 @@ import dev.ticker.converter.R
 import dev.ticker.converter.trips.Reason
 import dev.ticker.converter.ui.components.NeonPillButton
 import dev.ticker.converter.ui.theme.TickerColors
-
-/** `+ Trip` when no trip is running, `● NAME` while one is. Long names are cut with an ellipsis. */
-@Composable
-fun TripChip(trip: TripChipUi?, onNew: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    val label = if (trip == null) stringResource(R.string.trip_chip_new) else stringResource(R.string.trip_chip_active, trip.name)
-    val description = if (trip == null) stringResource(R.string.trip_chip_new_desc) else stringResource(R.string.trip_chip_open_desc, trip.name)
-    NeonPillButton(
-        label, if (trip == null) onNew else onOpen,
-        modifier.widthIn(max = 140.dp).semantics { contentDescription = description },
-        maxLines = 1, compact = true,
-    )
-}
 
 /** `+ Add`; disabled, with the reason as its description, when the entry can't be made. */
 @Composable

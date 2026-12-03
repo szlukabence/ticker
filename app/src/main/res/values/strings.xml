@@ -167,10 +167,6 @@
         <item quantity="other">%dd ago</item>
     </plurals>
 
-    <string name="trip_chip_new">+ Trip</string>
-    <string name="trip_chip_active">● %1$s</string>
-    <string name="trip_chip_new_desc">Start a trip</string>
-    <string name="trip_chip_open_desc">Open trip %1$s</string>
     <string name="trip_add">+ Add</string>
     <string name="trip_add_desc">Add this amount to the trip</string>
     <string name="trip_add_blocked_no_rates">Can\'t add yet: no exchange rates</string>
