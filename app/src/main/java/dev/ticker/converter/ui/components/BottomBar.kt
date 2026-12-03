@@ -33,11 +33,18 @@ import dev.ticker.converter.ui.theme.glow
 enum class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector) {
     CONVERT("convert", R.string.tab_convert, TickerIcons.Convert),
     CHARTS("charts", R.string.tab_charts, TickerIcons.Charts),
-    CAMERA("camera", R.string.tab_camera, TickerIcons.Camera);
+    CAMERA("camera", R.string.tab_camera, TickerIcons.Camera),
+    TRIPS("trips", R.string.tab_trips, TickerIcons.Trips);
 
     companion object {
         /** The tab a launch intent asks for; anything unknown (or missing) opens Convert. */
         fun fromLaunchExtra(value: String?): Tab = entries.firstOrNull { it.route == value } ?: CONVERT
+
+        /** The tab a navigation route belongs to; every Trips screen keeps the Trips tab lit. */
+        fun forRoute(route: String?): Tab = when (route) {
+            "trips", "trips/all", "trip/{id}" -> TRIPS
+            else -> entries.firstOrNull { it.route == route } ?: CONVERT
+        }
     }
 }
 

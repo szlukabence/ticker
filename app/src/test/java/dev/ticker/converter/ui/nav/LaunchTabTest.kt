@@ -14,6 +14,21 @@ class LaunchTabTest {
         assertEquals(Tab.CONVERT, Tab.fromLaunchExtra("convert"))
     }
 
+    @Test fun tripsExtraMaps() {
+        assertEquals(Tab.TRIPS, Tab.fromLaunchExtra("trips"))
+    }
+
+    @Test fun forRouteMapsTripsScreens() {
+        assertEquals(Tab.TRIPS, Tab.forRoute("trips"))
+        assertEquals(Tab.TRIPS, Tab.forRoute("trips/all"))
+        assertEquals(Tab.TRIPS, Tab.forRoute("trip/{id}"))
+        assertEquals(Tab.CHARTS, Tab.forRoute("charts"))
+        assertEquals(Tab.CAMERA, Tab.forRoute("camera"))
+        assertEquals(Tab.CONVERT, Tab.forRoute("convert"))
+        assertEquals(Tab.CONVERT, Tab.forRoute(null))
+        assertEquals(Tab.CONVERT, Tab.forRoute("bogus"))
+    }
+
     @Test fun unknownFallsBackToConvert() {
         assertEquals(Tab.CONVERT, Tab.fromLaunchExtra(null))
         assertEquals(Tab.CONVERT, Tab.fromLaunchExtra("bogus"))
@@ -26,9 +41,9 @@ class LaunchTabTest {
         val ns = "http://schemas.android.com/apk/res/android"
         val shortcuts = doc.getElementsByTagName("shortcut")
         val ids = (0 until shortcuts.length).map { (shortcuts.item(it) as org.w3c.dom.Element).getAttributeNS(ns, "shortcutId") }
-        assertEquals(listOf("scan", "charts"), ids)
+        assertEquals(listOf("scan", "charts", "trips"), ids)
         val extras = doc.getElementsByTagName("extra")
-        assertEquals(2, extras.length)
+        assertEquals(3, extras.length)
         for (i in 0 until extras.length) {
             val e = extras.item(i) as org.w3c.dom.Element
             assertEquals("dev.ticker.converter.TAB", e.getAttributeNS(ns, "name"))

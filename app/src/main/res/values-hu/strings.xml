@@ -228,4 +228,7 @@
         <item quantity="other">%d tétel</item>
     </plurals>
     <string name="entry_error_trip_gone">Ez az utazás már nem létezik</string>
+    <string name="tab_trips">Utazások</string>
+    <string name="shortcut_trips_short">Utazások</string>
+    <string name="shortcut_trips_long">Utazások megnyitása</string>
 </resources>

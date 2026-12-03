@@ -25,6 +25,7 @@ object TickerIcons {
         }.build()
 
     val Convert = icon("Convert", "M7 7h12l-3-3", "M17 17H5l3 3")
+    val Trips = icon("Trips", "M4 8h16v11H4z", "M9 8V5h6v3", "M4 13h16")
     val Charts = icon("Charts", "M4 19V5M4 19h16", "M7 15l4-4 3 3 5-6")
     val Camera = icon("Camera", "M4 8h3l2-3h6l2 3h3v11H4z", "M15.5 13a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0")
     val Edit = icon("Edit", "M4 20h4L19 9l-4-4L4 16z")

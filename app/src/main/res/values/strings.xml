@@ -259,4 +259,7 @@
         <item quantity="other">%d entries</item>
     </plurals>
     <string name="entry_error_trip_gone">This trip no longer exists</string>
+    <string name="tab_trips">Trips</string>
+    <string name="shortcut_trips_short">Trips</string>
+    <string name="shortcut_trips_long">Open your trips</string>
 </resources>
