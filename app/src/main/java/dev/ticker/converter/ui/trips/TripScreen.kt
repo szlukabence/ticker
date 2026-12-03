@@ -118,11 +118,11 @@ private fun TripScreen(state: TripUiState, vm: TripViewModel, container: AppCont
                     Text(stringResource(R.string.trip_ended), color = TickerColors.Dim, style = MaterialTheme.typography.labelSmall)
                 }
             }
-            NeonPillButton(stringResource(R.string.trip_add_entry), { newEntrySeq += 1; newEntryOpen = true }, icon = TickerIcons.Plus, maxLines = 1, compact = true)
+            NeonPillButton(stringResource(R.string.trip_add_entry), { newEntrySeq = EditorKeys.next(); newEntryOpen = true }, icon = TickerIcons.Plus, maxLines = 1, compact = true)
             Box {
                 NeonIconButton(TickerIcons.More, stringResource(R.string.trip_more), { menu = true }, tint = TickerColors.Text)
                 DropdownMenu(menu, { menu = false }, containerColor = TickerColors.Surface) {
-                    MenuItem(R.string.trip_menu_edit) { menu = false; editTripSeq += 1; editTrip = true }
+                    MenuItem(R.string.trip_menu_edit) { menu = false; editTripSeq = EditorKeys.next(); editTrip = true }
                     if (trip?.active == true) MenuItem(R.string.trip_menu_end) { menu = false; confirmEnd = true }
                     MenuItem(R.string.trip_menu_csv) {
                         menu = false
@@ -189,8 +189,9 @@ private fun TripScreen(state: TripUiState, vm: TripViewModel, container: AppCont
 private fun EditExistingEntry(container: AppContainer, tripId: String, id: String, onClose: () -> Unit) {
     var entry by remember(id) { mutableStateOf<Entry?>(null) }
     LaunchedEffect(id) { entry = container.trips.exportAll().entries.firstOrNull { it.id == id } }
+    val openKey = remember(id) { EditorKeys.next() }
     val e = entry ?: return
-    val editor: EntryEditorViewModel = viewModel(key = "entry-$id") {
+    val editor: EntryEditorViewModel = viewModel(key = "entry-$id-$openKey") {
         EntryEditorViewModel(container.trips, container.rates, container.settings, container.catalog, container.formatter, tripId, e, container.clock)
     }
     EntryEditorDialog(editor, container.catalog, onDismiss = onClose, onDone = onClose)

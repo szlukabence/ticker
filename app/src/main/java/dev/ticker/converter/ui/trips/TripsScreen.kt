@@ -98,7 +98,7 @@ fun TripsRoute(container: AppContainer, onBack: (() -> Unit)?, onOpenTrip: (Stri
             if (onBack != null) NeonIconButton(TickerIcons.Back, stringResource(R.string.trip_back), onBack, tint = TickerColors.Text)
             else Spacer(Modifier.width(4.dp))
             Text(stringResource(R.string.trips_title), Modifier.weight(1f).padding(horizontal = 4.dp), style = MaterialTheme.typography.headlineSmall)
-            NeonPillButton(stringResource(R.string.trips_start), { tripEditorSeq += 1; tripEditorOpen = true }, icon = TickerIcons.Plus, maxLines = 1, compact = true)
+            NeonPillButton(stringResource(R.string.trips_start), { tripEditorSeq = EditorKeys.next(); tripEditorOpen = true }, icon = TickerIcons.Plus, maxLines = 1, compact = true)
             Box {
                 NeonIconButton(TickerIcons.More, stringResource(R.string.trip_more), { menu = true }, tint = TickerColors.Text)
                 DropdownMenu(menu, { menu = false }, containerColor = TickerColors.Surface) {
