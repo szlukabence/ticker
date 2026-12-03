@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.ticker.converter.AppContainer
 import dev.ticker.converter.R
+import dev.ticker.converter.core.systemLocale
 import dev.ticker.converter.ui.components.NeonIconButton
 import dev.ticker.converter.ui.components.NeonPillButton
 import dev.ticker.converter.ui.text.resolve
@@ -55,7 +56,7 @@ import kotlinx.coroutines.withContext
 import java.time.ZoneId
 
 @Composable
-fun TripsRoute(container: AppContainer, onBack: () -> Unit, onOpenTrip: (String) -> Unit) {
+fun TripsRoute(container: AppContainer, onBack: (() -> Unit)?, onOpenTrip: (String) -> Unit) {
     val vm: TripsViewModel = viewModel {
         TripsViewModel(container.trips, container.catalog, container.formatter, container.clock, ZoneId.systemDefault())
     }
@@ -63,6 +64,8 @@ fun TripsRoute(container: AppContainer, onBack: () -> Unit, onOpenTrip: (String)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf(false) }
+    var tripEditorOpen by remember { mutableStateOf(false) }
+    var tripEditorSeq by remember { mutableStateOf(0) } // every open gets its own editor, so no old draft comes back
 
     // The content is rebuilt in the callback, so it survives the app being recreated while the picker is open.
     val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
@@ -92,8 +95,10 @@ fun TripsRoute(container: AppContainer, onBack: () -> Unit, onOpenTrip: (String)
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            NeonIconButton(TickerIcons.Back, stringResource(R.string.trip_back), onBack, tint = TickerColors.Text)
+            if (onBack != null) NeonIconButton(TickerIcons.Back, stringResource(R.string.trip_back), onBack, tint = TickerColors.Text)
+            else Spacer(Modifier.width(4.dp))
             Text(stringResource(R.string.trips_title), Modifier.weight(1f).padding(horizontal = 4.dp), style = MaterialTheme.typography.headlineSmall)
+            NeonPillButton(stringResource(R.string.trips_start), { tripEditorSeq += 1; tripEditorOpen = true }, icon = TickerIcons.Plus, maxLines = 1, compact = true)
             Box {
                 NeonIconButton(TickerIcons.More, stringResource(R.string.trip_more), { menu = true }, tint = TickerColors.Text)
                 DropdownMenu(menu, { menu = false }, containerColor = TickerColors.Surface) {
@@ -140,6 +145,13 @@ fun TripsRoute(container: AppContainer, onBack: () -> Unit, onOpenTrip: (String)
         state.message?.let {
             Text(it.resolve(), Modifier.fillMaxWidth().padding(14.dp), color = TickerColors.Accent, style = MaterialTheme.typography.labelMedium)
         }
+    }
+
+    if (tripEditorOpen) {
+        val editor: TripEditorViewModel = viewModel(key = "trip-editor-$tripEditorSeq") {
+            TripEditorViewModel(container.trips, container.catalog, container.catalog.defaultFavorites(systemLocale()).first(), null)
+        }
+        TripEditorDialog(editor, container.catalog, onDismiss = { tripEditorOpen = false }, onDone = { tripEditorOpen = false })
     }
 
     state.confirmDeleteName?.let { name ->

@@ -16,6 +16,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
 import dev.ticker.converter.ui.trips.TripRoute
 import dev.ticker.converter.ui.trips.TripsRoute
+import dev.ticker.converter.ui.trips.TripsTabRoute
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -38,8 +39,13 @@ data class LaunchRequest(val tab: Tab, val seq: Int)
 fun TickerNavHost(container: AppContainer, appDark: Boolean, activity: ComponentActivity, launchTab: LaunchRequest? = null) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
-    val current = Tab.entries.firstOrNull { it.route == entry?.destination?.route } ?: Tab.CONVERT
-    val select: (Tab) -> Unit = { tab ->
+    val current = Tab.forRoute(entry?.destination?.route)
+    val select: (Tab) -> Unit = select@{ tab ->
+        if (tab == current && tab == Tab.TRIPS) {
+            // Tapping Trips while a pushed Trips screen is open goes back to the tab root.
+            nav.popBackStack(Tab.TRIPS.route, inclusive = false)
+            return@select
+        }
         nav.navigate(tab.route) {
             popUpTo(nav.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
@@ -66,11 +72,17 @@ fun TickerNavHost(container: AppContainer, appDark: Boolean, activity: Component
                     composable("trip/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
                         TripRoute(
                             container, back.arguments?.getString("id").orEmpty(),
-                            onBack = { nav.popBackStack() }, onOpenTrips = { nav.navigate("trips") },
+                            onBack = { nav.popBackStack() }, onOpenTrips = { nav.navigate("trips/all") { launchSingleTop = true } },
                         )
                     }
-                    composable("trips") {
+                    composable("trips/all") {
                         TripsRoute(container, onBack = { nav.popBackStack() }, onOpenTrip = { nav.navigate("trip/$it") })
+                    }
+                    composable(Tab.TRIPS.route) {
+                        TripsTabRoute(
+                            container, onOpenTrip = { nav.navigate("trip/$it") },
+                            onOpenAll = { nav.navigate("trips/all") { launchSingleTop = true } },
+                        )
                     }
                     composable(Tab.CHARTS.route) { ChartsRoute(container) }
                     composable(Tab.CAMERA.route) { CameraRoute(container, onOpenConvert = { select(Tab.CONVERT) }) }

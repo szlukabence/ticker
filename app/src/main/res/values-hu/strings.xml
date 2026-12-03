@@ -231,4 +231,5 @@
     <string name="tab_trips">Utazások</string>
     <string name="shortcut_trips_short">Utazások</string>
     <string name="shortcut_trips_long">Utazások megnyitása</string>
+    <string name="trips_start">Utazás indítása</string>
 </resources>

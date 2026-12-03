@@ -262,4 +262,5 @@
     <string name="tab_trips">Trips</string>
     <string name="shortcut_trips_short">Trips</string>
     <string name="shortcut_trips_long">Open your trips</string>
+    <string name="trips_start">Start trip</string>
 </resources>

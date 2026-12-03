@@ -66,7 +66,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun TripRoute(container: AppContainer, tripId: String, onBack: () -> Unit, onOpenTrips: () -> Unit) {
+fun TripRoute(container: AppContainer, tripId: String, onBack: (() -> Unit)?, onOpenTrips: () -> Unit) {
     val vm: TripViewModel = viewModel(key = "trip-$tripId") {
         TripViewModel(container.trips, container.rates, container.settings, container.catalog, container.formatter, tripId, container.clock, ZoneId.systemDefault())
     }
@@ -75,7 +75,7 @@ fun TripRoute(container: AppContainer, tripId: String, onBack: () -> Unit, onOpe
 }
 
 @Composable
-private fun TripScreen(state: TripUiState, vm: TripViewModel, container: AppContainer, tripId: String, onBack: () -> Unit, onOpenTrips: () -> Unit) {
+private fun TripScreen(state: TripUiState, vm: TripViewModel, container: AppContainer, tripId: String, onBack: (() -> Unit)?, onOpenTrips: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf(false) }
@@ -110,7 +110,8 @@ private fun TripScreen(state: TripUiState, vm: TripViewModel, container: AppCont
     val dayFormat = remember(locale) { DateTimeFormatter.ofPattern("EEE d MMM", locale) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            NeonIconButton(TickerIcons.Back, stringResource(R.string.trip_back), onBack, tint = TickerColors.Text)
+            if (onBack != null) NeonIconButton(TickerIcons.Back, stringResource(R.string.trip_back), onBack, tint = TickerColors.Text)
+            else Spacer(Modifier.width(4.dp))
             Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
                 Text(trip?.name.orEmpty(), style = MaterialTheme.typography.headlineSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (trip != null && !trip.active) {
