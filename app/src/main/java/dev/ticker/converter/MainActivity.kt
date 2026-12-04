@@ -1,5 +1,6 @@
 package dev.ticker.converter
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -8,6 +9,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import dev.ticker.converter.core.AppLanguage
+import dev.ticker.converter.core.appLocale
 import dev.ticker.converter.ui.components.Tab
 import dev.ticker.converter.ui.nav.LaunchRequest
 import dev.ticker.converter.ui.nav.TickerNavHost
@@ -16,14 +19,25 @@ import dev.ticker.converter.ui.theme.rememberDarkTheme
 class MainActivity : ComponentActivity() {
     private var launch by mutableStateOf<LaunchRequest?>(null)
 
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Recreated in another language: ViewModels survive recreation and would keep text and currency
+        // names resolved in the old one, so drop them and let every screen build fresh ones.
+        val lang = savedInstanceState?.getString(KEY_LANG)
+        if (lang != null && lang != appLocale().toLanguageTag()) viewModelStore.clear()
         enableEdgeToEdge()
         if (savedInstanceState == null) request(intent)
         val container = (application as TickerApp).container
         setContent {
             TickerNavHost(container, appDark = rememberDarkTheme(container.settings), activity = this, launchTab = launch)
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_LANG, appLocale().toLanguageTag())
     }
 
     // launchMode=singleTop: a shortcut tapped while Ticker is open lands here instead of making a second copy.
@@ -41,5 +55,6 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_TAB = "dev.ticker.converter.TAB"
+        private const val KEY_LANG = "ticker.lang"
     }
 }

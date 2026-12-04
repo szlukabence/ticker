@@ -9,6 +9,9 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 import android.app.Application
+import android.content.Context
+import android.content.res.Configuration
+import dev.ticker.converter.core.AppLanguage
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -20,8 +23,11 @@ class TickerApp : Application() {
     lateinit var container: AppContainer
         private set
 
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(AppLanguage.wrap(base))
+
     override fun onCreate() {
         super.onCreate()
+        AppLanguage.init(this)
         container = AppContainer(this)
         // Keep home-screen widgets in step with the app: fee, favourites and fresh rates redraw them
         // (Glance sessions end shortly after an update, so live collection inside the widget isn't enough).
@@ -40,5 +46,11 @@ class TickerApp : Application() {
                 }
             }
         })
+    }
+
+    // A language change (in Settings or in Android's own settings) redraws the widget in the new language.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        container.appScope.launch { runCatching { TickerWidget().updateAll(this@TickerApp) } }
     }
 }

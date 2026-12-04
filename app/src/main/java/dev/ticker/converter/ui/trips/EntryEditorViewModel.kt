@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dev.ticker.converter.R
 import dev.ticker.converter.core.model.Currency
 import dev.ticker.converter.core.model.Payment
-import dev.ticker.converter.core.systemLocale
+import dev.ticker.converter.core.appLocale
 import dev.ticker.converter.core.math.AmountFormatter
 import dev.ticker.converter.data.catalog.CurrencyCatalog
 import dev.ticker.converter.data.local.SettingsRepository
@@ -172,7 +172,7 @@ class EntryEditorViewModel(
     }
 
     private fun rateFrom(e: Entry): UiText {
-        val time = DateTimeFormatter.ofPattern("d MMM HH:mm", systemLocale()).format(e.rateAt.atZone(zone))
+        val time = DateTimeFormatter.ofPattern("d MMM HH:mm", appLocale()).format(e.rateAt.atZone(zone))
         return when (e.rateSource) {
             RateOrigin.ECB -> UiText.Raw("ECB · $time")
             RateOrigin.FAWAZ -> UiText.Raw("Fawaz · $time")

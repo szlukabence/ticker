@@ -3,6 +3,7 @@ package dev.ticker.converter.ui.trips
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.ticker.converter.R
+import dev.ticker.converter.core.appLocale
 import dev.ticker.converter.core.math.AmountFormatter
 import dev.ticker.converter.data.catalog.CurrencyCatalog
 import dev.ticker.converter.trips.Trip
@@ -19,7 +20,6 @@ import kotlinx.coroutines.launch
 import java.time.Clock
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 data class TripRowUi(val id: String, val name: String, val datesText: String, val totalText: String, val active: Boolean)
 
@@ -96,7 +96,7 @@ class TripsViewModel(
     }
 
     private fun row(t: Trip, total: java.math.BigDecimal): TripRowUi {
-        val fmt = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault())
+        val fmt = DateTimeFormatter.ofPattern("d MMM yyyy", appLocale())
         val start = fmt.format(t.startedAt.atZone(zone))
         val dates = t.endedAt?.let { "$start – ${fmt.format(it.atZone(zone))}" } ?: start
         val home = catalog.get(t.homeCode)

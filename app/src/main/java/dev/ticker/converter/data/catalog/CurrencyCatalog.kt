@@ -5,6 +5,7 @@ import dev.ticker.converter.core.model.Currency
 import dev.ticker.converter.core.model.CurrencyKind
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import dev.ticker.converter.core.appLocale
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
@@ -94,7 +95,11 @@ class CurrencyCatalog(
             val fiat = json.decodeFromString<List<FiatJson>>(fiatText)
                 .map { Currency(it.code, it.name, CurrencyKind.FIAT, it.flag, it.decimals) }
             val names = json.decodeFromString<Map<String, String>>(cryptoText)
-            return CurrencyCatalog(fiat, names, localizedLanguages = setOf("hu")).also { it.registerCryptos(listOf("BTC", "ETH")) }
+            return CurrencyCatalog(
+                fiat, names,
+                localizedLanguages = setOf("hu", "de", "fr", "es", "it", "pt"),
+                locale = ::appLocale,
+            ).also { it.registerCryptos(listOf("BTC", "ETH")) }
         }
     }
 }

@@ -60,10 +60,10 @@ class CurrencyCatalogTest {
         assertEquals(listOf("USD", "EUR", "GBP", "BTC", "ETH"), catalog().defaultFavorites(Locale.US))
     }
 
-    private fun localized(tag: () -> Locale) = CurrencyCatalog(
+    private fun localized(languages: Set<String> = setOf("hu"), tag: () -> Locale) = CurrencyCatalog(
         fiat = listOf(fiat("USD", "US Dollar"), fiat("EUR", "Euro"), fiat("HUF", "Hungarian Forint"), fiat("ZZZ", "Made Up")),
         cryptoNames = mapOf("BTC" to "Bitcoin"),
-        localizedLanguages = setOf("hu"),
+        localizedLanguages = languages,
         locale = tag,
     )
 
@@ -100,5 +100,16 @@ class CurrencyCatalogTest {
     @Test fun formatterStillFollowsRegion() {
         val f = AmountFormatter.forLocale(Locale.forLanguageTag("hu-HU"))
         assertTrue(f.format(java.math.BigDecimal("1234.5"), Currency("HUF", "Forint", CurrencyKind.FIAT, "🇭🇺", 2)).contains(","))
+    }
+
+    @Test fun germanNamesWhenLanguageIsGerman() {
+        val c = localized(setOf("hu", "de", "fr", "es", "it", "pt")) { Locale.forLanguageTag("de-DE") }
+        assertTrue(c.get("USD")!!.name, "dollar" in c.get("USD")!!.name.lowercase())
+        assertNotEquals("US Dollar", c.get("USD")!!.name)
+    }
+
+    @Test fun brazilianPortugueseCountsAsPt() {
+        val c = localized(setOf("pt")) { Locale.forLanguageTag("pt-BR") }
+        assertNotEquals("US Dollar", c.get("USD")!!.name)
     }
 }
