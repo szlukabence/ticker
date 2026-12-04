@@ -82,7 +82,8 @@ object AppLanguage {
     fun wrap(base: Context): Context {
         if (platform) return base
         val tag = load(base) ?: return base
-        val config = Configuration(base.resources.configuration)
+        // Only the locale: copying the whole configuration would freeze day/night, font scale and density.
+        val config = Configuration()
         config.setLocales(LocaleList(textLocale(tag, Locale.getDefault())))
         return base.createConfigurationContext(config)
     }
@@ -96,3 +97,19 @@ object AppLanguage {
 }
 
 fun appLocale(): Locale = AppLanguage.locale()
+
+/**
+ * Remembers the language a screen was built in. Android saves the activity's state only after a language
+ * change has taken effect, so the saved value must be this one, not the language at save time.
+ */
+class LanguageStamp(private val current: () -> String) {
+    private var built: String = ""
+
+    /** True when the activity was recreated in a different language than its saved state was built in. */
+    fun onCreate(saved: String?): Boolean {
+        built = current()
+        return saved != null && saved != built
+    }
+
+    fun toSave(): String = built
+}

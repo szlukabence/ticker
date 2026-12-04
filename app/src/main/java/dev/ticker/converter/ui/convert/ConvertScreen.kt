@@ -82,8 +82,11 @@ private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container
     var settings by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.convert_title), style = MaterialTheme.typography.headlineSmall)
-            Spacer(Modifier.weight(1f))
+            // The title gives way first (ellipsis), so the gear, the only way into Settings, never gets squeezed out.
+            Text(
+                stringResource(R.string.convert_title), Modifier.weight(1f),
+                style = MaterialTheme.typography.headlineSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
             if (state.editing) {
                 NeonPillButton(stringResource(R.string.convert_done), vm::onToggleEdit, Modifier.padding(end = 4.dp))
             } else {
