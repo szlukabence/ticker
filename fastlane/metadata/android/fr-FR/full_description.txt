@@ -1,0 +1,41 @@
+Ticker est un convertisseur de devises gratuit, sans publicité, sans compte et sans pistage.
+
+<b>Convertir</b>
+<ul>
+<li>Une liste de vos devises favorites façon calculatrice : saisissez un montant, voyez tous les autres.</li>
+<li>Plus de 300 devises et cryptomonnaies.</li>
+<li>Des taux frais à chaque ouverture de l'application, et les derniers taux restent disponibles hors ligne.</li>
+<li>Frais de carte en option, pour voir à peu près ce que votre banque facturera.</li>
+</ul>
+
+<b>Graphiques</b>
+<ul>
+<li>Historique quotidien pour toute paire, d'une semaine jusqu'à tout l'historique de la BCE pour les principales devises.</li>
+</ul>
+
+<b>Caméra</b>
+<ul>
+<li>Visez une étiquette de prix avec la caméra pour voir sa conversion en direct.</li>
+<li>Le mode ticket lit chaque ligne d'un ticket de caisse et convertit le total.</li>
+<li>La reconnaissance de texte se fait sur le téléphone. Les photos ne sont jamais enregistrées ni envoyées.</li>
+</ul>
+
+<b>Voyages</b>
+<ul>
+<li>Démarrez un voyage, puis enregistrez-y une conversion ou le total d'un ticket d'un seul geste.</li>
+<li>Voyez le total dans votre devise de référence, la moyenne par jour et ce qui reste d'un budget facultatif.</li>
+<li>Corrigez une entrée avec ce que votre banque a réellement débité.</li>
+<li>Exportez un voyage en CSV, et sauvegardez ou restaurez tous les voyages dans un fichier. Tout reste sur votre téléphone.</li>
+</ul>
+
+<b>Partout ailleurs</b>
+<ul>
+<li>Sélectionnez un prix dans n'importe quelle application et choisissez « Convertir » dans le menu du texte.</li>
+<li>Un widget d'écran d'accueil avec vos taux favoris.</li>
+<li>Une vignette de réglages rapides pour ouvrir Ticker, et des raccourcis par appui long pour Scanner un prix, Graphiques et Voyages.</li>
+<li>Thèmes clair et sombre ; suit le réglage du téléphone sauf si vous en choisissez un.</li>
+<li>Disponible en anglais, hongrois, allemand, français, espagnol, italien et portugais du Brésil ; choisissez la langue dans les Paramètres.</li>
+</ul>
+
+<b>D'où viennent les taux</b>
+Les principales devises utilisent les taux de référence quotidiens de la Banque centrale européenne (via frankfurter.dev). Les autres devises et les cryptos viennent de l'API de devises fawazahmed0, dans le domaine public. Les taux sont donnés à titre indicatif ; ce ne sont pas ceux que votre banque ou un bureau de change vous accordera.

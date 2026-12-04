@@ -1,0 +1,1 @@
+Conversor de moedas e cripto, com leitura pela câmera e de recibos.

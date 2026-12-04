@@ -1,0 +1,1 @@
+Settings page: pick Ticker's language right in the app, switch between light and dark, and find About. New languages: German, French, Spanish, Italian and Brazilian Portuguese.

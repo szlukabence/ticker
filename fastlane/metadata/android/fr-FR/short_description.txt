@@ -1,0 +1,1 @@
+Convertisseur de devises et cryptos, avec lecture par caméra et de tickets.

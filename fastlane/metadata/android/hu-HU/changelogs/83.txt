@@ -1,0 +1,1 @@
+Beállítások oldal: a Ticker nyelve közvetlenül az appban választható, itt váltható a világos és sötét téma, és itt található a Névjegy. Új nyelvek: német, francia, spanyol, olasz és brazíliai portugál.

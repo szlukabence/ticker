@@ -1,0 +1,41 @@
+Ticker es un conversor de monedas gratuito, sin anuncios, sin cuenta y sin rastreo.
+
+<b>Convertir</b>
+<ul>
+<li>Una lista de tus monedas favoritas al estilo calculadora: escribe en una y ve todas las demás.</li>
+<li>Más de 300 monedas fiat y criptomonedas.</li>
+<li>Tipos actualizados cada vez que abres la app, y los últimos tipos siguen disponibles sin conexión.</li>
+<li>Comisión de tarjeta opcional, para ver aproximadamente lo que te cobrará tu banco.</li>
+</ul>
+
+<b>Gráficos</b>
+<ul>
+<li>Historial diario de cualquier par, desde una semana hasta todo el registro del BCE para las monedas principales.</li>
+</ul>
+
+<b>Cámara</b>
+<ul>
+<li>Apunta la cámara a una etiqueta de precio para verlo convertido al momento.</li>
+<li>El modo ticket lee cada línea de un ticket y convierte el total.</li>
+<li>El reconocimiento de texto se hace en el teléfono. Las fotos nunca se guardan ni se suben.</li>
+</ul>
+
+<b>Viajes</b>
+<ul>
+<li>Empieza un viaje y guarda en él una conversión o el total de un ticket con un toque.</li>
+<li>Ve el total en tu moneda local, la media diaria y lo que queda de un presupuesto opcional.</li>
+<li>Corrige una entrada con lo que tu banco cobró de verdad.</li>
+<li>Exporta un viaje como CSV, y haz copia de seguridad o restaura todos los viajes en un archivo. Todo se queda en tu teléfono.</li>
+</ul>
+
+<b>En todas partes</b>
+<ul>
+<li>Selecciona un precio en cualquier app y elige «Convertir» en el menú de texto.</li>
+<li>Un widget de pantalla de inicio con tus tipos favoritos.</li>
+<li>Un icono de ajustes rápidos para abrir Ticker, y accesos directos con pulsación larga para Escanear precio, Gráficos y Viajes.</li>
+<li>Temas claro y oscuro; sigue el ajuste del teléfono salvo que elijas uno.</li>
+<li>Disponible en inglés, húngaro, alemán, francés, español, italiano y portugués de Brasil; elige el idioma en Ajustes.</li>
+</ul>
+
+<b>De dónde salen los tipos</b>
+Las monedas principales usan los tipos de referencia diarios del Banco Central Europeo (a través de frankfurter.dev). Las demás monedas y las criptos vienen de la API de divisas de fawazahmed0, de dominio público. Los tipos son solo informativos, no los que te dará tu banco o una casa de cambio.

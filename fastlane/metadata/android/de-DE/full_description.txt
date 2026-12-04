@@ -1,0 +1,41 @@
+Ticker ist ein kostenloser Währungsrechner ohne Werbung, ohne Konto und ohne Tracking.
+
+<b>Umrechnen</b>
+<ul>
+<li>Eine Liste deiner Lieblingswährungen wie ein Taschenrechner: Gib einen Betrag ein und sieh alle anderen.</li>
+<li>Über 300 Fiat- und Kryptowährungen.</li>
+<li>Frische Kurse bei jedem Öffnen der App, und die letzten Kurse bleiben offline verfügbar.</li>
+<li>Optionale Kartengebühr, damit du ungefähr siehst, was deine Bank berechnet.</li>
+</ul>
+
+<b>Charts</b>
+<ul>
+<li>Tagesverlauf für jedes Paar, von einer Woche bis zur vollen EZB-Historie für die wichtigsten Währungen.</li>
+</ul>
+
+<b>Kamera</b>
+<ul>
+<li>Richte die Kamera auf ein Preisschild und sieh den Preis live umgerechnet.</li>
+<li>Der Belegmodus liest jede Zeile eines Belegs und rechnet die Summe um.</li>
+<li>Die Texterkennung läuft auf dem Handy. Fotos werden nie gespeichert oder hochgeladen.</li>
+</ul>
+
+<b>Reisen</b>
+<ul>
+<li>Starte eine Reise und speichere eine Umrechnung oder eine Belegsumme mit einem Tipp darin.</li>
+<li>Sieh die Summe in deiner Heimatwährung, den Tagesdurchschnitt und den Rest eines optionalen Budgets.</li>
+<li>Korrigiere einen Eintrag mit dem Betrag, den deine Bank tatsächlich belastet hat.</li>
+<li>Exportiere eine Reise als CSV und sichere oder stelle alle Reisen als Datei wieder her. Alles bleibt auf deinem Handy.</li>
+</ul>
+
+<b>Überall sonst</b>
+<ul>
+<li>Markiere einen Preis in einer beliebigen App und wähle „Umrechnen“ im Textmenü.</li>
+<li>Ein Startbildschirm-Widget mit deinen Lieblingskursen.</li>
+<li>Eine Schnelleinstellungen-Kachel zum Öffnen von Ticker und Verknüpfungen per langem Drücken für Preis scannen, Charts und Reisen.</li>
+<li>Helles und dunkles Design; folgt der Einstellung deines Handys, wenn du keines auswählst.</li>
+<li>Auf Englisch, Ungarisch, Deutsch, Französisch, Spanisch, Italienisch und brasilianischem Portugiesisch; die Sprache wählst du in den Einstellungen.</li>
+</ul>
+
+<b>Woher die Kurse kommen</b>
+Die wichtigsten Währungen nutzen die täglichen Referenzkurse der Europäischen Zentralbank (über frankfurter.dev). Andere Währungen und Krypto kommen aus der gemeinfreien Währungs-API von fawazahmed0. Die Kurse dienen nur zur Information; es sind nicht die Kurse, die dir deine Bank oder Wechselstube gibt.

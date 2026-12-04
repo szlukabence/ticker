@@ -1,0 +1,1 @@
+Währungsrechner für Fiat und Krypto, mit Kamera und Belegerkennung.

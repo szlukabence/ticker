@@ -1,0 +1,41 @@
+O Ticker é um conversor de moedas gratuito, sem anúncios, sem conta e sem rastreamento.
+
+<b>Converter</b>
+<ul>
+<li>Uma lista das suas moedas favoritas no estilo calculadora: digite em uma e veja todas as outras.</li>
+<li>Mais de 300 moedas fiduciárias e criptomoedas.</li>
+<li>Cotações novas sempre que você abre o app, e as últimas cotações continuam disponíveis offline.</li>
+<li>Taxa do cartão opcional, para ver mais ou menos quanto o seu banco vai cobrar.</li>
+</ul>
+
+<b>Gráficos</b>
+<ul>
+<li>Histórico diário de qualquer par, de uma semana até todo o registro do BCE para as principais moedas.</li>
+</ul>
+
+<b>Câmera</b>
+<ul>
+<li>Aponte a câmera para uma etiqueta de preço e veja o valor convertido na hora.</li>
+<li>O modo recibo lê cada linha de um recibo e converte o total.</li>
+<li>O reconhecimento de texto roda no celular. As fotos nunca são salvas nem enviadas.</li>
+</ul>
+
+<b>Viagens</b>
+<ul>
+<li>Inicie uma viagem e salve nela uma conversão ou o total de um recibo com um toque.</li>
+<li>Veja o total na sua moeda de casa, a média diária e quanto resta de um orçamento opcional.</li>
+<li>Corrija um lançamento com o que o seu banco realmente cobrou.</li>
+<li>Exporte uma viagem em CSV, e faça backup ou restaure todas as viagens em um arquivo. Tudo fica no seu celular.</li>
+</ul>
+
+<b>Em todo lugar</b>
+<ul>
+<li>Selecione um preço em qualquer app e escolha "Converter" no menu de texto.</li>
+<li>Um widget de tela inicial com suas cotações favoritas.</li>
+<li>Um bloco de configurações rápidas para abrir o Ticker, e atalhos com toque longo para Escanear preço, Gráficos e Viagens.</li>
+<li>Temas claro e escuro; segue a configuração do celular, a menos que você escolha um.</li>
+<li>Disponível em inglês, húngaro, alemão, francês, espanhol, italiano e português do Brasil; escolha o idioma nas Configurações.</li>
+</ul>
+
+<b>De onde vêm as cotações</b>
+As principais moedas usam as taxas de referência diárias do Banco Central Europeu (via frankfurter.dev). As outras moedas e as cripto vêm da API de moedas fawazahmed0, de domínio público. As cotações são só informativas, não as que o seu banco ou uma casa de câmbio vai te dar.

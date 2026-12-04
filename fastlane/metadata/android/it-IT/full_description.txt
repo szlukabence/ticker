@@ -1,0 +1,41 @@
+Ticker è un convertitore di valute gratuito, senza pubblicità, senza account e senza tracciamento.
+
+<b>Converti</b>
+<ul>
+<li>Un elenco delle tue valute preferite in stile calcolatrice: scrivi in una e vedi tutte le altre.</li>
+<li>Oltre 300 valute fiat e criptovalute.</li>
+<li>Cambi aggiornati ogni volta che apri l'app, e gli ultimi cambi restano disponibili offline.</li>
+<li>Commissione della carta facoltativa, per vedere più o meno quanto ti addebiterà la banca.</li>
+</ul>
+
+<b>Grafici</b>
+<ul>
+<li>Storico giornaliero per qualsiasi coppia, da una settimana fino all'intero archivio BCE per le valute principali.</li>
+</ul>
+
+<b>Fotocamera</b>
+<ul>
+<li>Punta la fotocamera su un cartellino per vedere il prezzo convertito in diretta.</li>
+<li>La modalità scontrino legge ogni riga di uno scontrino e converte il totale.</li>
+<li>Il riconoscimento del testo avviene sul telefono. Le foto non vengono mai salvate né caricate.</li>
+</ul>
+
+<b>Viaggi</b>
+<ul>
+<li>Inizia un viaggio, poi salvaci una conversione o il totale di uno scontrino con un tocco.</li>
+<li>Vedi il totale nella tua valuta di casa, la media giornaliera e quanto resta di un budget facoltativo.</li>
+<li>Correggi una voce con quanto ha addebitato davvero la tua banca.</li>
+<li>Esporta un viaggio in CSV, e fai il backup o il ripristino di tutti i viaggi in un file. Tutto resta sul tuo telefono.</li>
+</ul>
+
+<b>Ovunque</b>
+<ul>
+<li>Seleziona un prezzo in qualsiasi app e scegli «Converti» dal menu del testo.</li>
+<li>Un widget per la schermata Home con i tuoi cambi preferiti.</li>
+<li>Un riquadro delle impostazioni rapide per aprire Ticker, e scorciatoie con pressione prolungata per Scansiona prezzo, Grafici e Viaggi.</li>
+<li>Tema chiaro e scuro; segue l'impostazione del telefono se non ne scegli uno.</li>
+<li>Disponibile in inglese, ungherese, tedesco, francese, spagnolo, italiano e portoghese brasiliano; scegli la lingua nelle Impostazioni.</li>
+</ul>
+
+<b>Da dove vengono i cambi</b>
+Le valute principali usano i tassi di riferimento giornalieri della Banca centrale europea (tramite frankfurter.dev). Le altre valute e le cripto vengono dall'API di valute di fawazahmed0, di pubblico dominio. I cambi sono solo indicativi, non quelli che ti darà la tua banca o un cambiavalute.
