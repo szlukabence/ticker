@@ -94,7 +94,7 @@ class HistoryRepository(
     }
 
     private suspend fun fetch(code: String, kind: Kind, range: ChartRange, now: Instant): List<PricePoint> {
-        val today = LocalDate.ofInstant(now, ZoneOffset.UTC)
+        val today = now.atOffset(ZoneOffset.UTC).toLocalDate() // LocalDate.ofInstant needs API 34
         return when (kind) {
             Kind.ECB -> {
                 val start = if (range == ChartRange.MAX) ECB_MAX_START else today.minusDays(span(range).toDays())
