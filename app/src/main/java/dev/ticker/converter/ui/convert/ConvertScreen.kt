@@ -3,7 +3,7 @@ package dev.ticker.converter.ui.convert
 import dev.ticker.converter.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.clickable
-import dev.ticker.converter.ui.about.AboutScreen
+import dev.ticker.converter.ui.settings.SettingsScreen
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,7 +46,6 @@ import dev.ticker.converter.ui.components.FeeChip
 import dev.ticker.converter.ui.components.FeeSheet
 import dev.ticker.converter.ui.components.NeonIconButton
 import dev.ticker.converter.ui.components.NeonPillButton
-import dev.ticker.converter.ui.components.ThemeButton
 import dev.ticker.converter.ui.theme.TickerColors
 import dev.ticker.converter.ui.theme.TickerIcons
 import dev.ticker.converter.ui.theme.tile
@@ -78,7 +78,8 @@ fun ConvertRoute(container: AppContainer) {
 private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container: AppContainer) {
     var picking by remember { mutableStateOf(false) }
     var feeSheet by remember { mutableStateOf(false) }
-    var about by remember { mutableStateOf(false) }
+    // Saveable: Settings is still open after a language change recreates the activity.
+    var settings by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.convert_title), style = MaterialTheme.typography.headlineSmall)
@@ -89,8 +90,7 @@ private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container
                 FeeChip(state.feeOn, state.feeBps, vm::onToggleFee, { feeSheet = true }, Modifier.padding(end = 4.dp))
                 NeonIconButton(TickerIcons.Edit, stringResource(R.string.convert_edit), vm::onToggleEdit)
                 NeonIconButton(TickerIcons.Refresh, stringResource(R.string.convert_refresh), vm::onRefresh)
-                ThemeButton(state.theme, vm::onTheme)
-                NeonIconButton(TickerIcons.Info, stringResource(R.string.convert_about), { about = true })
+                NeonIconButton(TickerIcons.Settings, stringResource(R.string.settings_open), { settings = true })
             }
         }
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -163,8 +163,8 @@ private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container
             Keypad(state.decimalLabel, vm::onKey)
         }
     }
-    if (about) {
-        AboutScreen { about = false }
+    if (settings) {
+        SettingsScreen(state.theme, vm::onTheme) { settings = false }
     }
     if (feeSheet) {
         FeeSheet(state.feeBps, vm::onSetFee) { feeSheet = false }

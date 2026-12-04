@@ -54,6 +54,11 @@ object TickerIcons {
     val Auto = icon("Auto", "M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0", "M12 4a8 8 0 0 1 0 16z")
     val Back = icon("Back", "M15 5l-7 7 7 7", stroke = 2f)
     val More = icon("More", "M12 5h.01M12 12h.01M12 19h.01", stroke = 3f)
+    val Settings = icon(
+        "Settings", "M18.5 12a6.5 6.5 0 1 1-13 0a6.5 6.5 0 1 1 13 0", "M14.5 12a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0",
+        "M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1",
+        stroke = 2.25f,
+    )
     val Check = icon("Check", "M5 12.5l4.5 4.5L19 7.5", stroke = 2f)
     val Play = icon("Play", "M8 5l11 7-11 7z", filled = true)
 }

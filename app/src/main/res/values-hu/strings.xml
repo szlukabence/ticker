@@ -39,14 +39,12 @@
     <string name="theme_system">Rendszer</string>
     <string name="theme_light">Világos</string>
     <string name="theme_dark">Sötét</string>
-    <string name="theme_button">Téma: %1$s</string>
     <string name="row_drag">%1$s átrendezése húzással</string>
     <string name="row_remove">%1$s eltávolítása</string>
     <string name="convert_title">ÁTVÁLTÁS</string>
     <string name="convert_done">KÉSZ</string>
     <string name="convert_edit">Kedvencek szerkesztése</string>
     <string name="convert_refresh">Árfolyamok frissítése</string>
-    <string name="convert_about">A Tickerről</string>
     <string name="convert_add">Pénznem hozzáadása</string>
     <string name="convert_no_internet">Az árfolyamok betöltéséhez internetkapcsolat kell</string>
     <string name="widget_open_ticker">Nyisd meg a Tickert</string>
@@ -66,7 +64,15 @@
     <string name="selection_change">Pénznem módosítása</string>
     <string name="selection_no_amount">Nincs összeg a kijelölt szövegben</string>
     <string name="selection_open">TICKER MEGNYITÁSA</string>
+    <!-- Settings -->
+    <string name="settings_title">BEÁLLÍTÁSOK</string>
+    <string name="settings_open">Beállítások</string>
+    <string name="settings_language">NYELV</string>
+    <string name="settings_language_system">Rendszer szerint</string>
+    <string name="settings_appearance">MEGJELENÉS</string>
+    <string name="settings_about">A Tickerről</string>
     <string name="about_title">NÉVJEGY</string>
+    <string name="about_translations">A német, francia, spanyol, olasz és portugál szövegek gépi fordítással készültek. A javításokat szívesen fogadjuk a GitHubon.</string>
     <string name="about_licence">LICENC</string>
     <string name="about_back">Vissza a Névjegyhez</string>
     <string name="about_version">Verzió: %1$s</string>

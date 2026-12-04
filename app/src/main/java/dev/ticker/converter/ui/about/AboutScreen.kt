@@ -87,6 +87,7 @@ private fun AboutList(open: (String) -> Unit, onLicence: (Component) -> Unit) {
                 Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME), color = TickerColors.Dim, style = MaterialTheme.typography.bodyMedium)
                 Body(AboutContent.COPYRIGHT)
                 Body(stringResource(R.string.about_legal))
+                Body(stringResource(R.string.about_translations))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NeonPillButton(stringResource(R.string.about_source_code), { open(AboutContent.SOURCE_URL) })
                     NeonPillButton(stringResource(R.string.about_licence), { onLicence(AboutContent.components.first()) })
