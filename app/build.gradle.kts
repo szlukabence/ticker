@@ -12,7 +12,7 @@ android {
     androidResources {
         // Lists the app's languages for Android 13+'s per-app language setting.
         generateLocaleConfig = true
-        localeFilters += listOf("en", "hu")
+        localeFilters += listOf("en", "hu", "de", "fr", "es", "it", "pt-rBR")
     }
 
     defaultConfig {

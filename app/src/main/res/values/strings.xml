@@ -88,7 +88,6 @@
     <string name="selection_no_amount">No amount in the selected text</string>
     <string name="selection_open">OPEN IN TICKER</string>
 
-    <!-- about -->
     <!-- Settings -->
     <string name="settings_title">SETTINGS</string>
     <string name="settings_open">Settings</string>
@@ -96,6 +95,7 @@
     <string name="settings_language_system">System default</string>
     <string name="settings_appearance">APPEARANCE</string>
     <string name="settings_about">About Ticker</string>
+    <!-- about -->
     <string name="about_title">ABOUT</string>
     <string name="about_translations">The German, French, Spanish, Italian and Portuguese texts were drafted with machine translation. Corrections are welcome on GitHub.</string>
     <string name="about_licence">LICENCE</string>
