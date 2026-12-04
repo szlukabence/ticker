@@ -269,5 +269,5 @@
     <string name="tab_trips">Voyages</string>
     <string name="shortcut_trips_short">Voyages</string>
     <string name="shortcut_trips_long">Ouvrir vos voyages</string>
-    <string name="trips_start">Démarrer un voyage</string>
+    <string name="trips_start">Nouveau voyage</string>
 </resources>

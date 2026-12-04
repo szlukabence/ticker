@@ -98,18 +98,3 @@ object AppLanguage {
 
 fun appLocale(): Locale = AppLanguage.locale()
 
-/**
- * Remembers the language a screen was built in. Android saves the activity's state only after a language
- * change has taken effect, so the saved value must be this one, not the language at save time.
- */
-class LanguageStamp(private val current: () -> String) {
-    private var built: String = ""
-
-    /** True when the activity was recreated in a different language than its saved state was built in. */
-    fun onCreate(saved: String?): Boolean {
-        built = current()
-        return saved != null && saved != built
-    }
-
-    fun toSave(): String = built
-}
