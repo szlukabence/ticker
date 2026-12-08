@@ -1,0 +1,41 @@
+Ticker is een gratis valutaomrekener zonder advertenties, zonder account en zonder tracking.
+
+<b>Omrekenen</b>
+<ul>
+<li>Een rekenmachine-achtige lijst van je favoriete valuta: typ in één, zie alle andere.</li>
+<li>Meer dan 300 valuta en cryptomunten.</li>
+<li>Verse koersen telkens als je de app opent; de laatste koersen blijven offline beschikbaar.</li>
+<li>Optionele kaartkosten, zodat je ongeveer ziet wat je bank rekent.</li>
+</ul>
+
+<b>Grafieken</b>
+<ul>
+<li>Dagelijkse geschiedenis van elk paar, van een week tot het volledige ECB-archief voor grote valuta.</li>
+</ul>
+
+<b>Camera</b>
+<ul>
+<li>Richt de camera op een prijskaartje en zie de prijs direct omgerekend.</li>
+<li>De bonmodus leest elke regel van een bon en rekent het totaal om.</li>
+<li>Tekstherkenning gebeurt op de telefoon. Foto’s worden nooit bewaard of geüpload.</li>
+</ul>
+
+<b>Reizen</b>
+<ul>
+<li>Start een reis en bewaar er met één tik een omrekening of bontotaal in.</li>
+<li>Zie het totaal in je eigen valuta, het daggemiddelde en wat er over is van een optioneel budget.</li>
+<li>Corrigeer een post met wat je bank werkelijk afschreef.</li>
+<li>Exporteer een reis als CSV, en maak of herstel een back-up van alle reizen. Alles blijft op je telefoon.</li>
+</ul>
+
+<b>Overal elders</b>
+<ul>
+<li>Selecteer een prijs in een app en kies ‘Omrekenen’ in het tekstmenu.</li>
+<li>Een widget met je favoriete koersen op het startscherm.</li>
+<li>Een tegel in Snelle instellingen om Ticker te openen, en snelkoppelingen bij lang drukken voor Prijs scannen, Grafieken en Reizen.</li>
+<li>Licht en donker thema; volgt de instelling van je telefoon, tenzij je er een kiest.</li>
+<li>Beschikbaar in het Engels, Hongaars, Duits, Frans, Spaans, Italiaans, Braziliaans-Portugees, Pools, Nederlands, Turks, Tsjechisch, Russisch en Oekraïens; kies de taal in Instellingen.</li>
+</ul>
+
+<b>Waar de koersen vandaan komen</b>
+Grote valuta gebruiken de dagelijkse referentiekoersen van de Europese Centrale Bank (via frankfurter.dev). Andere valuta en crypto komen uit de valuta-API van fawazahmed0 in het publieke domein. Koersen zijn alleen ter informatie, niet de koers die je bank of wisselkantoor geeft.

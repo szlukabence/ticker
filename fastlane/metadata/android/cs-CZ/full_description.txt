@@ -1,0 +1,41 @@
+Ticker je bezplatný převodník měn bez reklam, bez účtu a bez sledování.
+
+<b>Převod</b>
+<ul>
+<li>Seznam oblíbených měn jako na kalkulačce: pište do jedné a uvidíte všechny ostatní.</li>
+<li>Přes 300 měn a kryptoměn.</li>
+<li>Čerstvé kurzy při každém otevření aplikace; poslední kurzy zůstávají dostupné i offline.</li>
+<li>Volitelný poplatek za kartu, abyste přibližně viděli, kolik strhne banka.</li>
+</ul>
+
+<b>Grafy</b>
+<ul>
+<li>Denní historie libovolného páru, od týdne po celý archiv ECB u hlavních měn.</li>
+</ul>
+
+<b>Kamera</b>
+<ul>
+<li>Namiřte fotoaparát na cenovku a uvidíte cenu rovnou převedenou.</li>
+<li>Režim účtenky přečte každý řádek a převede součet.</li>
+<li>Rozpoznávání textu běží v telefonu. Fotky se nikdy neukládají ani nenahrávají.</li>
+</ul>
+
+<b>Cesty</b>
+<ul>
+<li>Zahajte cestu a jedním klepnutím do ní uložte převod nebo součet z účtenky.</li>
+<li>Uvidíte součet v domácí měně, denní průměr a zbytek z volitelného rozpočtu.</li>
+<li>Opravte záznam podle toho, kolik banka skutečně strhla.</li>
+<li>Exportujte cestu jako CSV a zálohujte či obnovte všechny cesty ze souboru. Vše zůstává v telefonu.</li>
+</ul>
+
+<b>Všude jinde</b>
+<ul>
+<li>Označte cenu v libovolné aplikaci a v textové nabídce zvolte „Převést“.</li>
+<li>Widget s oblíbenými kurzy na ploše.</li>
+<li>Dlaždice v Rychlém nastavení pro otevření Tickeru a zástupci po dlouhém stisku: skenování ceny, grafy a cesty.</li>
+<li>Světlý a tmavý motiv; řídí se nastavením telefonu, pokud nevyberete jiný.</li>
+<li>Dostupné v angličtině, maďarštině, němčině, francouzštině, španělštině, italštině, brazilské portugalštině, polštině, nizozemštině, turečtině, češtině, ruštině a ukrajinštině; jazyk vyberete v Nastavení.</li>
+</ul>
+
+<b>Odkud jsou kurzy</b>
+Hlavní měny používají denní referenční kurzy Evropské centrální banky (přes frankfurter.dev). Ostatní měny a kryptoměny pocházejí z volně dostupného měnového API fawazahmed0. Kurzy slouží jen pro informaci, nejsou to kurzy vaší banky ani směnárny.

@@ -34,7 +34,7 @@ Ticker est un convertisseur de devises gratuit, sans publicité, sans compte et 
 <li>Un widget d'écran d'accueil avec vos taux favoris.</li>
 <li>Une vignette de réglages rapides pour ouvrir Ticker, et des raccourcis par appui long pour Scanner un prix, Graphiques et Voyages.</li>
 <li>Thèmes clair et sombre ; suit le réglage du téléphone sauf si vous en choisissez un.</li>
-<li>Disponible en anglais, hongrois, allemand, français, espagnol, italien et portugais du Brésil ; choisissez la langue dans les Paramètres.</li>
+<li>Disponible en anglais, hongrois, allemand, français, espagnol, italien, portugais du Brésil, polonais, néerlandais, turc, tchèque, russe et ukrainien ; choisissez la langue dans les Paramètres.</li>
 </ul>
 
 <b>D'où viennent les taux</b>

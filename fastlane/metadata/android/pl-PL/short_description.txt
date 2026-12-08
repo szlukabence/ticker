@@ -1,0 +1,1 @@
+Przelicznik walut i kryptowalut z odczytem cen i paragonów aparatem.

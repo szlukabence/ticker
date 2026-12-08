@@ -1,0 +1,41 @@
+Ticker to darmowy przelicznik walut bez reklam, bez konta i bez śledzenia.
+
+<b>Przeliczanie</b>
+<ul>
+<li>Lista ulubionych walut jak w kalkulatorze: wpisz kwotę w jednej, zobacz wszystkie pozostałe.</li>
+<li>Ponad 300 walut i kryptowalut.</li>
+<li>Świeże kursy przy każdym otwarciu aplikacji, a ostatnie są dostępne offline.</li>
+<li>Opcjonalna prowizja karty, aby zobaczyć w przybliżeniu, ile pobierze bank.</li>
+</ul>
+
+<b>Wykresy</b>
+<ul>
+<li>Dzienna historia dowolnej pary, od tygodnia po całe archiwum EBC dla głównych walut.</li>
+</ul>
+
+<b>Aparat</b>
+<ul>
+<li>Skieruj aparat na metkę, aby zobaczyć cenę przeliczoną na żywo.</li>
+<li>Tryb paragonu czyta każdą pozycję i przelicza sumę.</li>
+<li>Rozpoznawanie tekstu działa w telefonie. Zdjęcia nigdy nie są zapisywane ani wysyłane.</li>
+</ul>
+
+<b>Podróże</b>
+<ul>
+<li>Rozpocznij podróż i zapisuj w niej przeliczenia lub sumy z paragonów jednym dotknięciem.</li>
+<li>Zobacz sumę w swojej walucie, średnią dzienną i to, co zostało z opcjonalnego budżetu.</li>
+<li>Popraw wpis o kwotę faktycznie pobraną przez bank.</li>
+<li>Eksportuj podróż do CSV, twórz i przywracaj kopię wszystkich podróży. Wszystko zostaje w telefonie.</li>
+</ul>
+
+<b>Wszędzie indziej</b>
+<ul>
+<li>Zaznacz cenę w dowolnej aplikacji i wybierz „Przelicz” z menu tekstu.</li>
+<li>Widżet z ulubionymi kursami na ekranie głównym.</li>
+<li>Kafelek Szybkich ustawień otwierający Ticker oraz skróty po przytrzymaniu ikony: skanowanie ceny, wykresy i podróże.</li>
+<li>Motyw jasny i ciemny; zgodny z ustawieniem telefonu, chyba że wybierzesz inny.</li>
+<li>Dostępne po angielsku, węgiersku, niemiecku, francusku, hiszpańsku, włosku, portugalsku (Brazylia), polsku, niderlandzku, turecku, czesku, rosyjsku i ukraińsku; język wybierzesz w Ustawieniach.</li>
+</ul>
+
+<b>Skąd pochodzą kursy</b>
+Główne waluty korzystają z dziennych kursów referencyjnych Europejskiego Banku Centralnego (przez frankfurter.dev). Pozostałe waluty i kryptowaluty pochodzą z API walut fawazahmed0 w domenie publicznej. Kursy służą wyłącznie informacji i nie są kursami, które zaproponuje bank lub kantor.

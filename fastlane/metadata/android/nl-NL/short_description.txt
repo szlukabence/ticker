@@ -1,0 +1,1 @@
+Valutaomrekener voor geld en crypto, leest prijzen en bonnen met de camera.

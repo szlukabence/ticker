@@ -34,7 +34,7 @@ A Ticker ingyenes valutaátváltó, reklámok, fiók és követés nélkül.
 <li>Kezdőképernyő-widget a kedvenc árfolyamaiddal.</li>
 <li>Gyorsbeállítás-csempe a Ticker megnyitásához, és hosszú lenyomásos parancsikonok az Ár beolvasása, a Grafikonok és az Utazások funkciókhoz.</li>
 <li>Világos és sötét téma; követi a telefon beállítását, hacsak nem választasz mást.</li>
-<li>Elérhető angolul, magyarul, németül, franciául, spanyolul, olaszul és brazíliai portugálul; a nyelv a Beállításokban választható.</li>
+<li>Elérhető angolul, magyarul, németül, franciául, spanyolul, olaszul, brazíliai portugálul, lengyelül, hollandul, törökül, csehül, oroszul és ukránul; a nyelv a Beállításokban választható.</li>
 </ul>
 
 <b>Honnan származnak az árfolyamok</b>

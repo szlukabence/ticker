@@ -1,0 +1,41 @@
+Ticker reklamsız, hesapsız ve izlemesiz, ücretsiz bir döviz çeviricidir.
+
+<b>Çeviri</b>
+<ul>
+<li>Favori para birimlerinizin hesap makinesi tarzı listesi: birine yazın, diğerlerinin hepsini görün.</li>
+<li>300’den fazla para birimi ve kripto para.</li>
+<li>Uygulamayı her açtığınızda güncel kurlar; son kurlar çevrimdışı da kullanılabilir.</li>
+<li>İsteğe bağlı kart komisyonu ile bankanızın yaklaşık ne çekeceğini görün.</li>
+</ul>
+
+<b>Grafikler</b>
+<ul>
+<li>Her parite için günlük geçmiş: bir haftadan, başlıca para birimlerinde ECB kayıtlarının tamamına kadar.</li>
+</ul>
+
+<b>Kamera</b>
+<ul>
+<li>Kamerayı bir fiyat etiketine doğrultun, çevrilmiş halini anında görün.</li>
+<li>Fiş modu fişin her satırını okur ve toplamı çevirir.</li>
+<li>Metin tanıma telefonda çalışır. Fotoğraflar asla saklanmaz veya yüklenmez.</li>
+</ul>
+
+<b>Geziler</b>
+<ul>
+<li>Bir gezi başlatın, çeviriyi veya fiş toplamını tek dokunuşla kaydedin.</li>
+<li>Toplamı kendi para biriminizde, günlük ortalamayı ve isteğe bağlı bütçeden kalanı görün.</li>
+<li>Bir kaydı bankanızın gerçekten çektiği tutarla düzeltin.</li>
+<li>Geziyi CSV olarak dışa aktarın, tüm gezileri dosyaya yedekleyin veya geri yükleyin. Her şey telefonunuzda kalır.</li>
+</ul>
+
+<b>Her yerde</b>
+<ul>
+<li>Herhangi bir uygulamada bir fiyatı seçin ve metin menüsünden “Çevir”i seçin.</li>
+<li>Favori kurlarınız için ana ekran widget’ı.</li>
+<li>Ticker’ı açan Hızlı Ayarlar kutucuğu ve uzun basınca Fiyat tara, Grafikler ve Geziler kısayolları.</li>
+<li>Açık ve koyu tema; siz seçmedikçe telefon ayarını izler.</li>
+<li>İngilizce, Macarca, Almanca, Fransızca, İspanyolca, İtalyanca, Brezilya Portekizcesi, Lehçe, Felemenkçe, Türkçe, Çekçe, Rusça ve Ukraynaca; dili Ayarlar’dan seçin.</li>
+</ul>
+
+<b>Kurlar nereden geliyor</b>
+Başlıca para birimleri Avrupa Merkez Bankası’nın günlük referans kurlarını kullanır (frankfurter.dev üzerinden). Diğer para birimleri ve kripto, kamu malı fawazahmed0 döviz API’sinden gelir. Kurlar yalnızca bilgi içindir; bankanızın veya döviz büronuzun vereceği kur değildir.

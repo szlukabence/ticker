@@ -1,0 +1,1 @@
+Převodník měn a kryptoměn, který fotoaparátem čte ceny a účtenky.

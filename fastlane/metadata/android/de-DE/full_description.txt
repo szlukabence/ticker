@@ -34,7 +34,7 @@ Ticker ist ein kostenloser Währungsrechner ohne Werbung, ohne Konto und ohne Tr
 <li>Ein Startbildschirm-Widget mit deinen Lieblingskursen.</li>
 <li>Eine Schnelleinstellungen-Kachel zum Öffnen von Ticker und Verknüpfungen per langem Drücken für Preis scannen, Charts und Reisen.</li>
 <li>Helles und dunkles Design; folgt der Einstellung deines Handys, wenn du keines auswählst.</li>
-<li>Auf Englisch, Ungarisch, Deutsch, Französisch, Spanisch, Italienisch und brasilianischem Portugiesisch; die Sprache wählst du in den Einstellungen.</li>
+<li>Auf Englisch, Ungarisch, Deutsch, Französisch, Spanisch, Italienisch, brasilianischem Portugiesisch, Polnisch, Niederländisch, Türkisch, Tschechisch, Russisch und Ukrainisch; die Sprache wählst du in den Einstellungen.</li>
 </ul>
 
 <b>Woher die Kurse kommen</b>

@@ -34,7 +34,7 @@ O Ticker é um conversor de moedas gratuito, sem anúncios, sem conta e sem rast
 <li>Um widget de tela inicial com suas cotações favoritas.</li>
 <li>Um bloco de configurações rápidas para abrir o Ticker, e atalhos com toque longo para Escanear preço, Gráficos e Viagens.</li>
 <li>Temas claro e escuro; segue a configuração do celular, a menos que você escolha um.</li>
-<li>Disponível em inglês, húngaro, alemão, francês, espanhol, italiano e português do Brasil; escolha o idioma nas Configurações.</li>
+<li>Disponível em inglês, húngaro, alemão, francês, espanhol, italiano, português do Brasil, polonês, holandês, turco, tcheco, russo e ucraniano; escolha o idioma nas Configurações.</li>
 </ul>
 
 <b>De onde vêm as cotações</b>

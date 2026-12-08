@@ -34,7 +34,7 @@ Ticker is a free currency converter with no ads, no account and no tracking.
 <li>A home-screen widget with your favourite rates.</li>
 <li>A Quick Settings tile to open Ticker, and long-press shortcuts for Scan price, Charts and Trips.</li>
 <li>Light and dark themes; follows your phone's setting unless you pick one.</li>
-<li>Available in English, Hungarian, German, French, Spanish, Italian and Brazilian Portuguese; pick the language in Settings.</li>
+<li>Available in English, Hungarian, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Dutch, Turkish, Czech, Russian and Ukrainian; pick the language in Settings.</li>
 </ul>
 
 <b>Where the rates come from</b>
