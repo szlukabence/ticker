@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Titles in JetBrains Mono where Space Grotesk has no letters. Every language folder sets this. -->
+    <bool name="mono_titles">false</bool>
+</resources>

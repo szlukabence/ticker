@@ -33,6 +33,15 @@ object StringsXml {
         return Res(strings, plurals)
     }
 
+    /** The `<bool>` values of a resource file. A missing file is an empty map. */
+    fun loadBools(path: String): Map<String, Boolean> {
+        val f = File(path)
+        if (!f.exists()) return emptyMap()
+        val bools = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(f).getElementsByTagName("bool")
+        return (0 until bools.length).map { bools.item(it) as Element }
+            .associate { it.getAttribute("name") to it.textContent.trim().toBoolean() }
+    }
+
     private fun unescape(s: String): String =
         s.replace("\\'", "'").replace("\\\"", "\"").replace("\\n", "\n").replace("\\@", "@").replace("\\?", "?")
 }

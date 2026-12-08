@@ -6,7 +6,10 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import dev.ticker.converter.R
 
 /** The current palette's main colours, by the names the screens have always used. */
 object TickerColors {
@@ -53,7 +56,10 @@ private val lightScheme = schemeOf(LightPalette).copy(
 @Composable
 fun TickerTheme(dark: Boolean = true, content: @Composable () -> Unit) {
     val palette = if (dark) DarkPalette else LightPalette
+    // Read from the activity's resources, so it follows the same language as the strings.
+    val monoTitles = LocalContext.current.resources.getBoolean(R.bool.mono_titles)
+    val typography = remember(monoTitles) { tickerTypography(monoTitles) }
     CompositionLocalProvider(LocalTickerPalette provides palette) {
-        MaterialTheme(colorScheme = if (dark) darkScheme else lightScheme, typography = TickerTypography, content = content)
+        MaterialTheme(colorScheme = if (dark) darkScheme else lightScheme, typography = typography, content = content)
     }
 }

@@ -29,14 +29,18 @@ val HeadFamily = FontFamily(
     variable(R.font.space_grotesk, 700),
 )
 
-val TickerTypography = Typography(
-    displayLarge = TextStyle(fontFamily = MonoFamily, fontSize = 28.sp),
-    headlineSmall = TextStyle(fontFamily = HeadFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, letterSpacing = 3.sp),
-    titleMedium = TextStyle(fontFamily = HeadFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp),
-    titleSmall = TextStyle(fontFamily = HeadFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp),
-    bodyLarge = TextStyle(fontFamily = MonoFamily, fontSize = 17.sp),
-    bodyMedium = TextStyle(fontFamily = MonoFamily, fontSize = 13.sp),
-    bodySmall = TextStyle(fontFamily = MonoFamily, fontSize = 10.sp),
-    labelSmall = TextStyle(fontFamily = MonoFamily, fontSize = 9.sp),
-    labelMedium = TextStyle(fontFamily = MonoFamily, fontSize = 11.sp),
-)
+/** The type scale. [monoTitles] draws the titles in mono, for scripts Space Grotesk has no letters for (Cyrillic). */
+fun tickerTypography(monoTitles: Boolean): Typography {
+    val title = if (monoTitles) MonoFamily else HeadFamily
+    return Typography(
+        displayLarge = TextStyle(fontFamily = MonoFamily, fontSize = 28.sp),
+        headlineSmall = TextStyle(fontFamily = title, fontWeight = FontWeight.Bold, fontSize = 22.sp, letterSpacing = 3.sp),
+        titleMedium = TextStyle(fontFamily = title, fontWeight = FontWeight.SemiBold, fontSize = 16.sp),
+        titleSmall = TextStyle(fontFamily = title, fontWeight = FontWeight.SemiBold, fontSize = 13.sp),
+        bodyLarge = TextStyle(fontFamily = MonoFamily, fontSize = 17.sp),
+        bodyMedium = TextStyle(fontFamily = MonoFamily, fontSize = 13.sp),
+        bodySmall = TextStyle(fontFamily = MonoFamily, fontSize = 10.sp),
+        labelSmall = TextStyle(fontFamily = MonoFamily, fontSize = 9.sp),
+        labelMedium = TextStyle(fontFamily = MonoFamily, fontSize = 11.sp),
+    )
+}
