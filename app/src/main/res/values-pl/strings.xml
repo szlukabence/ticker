@@ -274,5 +274,5 @@
     <string name="tab_trips">Podróże</string>
     <string name="shortcut_trips_short">Podróże</string>
     <string name="shortcut_trips_long">Otwórz swoje podróże</string>
-    <string name="trips_start">Nowa podróż</string>
+    <string name="trips_start">Nowa</string>
 </resources>

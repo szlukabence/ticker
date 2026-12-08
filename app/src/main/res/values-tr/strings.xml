@@ -196,7 +196,7 @@
     <string name="trip_add_to_trip">Geziye ekle</string>
     <string name="trip_budget_left">%1$s kaldı</string>
     <string name="trip_budget_over">bütçe %1$s aşıldı</string>
-    <string name="trip_entry_default_convert">Çeviri</string>
+    <string name="trip_entry_default_convert">Çevirme</string>
     <string name="trip_entry_default_receipt">Fiş</string>
     <string name="trip_entry_default_manual">Kayıt</string>
     <string name="trip_bank_tag">Bankanın çektiği</string>

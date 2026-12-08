@@ -1,6 +1,6 @@
 Ticker reklamsız, hesapsız ve izlemesiz, ücretsiz bir döviz çeviricidir.
 
-<b>Çeviri</b>
+<b>Çevir</b>
 <ul>
 <li>Favori para birimlerinizin hesap makinesi tarzı listesi: birine yazın, diğerlerinin hepsini görün.</li>
 <li>300’den fazla para birimi ve kripto para.</li>
