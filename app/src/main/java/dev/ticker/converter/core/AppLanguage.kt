@@ -24,6 +24,12 @@ object AppLanguage {
         LanguageOption("es", "Español"),
         LanguageOption("it", "Italiano"),
         LanguageOption("pt-BR", "Português (Brasil)"),
+        LanguageOption("pl", "Polski"),
+        LanguageOption("nl", "Nederlands"),
+        LanguageOption("tr", "Türkçe"),
+        LanguageOption("cs", "Čeština"),
+        LanguageOption("ru", "Русский"),
+        LanguageOption("uk", "Українська"),
     )
 
     private const val PREFS = "ticker_language"

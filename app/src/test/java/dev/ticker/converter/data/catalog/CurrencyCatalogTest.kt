@@ -61,11 +61,26 @@ class CurrencyCatalogTest {
     }
 
     private fun localized(languages: Set<String> = setOf("hu"), tag: () -> Locale) = CurrencyCatalog(
-        fiat = listOf(fiat("USD", "US Dollar"), fiat("EUR", "Euro"), fiat("HUF", "Hungarian Forint"), fiat("ZZZ", "Made Up")),
+        fiat = listOf(fiat("USD", "US Dollar"), fiat("EUR", "Euro"), fiat("HUF", "Hungarian Forint"), fiat("CHF", "Swiss Franc"), fiat("ZZZ", "Made Up")),
         cryptoNames = mapOf("BTC" to "Bitcoin"),
         localizedLanguages = languages,
         locale = tag,
     )
+
+    private val thirteen = setOf("hu", "de", "fr", "es", "it", "pt", "pl", "nl", "tr", "cs", "ru", "uk")
+
+    @Test fun russianNamesWhenLanguageIsRussian() {
+        val name = localized(thirteen) { Locale.forLanguageTag("ru") }.get("USD")!!.name
+        assertTrue(name, "доллар" in name.lowercase())
+    }
+
+    @Test fun turkishSearchIgnoresDottedI() {
+        val c = localized(thirteen) { Locale.forLanguageTag("tr") }
+        assertTrue(c.get("CHF")!!.name, c.get("CHF")!!.name.startsWith("İ"))
+        assertTrue(c.search("isviçre").any { it.code == "CHF" })
+    }
+
+    @Test fun appCatalogLocalisesAllThirteen() = assertEquals(thirteen, CurrencyCatalog.LOCALIZED_LANGUAGES)
 
     private fun hu() = localized { Locale.forLanguageTag("hu-HU") }
 

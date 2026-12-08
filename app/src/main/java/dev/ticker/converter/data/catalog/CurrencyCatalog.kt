@@ -89,6 +89,9 @@ class CurrencyCatalog(
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
 
+        /** Languages whose currency names come from the platform rather than the bundled English ones. */
+        val LOCALIZED_LANGUAGES = setOf("hu", "de", "fr", "es", "it", "pt", "pl", "nl", "tr", "cs", "ru", "uk")
+
         fun fromAssets(context: Context): CurrencyCatalog {
             val fiatText = context.assets.open("currencies.json").bufferedReader().use { it.readText() }
             val cryptoText = context.assets.open("crypto_names.json").bufferedReader().use { it.readText() }
@@ -97,7 +100,7 @@ class CurrencyCatalog(
             val names = json.decodeFromString<Map<String, String>>(cryptoText)
             return CurrencyCatalog(
                 fiat, names,
-                localizedLanguages = setOf("hu", "de", "fr", "es", "it", "pt"),
+                localizedLanguages = LOCALIZED_LANGUAGES,
                 locale = ::appLocale,
             ).also { it.registerCryptos(listOf("BTC", "ETH")) }
         }
