@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app -->
+    <string name="widget_description">Twoje ulubione kursy</string>
+    <string name="selection_label">Przelicz</string>
+    <string name="widget_label">Kursy Ticker</string>
+    <string name="shortcut_scan_short">Skanuj cenę</string>
+    <string name="shortcut_scan_long">Zeskanuj cenę aparatem</string>
+    <string name="shortcut_charts_short">Wykresy</string>
+    <string name="shortcut_charts_long">Otwórz wykresy kursów</string>
+    <string name="tile_label">Ticker</string>
+    <string name="tab_convert">Przelicz</string>
+    <string name="tab_charts">Wykresy</string>
+    <string name="tab_camera">Aparat</string>
+
+    <!-- common -->
+    <string name="common_close">Zamknij</string>
+    <string name="common_retry">PONÓW</string>
+    <string name="common_on">Włączone</string>
+    <string name="common_off">Wyłączone</string>
+    <string name="common_selected">Wybrane</string>
+    <string name="incl_fee">z prowizją %1$s</string>
+
+    <!-- keypad -->
+    <string name="keypad_backspace">Usuń (przytrzymaj, aby wyczyścić)</string>
+
+    <!-- picker -->
+    <string name="picker_search_hint">Szukaj kodu lub nazwy</string>
+    <string name="picker_fiat">FIAT</string>
+    <string name="picker_crypto">KRYPTO</string>
+    <string name="picker_no_match">Brak waluty pasującej do \"%1$s\"</string>
+
+    <!-- sync -->
+    <string name="sync_live">AKTUALNE %1$s</string>
+    <string name="sync_partial">CZĘŚCIOWO · SYNC %1$s</string>
+    <string name="sync_offline">OFFLINE · ostatnio %1$s</string>
+    <string name="sync_no_data">BRAK DANYCH</string>
+    <string name="sync_syncing">POBIERANIE…</string>
+    <string name="sync_just_now">przed chwilą</string>
+
+    <!-- fee -->
+    <string name="fee_set">Ustaw prowizję</string>
+    <string name="fee_card_desc">Prowizja karty %1$s</string>
+    <string name="fee_chip_on">PROW. +%1$s</string>
+    <string name="fee_chip_off">PROW.</string>
+    <string name="fee_sheet_title">PROWIZJA KARTY</string>
+    <string name="fee_sheet_hint">Doliczana do przeliczonych kwot, jak marża banku</string>
+    <string name="fee_lower">Zmniejsz prowizję</string>
+    <string name="fee_raise">Zwiększ prowizję</string>
+
+    <!-- theme -->
+    <string name="theme_system">Systemowy</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
+
+    <!-- rows -->
+    <string name="row_drag">Przeciągnij, aby przenieść %1$s</string>
+    <string name="row_remove">Usuń %1$s</string>
+
+    <!-- convert -->
+    <string name="convert_title">KURSY</string>
+    <string name="convert_done">GOTOWE</string>
+    <string name="convert_edit">Edytuj ulubione</string>
+    <string name="convert_refresh">Odśwież kursy</string>
+    <string name="convert_add">Dodaj walutę</string>
+    <string name="convert_no_internet">Połącz się z internetem, aby pobrać kursy</string>
+
+    <!-- widget -->
+    <string name="widget_open_ticker">Otwórz Ticker, aby pobrać kursy</string>
+    <string name="widget_add_favourites">Dodaj ulubione w Ticker</string>
+
+    <!-- charts -->
+    <string name="charts_title">WYKRESY</string>
+    <string name="charts_unsave">Usuń z zapisanych par</string>
+    <string name="charts_save">Zapisz parę</string>
+    <string name="charts_swap">Zamień parę</string>
+    <string name="charts_stale">Nie udało się odświeżyć · zapisane dane</string>
+    <string name="charts_no_data">Brak danych wykresu dla tej pary</string>
+    <string name="charts_daily_only">Dla tej pary są tylko dane dzienne</string>
+    <string name="charts_high">MAKS.</string>
+    <string name="charts_low">MIN.</string>
+    <string name="charts_avg">ŚR.</string>
+    <string name="charts_saved_pairs">ZAPISANE PARY · %1$s</string>
+    <string name="charts_choose_currency">Wybierz walutę</string>
+
+    <!-- selection -->
+    <string name="selection_change">Zmień walutę</string>
+    <string name="selection_no_amount">W zaznaczonym tekście nie ma kwoty</string>
+    <string name="selection_open">OTWÓRZ W TICKER</string>
+
+    <!-- Settings -->
+    <string name="settings_title">USTAWIENIA</string>
+    <string name="settings_open">Ustawienia</string>
+    <string name="settings_language">JĘZYK</string>
+    <string name="settings_language_system">Domyślny systemu</string>
+    <string name="settings_appearance">WYGLĄD</string>
+    <string name="settings_about">O aplikacji Ticker</string>
+    <!-- about -->
+    <string name="about_title">O APLIKACJI</string>
+    <string name="about_translations">Teksty w językach innych niż angielski i węgierski powstały z użyciem tłumaczenia maszynowego. Poprawki mile widziane na GitHubie.</string>
+    <string name="about_licence">LICENCJA</string>
+    <string name="about_back">Wróć do informacji</string>
+    <string name="about_version">Wersja %1$s</string>
+    <string name="about_source_code">KOD ŹRÓDŁOWY</string>
+    <string name="about_rates">KURSY</string>
+    <string name="about_open_source">Otwórz %1$s</string>
+    <string name="about_privacy_title">PRYWATNOŚĆ</string>
+    <string name="about_privacy_policy">POLITYKA PRYWATNOŚCI</string>
+    <string name="about_oss_licences">LICENCJE OPEN SOURCE</string>
+    <string name="about_show_licence">Pokaż licencję</string>
+    <string name="about_licence_missing">Brak tekstu licencji: %1$s</string>
+    <string name="about_legal">Ticker to wolne oprogramowanie: możesz je rozpowszechniać i/lub modyfikować na warunkach GNU General Public License opublikowanej przez Free Software Foundation, w wersji 3 lub (według uznania) dowolnej późniejszej. Ticker jest dostarczany BEZ JAKIEJKOLWIEK GWARANCJI; szczegóły w licencji poniżej.</string>
+    <string name="about_disclaimer">Kursy są referencyjne i służą wyłącznie informacji. To nie są kursy, które zaproponuje bank, karta czy kantor, i mogą być nieaktualne lub błędne. Prowizja karty to szacunek. Nic w Ticker nie jest poradą finansową; przed zapłatą sprawdź rzeczywisty kurs.</string>
+    <string name="about_privacy">Bez konta, reklam, analityki i śledzenia. Obrazy z aparatu są odczytywane na telefonie i nigdy nie są zapisywane ani wysyłane. Aplikacja pobiera tylko publiczne kursy walut; te serwery widzą twój adres IP.</string>
+    <string name="about_source_ecb_detail">Referencyjne kursy euro (źródło: EBC), pobierane przez Frankfurter. Kursy krzyżowe, zmiany dzienne i wykresy to własne obliczenia Ticker na podstawie tych kursów, a nie dane EBC.</string>
+    <string name="about_source_fawaz_detail">Pozostałe waluty i wszystkie ceny kryptowalut, aktualizowane raz dziennie. Domena publiczna (CC0).</string>
+
+    <!-- camera -->
+    <string name="camera_title">APARAT</string>
+    <string name="camera_permission_rationale">Ticker używa aparatu, aby odczytywać ceny z metek i je przeliczać. Obrazy są przetwarzane na telefonie i nigdy go nie opuszczają.</string>
+    <string name="camera_allow">ZEZWÓL NA APARAT</string>
+    <string name="camera_open_settings">OTWÓRZ USTAWIENIA</string>
+    <string name="camera_to">na</string>
+    <string name="camera_chip_from">Waluta na metce</string>
+    <string name="camera_chip_to">Przelicz na</string>
+    <string name="camera_swap">Zamień waluty</string>
+    <string name="camera_torch_off">Wyłącz latarkę</string>
+    <string name="camera_torch_on">Włącz latarkę</string>
+    <string name="camera_open_in_convert">Otwórz w przeliczniku</string>
+    <string name="camera_tap_to_convert">dotknij, aby otworzyć w przeliczniku</string>
+    <string name="camera_locked">ZABLOKOWANE · spust czyta ponownie</string>
+    <string name="camera_hold_still">Nie ruszaj telefonem…</string>
+    <string name="camera_fit_receipt">Zmieść cały paragon w ramce</string>
+    <string name="camera_point_price">Skieruj ramkę na cenę</string>
+    <string name="camera_open_gallery">Otwórz zdjęcie paragonu</string>
+    <string name="camera_mode_price">CENA</string>
+    <string name="camera_mode_receipt">PARAGON</string>
+    <string name="camera_read_one">Odczytaj jedną cenę</string>
+    <string name="camera_photograph_receipt">Sfotografuj paragon</string>
+    <string name="camera_shutter_receipt">Zrób zdjęcie paragonu</string>
+    <string name="camera_shutter_again">Odczytaj kolejną cenę</string>
+    <string name="camera_shutter_lock">Zablokuj tę cenę</string>
+
+    <!-- receipt -->
+    <string name="receipt_title">PARAGON</string>
+    <string name="receipt_retake">PONÓW</string>
+    <string name="receipt_close">Zamknij paragon</string>
+    <string name="receipt_chip_from">Waluta na paragonie</string>
+    <string name="receipt_reading">Odczytywanie paragonu…</string>
+    <string name="receipt_none">Nie znaleziono cen. Spróbuj równiejszego zdjęcia przy lepszym świetle.</string>
+    <string name="receipt_gallery">Z GALERII</string>
+    <string name="receipt_leave_out">Pomiń</string>
+    <string name="receipt_include">Uwzględnij</string>
+    <string name="receipt_included">Uwzględnione</string>
+    <string name="receipt_left_out">Pominięte</string>
+    <string name="receipt_open_total">Otwórz sumę w przeliczniku</string>
+    <string name="receipt_total">SUMA</string>
+    <string name="receipt_says">Na paragonie: %1$s</string>
+    <string name="receipt_misread">Niektóre pozycje mogą być źle odczytane — dotknij, aby je pominąć</string>
+    <string name="receipt_tap_open">Dotknij, aby otworzyć w przeliczniku</string>
+
+    <!-- relative times -->
+    <plurals name="sync_minutes_ago">
+        <item quantity="one">%d min temu</item>
+        <item quantity="few">%d min temu</item>
+        <item quantity="many">%d min temu</item>
+        <item quantity="other">%d min temu</item>
+    </plurals>
+    <plurals name="sync_hours_ago">
+        <item quantity="one">%d godz. temu</item>
+        <item quantity="few">%d godz. temu</item>
+        <item quantity="many">%d godz. temu</item>
+        <item quantity="other">%d godz. temu</item>
+    </plurals>
+    <plurals name="sync_days_ago">
+        <item quantity="one">%d dzień temu</item>
+        <item quantity="few">%d dni temu</item>
+        <item quantity="many">%d dni temu</item>
+        <item quantity="other">%d dnia temu</item>
+    </plurals>
+
+    <string name="trip_add">+ Dodaj</string>
+    <string name="trip_add_desc">Dodaj tę kwotę do podróży</string>
+    <string name="trip_add_blocked_no_rates">Nie można jeszcze dodać: brak kursów</string>
+    <string name="trip_add_blocked_no_pair">Nie można dodać: brak kursu tej waluty</string>
+    <string name="trip_add_blocked_zero">Wpisz kwotę do dodania</string>
+    <string name="trip_saved">Zapisano w: %1$s</string>
+    <string name="trip_undo">Cofnij</string>
+    <string name="trip_editor_new">Nowa podróż</string>
+    <string name="trip_editor_edit">Edytuj podróż</string>
+    <string name="trip_name_label">Nazwa podróży</string>
+    <string name="trip_home_label">Waluta domowa</string>
+    <string name="trip_budget_label">Budżet (opcjonalnie)</string>
+    <string name="trip_start">Rozpocznij</string>
+    <string name="trip_save">Zapisz</string>
+    <string name="trip_cancel">Anuluj</string>
+    <string name="trip_error_name">Wpisz nazwę</string>
+    <string name="trip_error_budget">Wpisz budżet większy od zera lub zostaw puste</string>
+    <string name="trip_home_locked">Waluty nie można zmienić, gdy podróż ma wpisy</string>
+    <string name="trip_conflict">%1$s nadal trwa.</string>
+    <string name="trip_end_and_start">Zakończ %1$s i rozpocznij</string>
+    <string name="trip_add_to_trip">Dodaj do podróży</string>
+    <string name="trip_budget_left">zostało %1$s</string>
+    <string name="trip_budget_over">%1$s ponad budżet</string>
+    <string name="trip_entry_default_convert">Przeliczenie</string>
+    <string name="trip_entry_default_receipt">Paragon</string>
+    <string name="trip_entry_default_manual">Wpis</string>
+    <string name="trip_bank_tag">Pobrane przez bank</string>
+    <string name="entry_rate_mixed">Różne źródła · %1$s</string>
+    <string name="entry_error_amount">Wpisz kwotę większą od zera</string>
+    <string name="entry_error_bank">Wpisz kwotę pobraną przez bank lub zostaw puste</string>
+    <string name="trip_back">Wstecz</string>
+    <string name="trip_more">Więcej</string>
+    <string name="trip_menu_edit">Edytuj podróż</string>
+    <string name="trip_menu_end">Zakończ podróż</string>
+    <string name="trip_menu_csv">Zapisz CSV</string>
+    <string name="trip_menu_all">Wszystkie podróże</string>
+    <string name="trip_add_entry">Dodaj</string>
+    <string name="trip_ended">Zakończona</string>
+    <string name="trip_total_label">RAZEM</string>
+    <string name="trip_average_label">Średnio dziennie</string>
+    <string name="trip_entries_label">Wpisy</string>
+    <string name="trip_empty">Brak wpisów. Dodaj tutaj lub z przelicznika.</string>
+    <string name="trip_end_title">Zakończyć tę podróż?</string>
+    <string name="trip_end_text">%1$s przestanie być aktywną podróżą. Nadal możesz ją otworzyć i wyeksportować.</string>
+    <string name="trip_csv_saved">Zapisano CSV</string>
+    <string name="trip_file_error">Nie udało się użyć tego pliku</string>
+    <string name="trip_payment_card">Karta</string>
+    <string name="trip_payment_cash">Gotówka</string>
+    <string name="entry_title_new">Nowy wpis</string>
+    <string name="entry_title_edit">Wpis</string>
+    <string name="entry_amount_label">Zapłacona kwota</string>
+    <string name="entry_currency_label">Waluta</string>
+    <string name="entry_payment_label">Płatność</string>
+    <string name="entry_note_label">Notatka</string>
+    <string name="entry_date_label">Data</string>
+    <string name="entry_bank_label">Pobrane przez bank (opcjonalnie)</string>
+    <string name="entry_rate_label">Zapisany kurs</string>
+    <string name="entry_estimate_label">Szacunek</string>
+    <string name="entry_diff_label">Różnica</string>
+    <string name="entry_fee_note">Karta czy gotówka nie zmienia zapisanej kwoty. Wpisz zamiast tego, ile pobrał bank.</string>
+    <string name="entry_save">Zapisz</string>
+    <string name="entry_delete">Usuń</string>
+    <string name="entry_delete_confirm">Usunąć ten wpis?</string>
+    <string name="entry_keep">Zachowaj</string>
+    <string name="trips_title">Wszystkie podróże</string>
+    <string name="trips_menu_backup">Kopia wszystkich podróży</string>
+    <string name="trips_menu_restore">Przywróć z kopii</string>
+    <string name="trips_active">Aktywna</string>
+    <string name="trips_empty">Brak podróży. Rozpocznij ją z przelicznika.</string>
+    <string name="trips_delete">Usuń</string>
+    <string name="trips_delete_desc">Usuń %1$s</string>
+    <string name="trips_delete_title">Usunąć tę podróż?</string>
+    <string name="trips_delete_text">%1$s i wszystkie jej wpisy zostaną usunięte. Tego nie można cofnąć.</string>
+    <string name="trips_backup_saved">Zapisano kopię</string>
+    <string name="trips_restored">Przywrócono: %1$s, %2$s</string>
+    <string name="trips_restore_nothing">Nie ma nic nowego do przywrócenia</string>
+    <string name="trips_restore_error_not_a_backup">Ten plik nie jest kopią podróży Ticker</string>
+    <string name="trips_restore_error_newer_version">Ta kopia pochodzi z nowszej wersji Ticker</string>
+    <string name="trips_restore_error_corrupt">Plik kopii jest uszkodzony</string>
+    <plurals name="trips_count">
+        <item quantity="one">%d podróż</item>
+        <item quantity="few">%d podróże</item>
+        <item quantity="many">%d podróży</item>
+        <item quantity="other">%d podróży</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">%d wpis</item>
+        <item quantity="few">%d wpisy</item>
+        <item quantity="many">%d wpisów</item>
+        <item quantity="other">%d wpisu</item>
+    </plurals>
+    <string name="entry_error_trip_gone">Ta podróż już nie istnieje</string>
+    <string name="tab_trips">Podróże</string>
+    <string name="shortcut_trips_short">Podróże</string>
+    <string name="shortcut_trips_long">Otwórz swoje podróże</string>
+    <string name="trips_start">Nowa podróż</string>
+</resources>

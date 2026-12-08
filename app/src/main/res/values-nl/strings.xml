@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app -->
+    <string name="widget_description">Je favoriete koersen</string>
+    <string name="selection_label">Omrekenen</string>
+    <string name="widget_label">Ticker-koersen</string>
+    <string name="shortcut_scan_short">Prijs scannen</string>
+    <string name="shortcut_scan_long">Scan een prijs met de camera</string>
+    <string name="shortcut_charts_short">Grafieken</string>
+    <string name="shortcut_charts_long">Koersgrafieken openen</string>
+    <string name="tile_label">Ticker</string>
+    <string name="tab_convert">Omrekenen</string>
+    <string name="tab_charts">Grafieken</string>
+    <string name="tab_camera">Camera</string>
+
+    <!-- common -->
+    <string name="common_close">Sluiten</string>
+    <string name="common_retry">OPNIEUW</string>
+    <string name="common_on">Aan</string>
+    <string name="common_off">Uit</string>
+    <string name="common_selected">Geselecteerd</string>
+    <string name="incl_fee">incl. %1$s kosten</string>
+
+    <!-- keypad -->
+    <string name="keypad_backspace">Wissen (houd vast om alles te wissen)</string>
+
+    <!-- picker -->
+    <string name="picker_search_hint">Zoek op code of naam</string>
+    <string name="picker_fiat">FIAT</string>
+    <string name="picker_crypto">CRYPTO</string>
+    <string name="picker_no_match">Geen valuta gevonden voor \"%1$s\"</string>
+
+    <!-- sync -->
+    <string name="sync_live">BIJGEWERKT %1$s</string>
+    <string name="sync_partial">DEELS · SYNC %1$s</string>
+    <string name="sync_offline">OFFLINE · laatst %1$s</string>
+    <string name="sync_no_data">GEEN GEGEVENS</string>
+    <string name="sync_syncing">SYNCHRONISEREN…</string>
+    <string name="sync_just_now">zojuist</string>
+
+    <!-- fee -->
+    <string name="fee_set">Kosten instellen</string>
+    <string name="fee_card_desc">Kaartkosten %1$s</string>
+    <string name="fee_chip_on">KOSTEN +%1$s</string>
+    <string name="fee_chip_off">KOSTEN</string>
+    <string name="fee_sheet_title">KAARTKOSTEN</string>
+    <string name="fee_sheet_hint">Opgeteld bij omgerekende bedragen, zoals de opslag van je bank</string>
+    <string name="fee_lower">Kosten verlagen</string>
+    <string name="fee_raise">Kosten verhogen</string>
+
+    <!-- theme -->
+    <string name="theme_system">Systeem</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
+
+    <!-- rows -->
+    <string name="row_drag">Sleep om %1$s te verplaatsen</string>
+    <string name="row_remove">%1$s verwijderen</string>
+
+    <!-- convert -->
+    <string name="convert_title">KOERS</string>
+    <string name="convert_done">KLAAR</string>
+    <string name="convert_edit">Favorieten bewerken</string>
+    <string name="convert_refresh">Koersen vernieuwen</string>
+    <string name="convert_add">Valuta toevoegen</string>
+    <string name="convert_no_internet">Maak verbinding met internet om koersen te laden</string>
+
+    <!-- widget -->
+    <string name="widget_open_ticker">Open Ticker om koersen te laden</string>
+    <string name="widget_add_favourites">Voeg favorieten toe in Ticker</string>
+
+    <!-- charts -->
+    <string name="charts_title">GRAFIEKEN</string>
+    <string name="charts_unsave">Verwijderen uit bewaarde paren</string>
+    <string name="charts_save">Paar bewaren</string>
+    <string name="charts_swap">Paar omdraaien</string>
+    <string name="charts_stale">Vernieuwen mislukt · bewaarde gegevens</string>
+    <string name="charts_no_data">Nu geen grafiekgegevens voor dit paar</string>
+    <string name="charts_daily_only">Alleen daggegevens voor dit paar</string>
+    <string name="charts_high">HOOG</string>
+    <string name="charts_low">LAAG</string>
+    <string name="charts_avg">GEM.</string>
+    <string name="charts_saved_pairs">BEWAARDE PAREN · %1$s</string>
+    <string name="charts_choose_currency">Valuta kiezen</string>
+
+    <!-- selection -->
+    <string name="selection_change">Valuta wijzigen</string>
+    <string name="selection_no_amount">Geen bedrag in de geselecteerde tekst</string>
+    <string name="selection_open">OPENEN IN TICKER</string>
+
+    <!-- Settings -->
+    <string name="settings_title">INSTELLINGEN</string>
+    <string name="settings_open">Instellingen</string>
+    <string name="settings_language">TAAL</string>
+    <string name="settings_language_system">Systeemstandaard</string>
+    <string name="settings_appearance">WEERGAVE</string>
+    <string name="settings_about">Over Ticker</string>
+    <!-- about -->
+    <string name="about_title">OVER</string>
+    <string name="about_translations">Teksten in andere talen dan Engels en Hongaars zijn met machinevertaling gemaakt. Verbeteringen zijn welkom op GitHub.</string>
+    <string name="about_licence">LICENTIE</string>
+    <string name="about_back">Terug naar Over</string>
+    <string name="about_version">Versie %1$s</string>
+    <string name="about_source_code">BRONCODE</string>
+    <string name="about_rates">KOERSEN</string>
+    <string name="about_open_source">%1$s openen</string>
+    <string name="about_privacy_title">PRIVACY</string>
+    <string name="about_privacy_policy">PRIVACYBELEID</string>
+    <string name="about_oss_licences">OPENSOURCELICENTIES</string>
+    <string name="about_show_licence">Licentie tonen</string>
+    <string name="about_licence_missing">Licentietekst ontbreekt: %1$s</string>
+    <string name="about_legal">Ticker is vrije software: je mag het verspreiden en/of aanpassen onder de voorwaarden van de GNU General Public License, zoals gepubliceerd door de Free Software Foundation, versie 3 van de licentie of (naar keuze) een latere versie. Ticker wordt geleverd met ABSOLUUT GEEN GARANTIE; zie de licentie hieronder.</string>
+    <string name="about_disclaimer">Koersen zijn referentiekoersen, alleen ter informatie. Het zijn niet de koersen die een bank, kaart of wisselkantoor je geeft, en ze kunnen verouderd of onjuist zijn. De kaartkosten zijn een schatting. Niets in Ticker is financieel advies; controleer de echte koers voordat je betaalt.</string>
+    <string name="about_privacy">Geen account, advertenties, analytics of tracking. Camerabeelden worden op de telefoon gelezen en nooit opgeslagen of verzonden. De app downloadt alleen openbare wisselkoersen; die servers zien je IP-adres.</string>
+    <string name="about_source_ecb_detail">Euro-referentiekoersen (bron: ECB), opgehaald via Frankfurter. Kruiskoersen, dagveranderingen en grafieken zijn eigen berekeningen van Ticker op basis van deze koersen, geen ECB-cijfers.</string>
+    <string name="about_source_fawaz_detail">Overige valuta en alle cryptoprijzen, eenmaal per dag bijgewerkt. Publiek domein (CC0).</string>
+
+    <!-- camera -->
+    <string name="camera_title">CAMERA</string>
+    <string name="camera_permission_rationale">Ticker gebruikt de camera om prijzen op kaartjes te lezen en om te rekenen. Beelden worden op je telefoon verwerkt en verlaten die nooit.</string>
+    <string name="camera_allow">CAMERA TOESTAAN</string>
+    <string name="camera_open_settings">INSTELLINGEN OPENEN</string>
+    <string name="camera_to">naar</string>
+    <string name="camera_chip_from">Valuta op het kaartje</string>
+    <string name="camera_chip_to">Omrekenen naar</string>
+    <string name="camera_swap">Valuta omdraaien</string>
+    <string name="camera_torch_off">Zaklamp uit</string>
+    <string name="camera_torch_on">Zaklamp aan</string>
+    <string name="camera_open_in_convert">Openen in Omrekenen</string>
+    <string name="camera_tap_to_convert">tik om in Omrekenen te openen</string>
+    <string name="camera_locked">VASTGEZET · ontspanknop leest opnieuw</string>
+    <string name="camera_hold_still">Houd stil…</string>
+    <string name="camera_fit_receipt">Pas de hele bon in het kader</string>
+    <string name="camera_point_price">Richt het kader op een prijs</string>
+    <string name="camera_open_gallery">Bonfoto openen</string>
+    <string name="camera_mode_price">PRIJS</string>
+    <string name="camera_mode_receipt">BON</string>
+    <string name="camera_read_one">Eén prijs lezen</string>
+    <string name="camera_photograph_receipt">Bon fotograferen</string>
+    <string name="camera_shutter_receipt">Foto van de bon maken</string>
+    <string name="camera_shutter_again">Nog een prijs lezen</string>
+    <string name="camera_shutter_lock">Deze prijs vastzetten</string>
+
+    <!-- receipt -->
+    <string name="receipt_title">BON</string>
+    <string name="receipt_retake">OPNIEUW</string>
+    <string name="receipt_close">Bon sluiten</string>
+    <string name="receipt_chip_from">Valuta op de bon</string>
+    <string name="receipt_reading">Bon lezen…</string>
+    <string name="receipt_none">Geen prijzen gevonden. Probeer een vlakkere foto met meer licht.</string>
+    <string name="receipt_gallery">UIT GALERIJ</string>
+    <string name="receipt_leave_out">Weglaten</string>
+    <string name="receipt_include">Meetellen</string>
+    <string name="receipt_included">Meegeteld</string>
+    <string name="receipt_left_out">Weggelaten</string>
+    <string name="receipt_open_total">Totaal openen in Omrekenen</string>
+    <string name="receipt_total">TOTAAL</string>
+    <string name="receipt_says">Op de bon: %1$s</string>
+    <string name="receipt_misread">Sommige regels zijn mogelijk verkeerd gelezen — tik erop om ze weg te laten</string>
+    <string name="receipt_tap_open">Tik om in Omrekenen te openen</string>
+
+    <!-- relative times -->
+    <plurals name="sync_minutes_ago">
+        <item quantity="one">%d min geleden</item>
+        <item quantity="other">%d min geleden</item>
+    </plurals>
+    <plurals name="sync_hours_ago">
+        <item quantity="one">%d u geleden</item>
+        <item quantity="other">%d u geleden</item>
+    </plurals>
+    <plurals name="sync_days_ago">
+        <item quantity="one">%d d geleden</item>
+        <item quantity="other">%d d geleden</item>
+    </plurals>
+
+    <string name="trip_add">+ Voeg toe</string>
+    <string name="trip_add_desc">Dit bedrag aan de reis toevoegen</string>
+    <string name="trip_add_blocked_no_rates">Toevoegen kan nog niet: geen wisselkoersen</string>
+    <string name="trip_add_blocked_no_pair">Toevoegen kan niet: geen koers voor deze valuta</string>
+    <string name="trip_add_blocked_zero">Typ een bedrag om toe te voegen</string>
+    <string name="trip_saved">Bewaard in %1$s</string>
+    <string name="trip_undo">Ongedaan maken</string>
+    <string name="trip_editor_new">Nieuwe reis</string>
+    <string name="trip_editor_edit">Reis bewerken</string>
+    <string name="trip_name_label">Naam van de reis</string>
+    <string name="trip_home_label">Thuisvaluta</string>
+    <string name="trip_budget_label">Budget (optioneel)</string>
+    <string name="trip_start">Reis starten</string>
+    <string name="trip_save">Bewaren</string>
+    <string name="trip_cancel">Annuleren</string>
+    <string name="trip_error_name">Vul een naam in</string>
+    <string name="trip_error_budget">Vul een budget boven nul in, of laat leeg</string>
+    <string name="trip_home_locked">De valuta kan niet meer veranderen als een reis posten heeft</string>
+    <string name="trip_conflict">%1$s loopt nog.</string>
+    <string name="trip_end_and_start">%1$s beëindigen en starten</string>
+    <string name="trip_add_to_trip">Aan reis toevoegen</string>
+    <string name="trip_budget_left">nog %1$s</string>
+    <string name="trip_budget_over">%1$s boven budget</string>
+    <string name="trip_entry_default_convert">Omrekening</string>
+    <string name="trip_entry_default_receipt">Bon</string>
+    <string name="trip_entry_default_manual">Post</string>
+    <string name="trip_bank_tag">Door bank afgeschreven</string>
+    <string name="entry_rate_mixed">Gemengde bronnen · %1$s</string>
+    <string name="entry_error_amount">Vul een bedrag boven nul in</string>
+    <string name="entry_error_bank">Vul in wat de bank afschreef, of laat leeg</string>
+    <string name="trip_back">Terug</string>
+    <string name="trip_more">Meer</string>
+    <string name="trip_menu_edit">Reis bewerken</string>
+    <string name="trip_menu_end">Reis beëindigen</string>
+    <string name="trip_menu_csv">CSV bewaren</string>
+    <string name="trip_menu_all">Alle reizen</string>
+    <string name="trip_add_entry">Toevoegen</string>
+    <string name="trip_ended">Beëindigd</string>
+    <string name="trip_total_label">TOTAAL</string>
+    <string name="trip_average_label">Gemiddeld per dag</string>
+    <string name="trip_entries_label">Posten</string>
+    <string name="trip_empty">Nog geen posten. Voeg er hier een toe, of vanuit Omrekenen.</string>
+    <string name="trip_end_title">Deze reis beëindigen?</string>
+    <string name="trip_end_text">%1$s is dan niet meer de actieve reis. Je kunt hem nog openen en exporteren.</string>
+    <string name="trip_csv_saved">CSV bewaard</string>
+    <string name="trip_file_error">Dat bestand kan niet worden gebruikt</string>
+    <string name="trip_payment_card">Kaart</string>
+    <string name="trip_payment_cash">Contant</string>
+    <string name="entry_title_new">Nieuwe post</string>
+    <string name="entry_title_edit">Post</string>
+    <string name="entry_amount_label">Betaald bedrag</string>
+    <string name="entry_currency_label">Valuta</string>
+    <string name="entry_payment_label">Betaald met</string>
+    <string name="entry_note_label">Notitie</string>
+    <string name="entry_date_label">Datum</string>
+    <string name="entry_bank_label">Door bank afgeschreven (optioneel)</string>
+    <string name="entry_rate_label">Bewaarde koers</string>
+    <string name="entry_estimate_label">Schatting</string>
+    <string name="entry_diff_label">Verschil</string>
+    <string name="entry_fee_note">Kaart of contant verandert het bewaarde bedrag niet. Vul in plaats daarvan in wat de bank afschreef.</string>
+    <string name="entry_save">Bewaren</string>
+    <string name="entry_delete">Verwijderen</string>
+    <string name="entry_delete_confirm">Deze post verwijderen?</string>
+    <string name="entry_keep">Behouden</string>
+    <string name="trips_title">Alle reizen</string>
+    <string name="trips_menu_backup">Back-up van alle reizen</string>
+    <string name="trips_menu_restore">Terugzetten uit back-up</string>
+    <string name="trips_active">Actief</string>
+    <string name="trips_empty">Nog geen reizen. Start er een vanuit Omrekenen.</string>
+    <string name="trips_delete">Verwijderen</string>
+    <string name="trips_delete_desc">%1$s verwijderen</string>
+    <string name="trips_delete_title">Deze reis verwijderen?</string>
+    <string name="trips_delete_text">%1$s en alle posten worden verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="trips_backup_saved">Back-up bewaard</string>
+    <string name="trips_restored">Teruggezet: %1$s, %2$s</string>
+    <string name="trips_restore_nothing">Niets nieuws om terug te zetten</string>
+    <string name="trips_restore_error_not_a_backup">Dat bestand is geen back-up van Ticker-reizen</string>
+    <string name="trips_restore_error_newer_version">Die back-up komt van een nieuwere versie van Ticker</string>
+    <string name="trips_restore_error_corrupt">Het back-upbestand is beschadigd</string>
+    <plurals name="trips_count">
+        <item quantity="one">%d reis</item>
+        <item quantity="other">%d reizen</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">%d post</item>
+        <item quantity="other">%d posten</item>
+    </plurals>
+    <string name="entry_error_trip_gone">Deze reis bestaat niet meer</string>
+    <string name="tab_trips">Reizen</string>
+    <string name="shortcut_trips_short">Reizen</string>
+    <string name="shortcut_trips_long">Je reizen openen</string>
+    <string name="trips_start">Nieuwe reis</string>
+</resources>

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app -->
+    <string name="widget_description">Ваши избранные курсы</string>
+    <string name="selection_label">Конвертировать</string>
+    <string name="widget_label">Курсы Ticker</string>
+    <string name="shortcut_scan_short">Скан цены</string>
+    <string name="shortcut_scan_long">Отсканировать цену камерой</string>
+    <string name="shortcut_charts_short">Графики</string>
+    <string name="shortcut_charts_long">Открыть графики курсов</string>
+    <string name="tile_label">Ticker</string>
+    <string name="tab_convert">Курсы</string>
+    <string name="tab_charts">Графики</string>
+    <string name="tab_camera">Камера</string>
+
+    <!-- common -->
+    <string name="common_close">Закрыть</string>
+    <string name="common_retry">ПОВТОР</string>
+    <string name="common_on">Вкл.</string>
+    <string name="common_off">Выкл.</string>
+    <string name="common_selected">Выбрано</string>
+    <string name="incl_fee">с комиссией %1$s</string>
+
+    <!-- keypad -->
+    <string name="keypad_backspace">Стереть (удерживайте, чтобы очистить)</string>
+
+    <!-- picker -->
+    <string name="picker_search_hint">Код или название</string>
+    <string name="picker_fiat">ФИАТ</string>
+    <string name="picker_crypto">КРИПТО</string>
+    <string name="picker_no_match">Нет валюты по запросу \"%1$s\"</string>
+
+    <!-- sync -->
+    <string name="sync_live">ОБНОВЛЕНО %1$s</string>
+    <string name="sync_partial">ЧАСТИЧНО · %1$s</string>
+    <string name="sync_offline">ОФЛАЙН · обновлено %1$s</string>
+    <string name="sync_no_data">НЕТ ДАННЫХ</string>
+    <string name="sync_syncing">ОБНОВЛЕНИЕ…</string>
+    <string name="sync_just_now">только что</string>
+
+    <!-- fee -->
+    <string name="fee_set">Задать комиссию</string>
+    <string name="fee_card_desc">Комиссия по карте %1$s</string>
+    <string name="fee_chip_on">КОМ. +%1$s</string>
+    <string name="fee_chip_off">КОМ.</string>
+    <string name="fee_sheet_title">КОМИССИЯ ПО КАРТЕ</string>
+    <string name="fee_sheet_hint">Добавляется к суммам пересчёта, как наценка банка</string>
+    <string name="fee_lower">Уменьшить комиссию</string>
+    <string name="fee_raise">Увеличить комиссию</string>
+
+    <!-- theme -->
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+
+    <!-- rows -->
+    <string name="row_drag">Перетащите, чтобы переместить %1$s</string>
+    <string name="row_remove">Убрать %1$s</string>
+
+    <!-- convert -->
+    <string name="convert_title">КУРСЫ</string>
+    <string name="convert_done">ГОТОВО</string>
+    <string name="convert_edit">Изменить избранное</string>
+    <string name="convert_refresh">Обновить курсы</string>
+    <string name="convert_add">Добавить валюту</string>
+    <string name="convert_no_internet">Подключитесь к интернету, чтобы загрузить курсы</string>
+
+    <!-- widget -->
+    <string name="widget_open_ticker">Откройте Ticker, чтобы загрузить курсы</string>
+    <string name="widget_add_favourites">Добавьте избранное в Ticker</string>
+
+    <!-- charts -->
+    <string name="charts_title">ГРАФИКИ</string>
+    <string name="charts_unsave">Убрать из сохранённых пар</string>
+    <string name="charts_save">Сохранить пару</string>
+    <string name="charts_swap">Поменять местами</string>
+    <string name="charts_stale">Не удалось обновить · сохранённые данные</string>
+    <string name="charts_no_data">Сейчас нет данных для этой пары</string>
+    <string name="charts_daily_only">Для этой пары только дневные данные</string>
+    <string name="charts_high">МАКС.</string>
+    <string name="charts_low">МИН.</string>
+    <string name="charts_avg">СРЕДН.</string>
+    <string name="charts_saved_pairs">СОХРАНЁННЫЕ ПАРЫ · %1$s</string>
+    <string name="charts_choose_currency">Выбрать валюту</string>
+
+    <!-- selection -->
+    <string name="selection_change">Изменить валюту</string>
+    <string name="selection_no_amount">В выделенном тексте нет суммы</string>
+    <string name="selection_open">ОТКРЫТЬ В TICKER</string>
+
+    <!-- Settings -->
+    <string name="settings_title">НАСТРОЙКИ</string>
+    <string name="settings_open">Настройки</string>
+    <string name="settings_language">ЯЗЫК</string>
+    <string name="settings_language_system">Как в системе</string>
+    <string name="settings_appearance">ОФОРМЛЕНИЕ</string>
+    <string name="settings_about">О приложении Ticker</string>
+    <!-- about -->
+    <string name="about_title">О ПРОГРАММЕ</string>
+    <string name="about_translations">Тексты на всех языках, кроме английского и венгерского, подготовлены с помощью машинного перевода. Исправления приветствуются на GitHub.</string>
+    <string name="about_licence">ЛИЦЕНЗИЯ</string>
+    <string name="about_back">Назад к сведениям</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_source_code">ИСХОДНЫЙ КОД</string>
+    <string name="about_rates">КУРСЫ</string>
+    <string name="about_open_source">Открыть %1$s</string>
+    <string name="about_privacy_title">КОНФИДЕНЦИАЛЬНОСТЬ</string>
+    <string name="about_privacy_policy">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</string>
+    <string name="about_oss_licences">ОТКРЫТЫЕ ЛИЦЕНЗИИ</string>
+    <string name="about_show_licence">Показать лицензию</string>
+    <string name="about_licence_missing">Нет текста лицензии: %1$s</string>
+    <string name="about_legal">Ticker — свободное программное обеспечение: вы можете распространять и/или изменять его на условиях GNU General Public License, опубликованной Free Software Foundation, версии 3 или (по вашему выбору) любой более поздней. Ticker поставляется БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ; подробности — в лицензии ниже.</string>
+    <string name="about_disclaimer">Курсы справочные и приводятся только для информации. Это не те курсы, которые предложат банк, карта или обменник; они могут быть устаревшими или неверными. Комиссия по карте — оценка. Ничто в Ticker не является финансовым советом; перед оплатой проверьте реальный курс.</string>
+    <string name="about_privacy">Без аккаунта, рекламы, аналитики и слежки. Изображения с камеры распознаются на телефоне и никогда не сохраняются и не отправляются. Приложение загружает только открытые курсы валют; эти серверы видят ваш IP-адрес.</string>
+    <string name="about_source_ecb_detail">Справочные курсы евро (источник: ЕЦБ), получаемые через Frankfurter. Кросс-курсы, дневные изменения и графики — собственные расчёты Ticker по этим курсам, а не данные ЕЦБ.</string>
+    <string name="about_source_fawaz_detail">Остальные валюты и все цены криптовалют, обновление раз в день. Общественное достояние (CC0).</string>
+
+    <!-- camera -->
+    <string name="camera_title">КАМЕРА</string>
+    <string name="camera_permission_rationale">Ticker использует камеру, чтобы читать цены на ценниках и пересчитывать их. Изображения обрабатываются на телефоне и не покидают его.</string>
+    <string name="camera_allow">РАЗРЕШИТЬ КАМЕРУ</string>
+    <string name="camera_open_settings">ОТКРЫТЬ НАСТРОЙКИ</string>
+    <string name="camera_to">в</string>
+    <string name="camera_chip_from">Валюта на ценнике</string>
+    <string name="camera_chip_to">Пересчитать в</string>
+    <string name="camera_swap">Поменять валюты</string>
+    <string name="camera_torch_off">Выключить фонарик</string>
+    <string name="camera_torch_on">Включить фонарик</string>
+    <string name="camera_open_in_convert">Открыть в курсах</string>
+    <string name="camera_tap_to_convert">нажмите, чтобы открыть в курсах</string>
+    <string name="camera_locked">ЗАФИКСИРОВАНО · затвор читает снова</string>
+    <string name="camera_hold_still">Не двигайте телефон…</string>
+    <string name="camera_fit_receipt">Поместите весь чек в рамку</string>
+    <string name="camera_point_price">Наведите рамку на цену</string>
+    <string name="camera_open_gallery">Открыть фото чека</string>
+    <string name="camera_mode_price">ЦЕНА</string>
+    <string name="camera_mode_receipt">ЧЕК</string>
+    <string name="camera_read_one">Считать одну цену</string>
+    <string name="camera_photograph_receipt">Сфотографировать чек</string>
+    <string name="camera_shutter_receipt">Сделать фото чека</string>
+    <string name="camera_shutter_again">Считать другую цену</string>
+    <string name="camera_shutter_lock">Зафиксировать цену</string>
+
+    <!-- receipt -->
+    <string name="receipt_title">ЧЕК</string>
+    <string name="receipt_retake">ЗАНОВО</string>
+    <string name="receipt_close">Закрыть чек</string>
+    <string name="receipt_chip_from">Валюта в чеке</string>
+    <string name="receipt_reading">Распознавание чека…</string>
+    <string name="receipt_none">Цены не найдены. Сделайте фото ровнее и при лучшем свете.</string>
+    <string name="receipt_gallery">ИЗ ГАЛЕРЕИ</string>
+    <string name="receipt_leave_out">Исключить</string>
+    <string name="receipt_include">Учесть</string>
+    <string name="receipt_included">Учтено</string>
+    <string name="receipt_left_out">Исключено</string>
+    <string name="receipt_open_total">Открыть сумму в курсах</string>
+    <string name="receipt_total">ИТОГО</string>
+    <string name="receipt_says">В чеке: %1$s</string>
+    <string name="receipt_misread">Некоторые строки могли распознаться неверно — нажмите, чтобы исключить</string>
+    <string name="receipt_tap_open">Нажмите, чтобы открыть в курсах</string>
+
+    <!-- relative times -->
+    <plurals name="sync_minutes_ago">
+        <item quantity="one">%d мин назад</item>
+        <item quantity="few">%d мин назад</item>
+        <item quantity="many">%d мин назад</item>
+        <item quantity="other">%d мин назад</item>
+    </plurals>
+    <plurals name="sync_hours_ago">
+        <item quantity="one">%d ч назад</item>
+        <item quantity="few">%d ч назад</item>
+        <item quantity="many">%d ч назад</item>
+        <item quantity="other">%d ч назад</item>
+    </plurals>
+    <plurals name="sync_days_ago">
+        <item quantity="one">%d дн. назад</item>
+        <item quantity="few">%d дн. назад</item>
+        <item quantity="many">%d дн. назад</item>
+        <item quantity="other">%d дн. назад</item>
+    </plurals>
+
+    <string name="trip_add">+ Внести</string>
+    <string name="trip_add_desc">Добавить эту сумму в поездку</string>
+    <string name="trip_add_blocked_no_rates">Пока нельзя добавить: нет курсов</string>
+    <string name="trip_add_blocked_no_pair">Нельзя добавить: нет курса этой валюты</string>
+    <string name="trip_add_blocked_zero">Введите сумму для добавления</string>
+    <string name="trip_saved">Сохранено в «%1$s»</string>
+    <string name="trip_undo">Отменить</string>
+    <string name="trip_editor_new">Новая поездка</string>
+    <string name="trip_editor_edit">Изменить поездку</string>
+    <string name="trip_name_label">Название поездки</string>
+    <string name="trip_home_label">Домашняя валюта</string>
+    <string name="trip_budget_label">Бюджет (необязательно)</string>
+    <string name="trip_start">Начать</string>
+    <string name="trip_save">Сохранить</string>
+    <string name="trip_cancel">Отмена</string>
+    <string name="trip_error_name">Введите название</string>
+    <string name="trip_error_budget">Введите бюджет больше нуля или оставьте пустым</string>
+    <string name="trip_home_locked">Валюту нельзя изменить, когда в поездке есть записи</string>
+    <string name="trip_conflict">Поездка «%1$s» ещё идёт.</string>
+    <string name="trip_end_and_start">Завершить «%1$s» и начать</string>
+    <string name="trip_add_to_trip">Добавить в поездку</string>
+    <string name="trip_budget_left">осталось %1$s</string>
+    <string name="trip_budget_over">сверх бюджета %1$s</string>
+    <string name="trip_entry_default_convert">Пересчёт</string>
+    <string name="trip_entry_default_receipt">Чек</string>
+    <string name="trip_entry_default_manual">Запись</string>
+    <string name="trip_bank_tag">Списано банком</string>
+    <string name="entry_rate_mixed">Разные источники · %1$s</string>
+    <string name="entry_error_amount">Введите сумму больше нуля</string>
+    <string name="entry_error_bank">Введите, сколько списал банк, или оставьте пустым</string>
+    <string name="trip_back">Назад</string>
+    <string name="trip_more">Ещё</string>
+    <string name="trip_menu_edit">Изменить поездку</string>
+    <string name="trip_menu_end">Завершить поездку</string>
+    <string name="trip_menu_csv">Сохранить CSV</string>
+    <string name="trip_menu_all">Все поездки</string>
+    <string name="trip_add_entry">Добавить</string>
+    <string name="trip_ended">Завершена</string>
+    <string name="trip_total_label">ИТОГО</string>
+    <string name="trip_average_label">В среднем за день</string>
+    <string name="trip_entries_label">Записи</string>
+    <string name="trip_empty">Пока нет записей. Добавьте здесь или из курсов.</string>
+    <string name="trip_end_title">Завершить эту поездку?</string>
+    <string name="trip_end_text">«%1$s» перестанет быть активной поездкой. Её по-прежнему можно открыть и экспортировать.</string>
+    <string name="trip_csv_saved">CSV сохранён</string>
+    <string name="trip_file_error">Не удалось использовать этот файл</string>
+    <string name="trip_payment_card">Карта</string>
+    <string name="trip_payment_cash">Наличные</string>
+    <string name="entry_title_new">Новая запись</string>
+    <string name="entry_title_edit">Запись</string>
+    <string name="entry_amount_label">Оплаченная сумма</string>
+    <string name="entry_currency_label">Валюта</string>
+    <string name="entry_payment_label">Способ оплаты</string>
+    <string name="entry_note_label">Заметка</string>
+    <string name="entry_date_label">Дата</string>
+    <string name="entry_bank_label">Списано банком (необязательно)</string>
+    <string name="entry_rate_label">Сохранённый курс</string>
+    <string name="entry_estimate_label">Оценка</string>
+    <string name="entry_diff_label">Разница</string>
+    <string name="entry_fee_note">Карта или наличные не меняют сохранённую сумму. Вместо этого введите, сколько списал банк.</string>
+    <string name="entry_save">Сохранить</string>
+    <string name="entry_delete">Удалить</string>
+    <string name="entry_delete_confirm">Удалить эту запись?</string>
+    <string name="entry_keep">Оставить</string>
+    <string name="trips_title">Все поездки</string>
+    <string name="trips_menu_backup">Резервная копия поездок</string>
+    <string name="trips_menu_restore">Восстановить из копии</string>
+    <string name="trips_active">Активна</string>
+    <string name="trips_empty">Поездок пока нет. Начните из раздела курсов.</string>
+    <string name="trips_delete">Удалить</string>
+    <string name="trips_delete_desc">Удалить «%1$s»</string>
+    <string name="trips_delete_title">Удалить эту поездку?</string>
+    <string name="trips_delete_text">«%1$s» и все записи будут удалены. Это нельзя отменить.</string>
+    <string name="trips_backup_saved">Копия сохранена</string>
+    <string name="trips_restored">Восстановлено: %1$s, %2$s</string>
+    <string name="trips_restore_nothing">Нечего восстанавливать</string>
+    <string name="trips_restore_error_not_a_backup">Этот файл не является копией поездок Ticker</string>
+    <string name="trips_restore_error_newer_version">Эта копия создана более новой версией Ticker</string>
+    <string name="trips_restore_error_corrupt">Файл копии повреждён</string>
+    <plurals name="trips_count">
+        <item quantity="one">%d поездка</item>
+        <item quantity="few">%d поездки</item>
+        <item quantity="many">%d поездок</item>
+        <item quantity="other">%d поездки</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">%d запись</item>
+        <item quantity="few">%d записи</item>
+        <item quantity="many">%d записей</item>
+        <item quantity="other">%d записи</item>
+    </plurals>
+    <string name="entry_error_trip_gone">Этой поездки больше нет</string>
+    <string name="tab_trips">Поездки</string>
+    <string name="shortcut_trips_short">Поездки</string>
+    <string name="shortcut_trips_long">Открыть ваши поездки</string>
+    <string name="trips_start">Новая</string>
+</resources>

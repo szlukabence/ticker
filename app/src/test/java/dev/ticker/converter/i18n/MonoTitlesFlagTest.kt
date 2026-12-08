@@ -15,10 +15,11 @@ class MonoTitlesFlagTest {
         assertEquals(false, flag("values"))
     }
 
-    // Android takes a resource missing from the first language from a later one, so a German-app-on-a-Russian-phone
-    // would get the Russian flag unless every language sets its own.
+    // Android takes a resource missing from the first language from a later one, so a German app on a Russian phone
+    // would get the Russian flag unless every language sets its own. With the flag in exactly the folders that have
+    // strings, it resolves the same way the texts do (no values-en: English comes from values/ for both).
     @Test fun everyLanguageSetsTheFlagItself() {
-        val languages = dirs.filter { File(it, "strings.xml").exists() }.map { it.name } + "values-en"
+        val languages = dirs.filter { File(it, "strings.xml").exists() }.map { it.name }
         val unset = languages.filter { flag(it) == null }
         assertTrue("mono_titles not set in $unset", unset.isEmpty())
     }

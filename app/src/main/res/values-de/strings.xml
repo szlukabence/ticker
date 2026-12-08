@@ -97,7 +97,7 @@
     <string name="settings_about">Über Ticker</string>
     <!-- about -->
     <string name="about_title">ÜBER</string>
-    <string name="about_translations">Die deutschen, französischen, spanischen, italienischen und portugiesischen Texte wurden maschinell übersetzt. Korrekturen sind auf GitHub willkommen.</string>
+    <string name="about_translations">Texte in anderen Sprachen als Englisch und Ungarisch wurden maschinell übersetzt. Korrekturen sind auf GitHub willkommen.</string>
     <string name="about_licence">LIZENZ</string>
     <string name="about_back">Zurück zu Über</string>
     <string name="about_version">Version %1$s</string>

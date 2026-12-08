@@ -72,7 +72,7 @@
     <string name="settings_appearance">MEGJELENÉS</string>
     <string name="settings_about">A Tickerről</string>
     <string name="about_title">NÉVJEGY</string>
-    <string name="about_translations">A német, francia, spanyol, olasz és portugál szövegek gépi fordítással készültek. A javításokat szívesen fogadjuk a GitHubon.</string>
+    <string name="about_translations">Az angolon és a magyaron kívüli nyelvek szövegei gépi fordítással készültek. A javításokat szívesen fogadjuk a GitHubon.</string>
     <string name="about_licence">LICENC</string>
     <string name="about_back">Vissza a Névjegyhez</string>
     <string name="about_version">Verzió: %1$s</string>

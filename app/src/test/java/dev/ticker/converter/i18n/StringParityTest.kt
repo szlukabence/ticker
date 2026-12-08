@@ -2,6 +2,7 @@ package dev.ticker.converter.i18n
 
 import dev.ticker.converter.testutil.StringsXml
 import dev.ticker.converter.testutil.placeholders
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -9,7 +10,7 @@ class StringParityTest {
     private val en = StringsXml.load("src/main/res/values/strings.xml")
 
     /** Every translation, by its resource-folder qualifier (values-<qualifier>). */
-    private val translations = listOf("hu", "de", "fr", "es", "it", "pt-rBR")
+    private val translations = listOf("hu", "de", "fr", "es", "it", "pt-rBR", "pl", "nl", "tr", "cs", "ru", "uk")
         .associateWith { StringsXml.load("src/main/res/values-$it/strings.xml") }
 
     @Test fun everyLanguageHasEveryKey() {
@@ -44,4 +45,19 @@ class StringParityTest {
         }
         assertTrue("plurals missing one/other: $bad", bad.isEmpty())
     }
+
+    private val forms = listOf("pl", "cs", "ru", "uk").associateWith { setOf("one", "few", "many", "other") } +
+        listOf("fr", "es", "it", "pt-rBR").associateWith { setOf("one", "many", "other") }
+
+    @Test fun pluralsHaveTheFormsTheLanguageNeeds() {
+        val bad = forms.flatMap { (lang, need) ->
+            translations.getValue(lang).plurals.filterValues { !it.keys.containsAll(need) }.keys.map { "$lang:$it" }
+        }
+        assertTrue("plurals missing forms: $bad", bad.isEmpty())
+    }
+
+    @Test fun aboutNoteNamesNoLanguage() = assertEquals(
+        "Texts in languages other than English and Hungarian were drafted with machine translation. Corrections are welcome on GitHub.",
+        en.strings["about_translations"],
+    )
 }

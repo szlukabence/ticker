@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app -->
+    <string name="widget_description">Favori kurlarınız</string>
+    <string name="selection_label">Çevir</string>
+    <string name="widget_label">Ticker kurları</string>
+    <string name="shortcut_scan_short">Fiyat tara</string>
+    <string name="shortcut_scan_long">Kamerayla fiyat tarayın</string>
+    <string name="shortcut_charts_short">Grafikler</string>
+    <string name="shortcut_charts_long">Kur grafiklerini aç</string>
+    <string name="tile_label">Ticker</string>
+    <string name="tab_convert">Çevir</string>
+    <string name="tab_charts">Grafikler</string>
+    <string name="tab_camera">Kamera</string>
+
+    <!-- common -->
+    <string name="common_close">Kapat</string>
+    <string name="common_retry">TEKRAR DENE</string>
+    <string name="common_on">Açık</string>
+    <string name="common_off">Kapalı</string>
+    <string name="common_selected">Seçili</string>
+    <string name="incl_fee">%1$s komisyon dahil</string>
+
+    <!-- keypad -->
+    <string name="keypad_backspace">Sil (tümünü silmek için basılı tutun)</string>
+
+    <!-- picker -->
+    <string name="picker_search_hint">Kod veya ad arayın</string>
+    <string name="picker_fiat">İTİBARİ</string>
+    <string name="picker_crypto">KRİPTO</string>
+    <string name="picker_no_match">\"%1$s\" ile eşleşen para birimi yok</string>
+
+    <!-- sync -->
+    <string name="sync_live">EŞİTLENDİ %1$s</string>
+    <string name="sync_partial">KISMİ · EŞİTLEME %1$s</string>
+    <string name="sync_offline">ÇEVRİMDIŞI · son %1$s</string>
+    <string name="sync_no_data">VERİ YOK</string>
+    <string name="sync_syncing">EŞİTLENİYOR…</string>
+    <string name="sync_just_now">az önce</string>
+
+    <!-- fee -->
+    <string name="fee_set">Komisyon belirle</string>
+    <string name="fee_card_desc">Kart komisyonu %1$s</string>
+    <string name="fee_chip_on">KOM. +%1$s</string>
+    <string name="fee_chip_off">KOM.</string>
+    <string name="fee_sheet_title">KART KOMİSYONU</string>
+    <string name="fee_sheet_hint">Bankanızın farkı gibi, çevrilen tutarlara eklenir</string>
+    <string name="fee_lower">Komisyonu azalt</string>
+    <string name="fee_raise">Komisyonu artır</string>
+
+    <!-- theme -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+
+    <!-- rows -->
+    <string name="row_drag">%1$s sırasını değiştirmek için sürükleyin</string>
+    <string name="row_remove">%1$s kaldır</string>
+
+    <!-- convert -->
+    <string name="convert_title">ÇEVİR</string>
+    <string name="convert_done">BİTTİ</string>
+    <string name="convert_edit">Favorileri düzenle</string>
+    <string name="convert_refresh">Kurları yenile</string>
+    <string name="convert_add">Para birimi ekle</string>
+    <string name="convert_no_internet">Kurları yüklemek için internete bağlanın</string>
+
+    <!-- widget -->
+    <string name="widget_open_ticker">Kurları yüklemek için Ticker\'ı açın</string>
+    <string name="widget_add_favourites">Ticker\'da favori ekleyin</string>
+
+    <!-- charts -->
+    <string name="charts_title">GRAFİKLER</string>
+    <string name="charts_unsave">Kayıtlı paritelerden kaldır</string>
+    <string name="charts_save">Pariteyi kaydet</string>
+    <string name="charts_swap">Pariteyi ters çevir</string>
+    <string name="charts_stale">Yenilenemedi · kayıtlı veriler</string>
+    <string name="charts_no_data">Bu parite için şu an grafik verisi yok</string>
+    <string name="charts_daily_only">Bu paritede yalnızca günlük veri var</string>
+    <string name="charts_high">YÜKSEK</string>
+    <string name="charts_low">DÜŞÜK</string>
+    <string name="charts_avg">ORT.</string>
+    <string name="charts_saved_pairs">KAYITLI PARİTELER · %1$s</string>
+    <string name="charts_choose_currency">Para birimi seçin</string>
+
+    <!-- selection -->
+    <string name="selection_change">Para birimini değiştir</string>
+    <string name="selection_no_amount">Seçili metinde tutar yok</string>
+    <string name="selection_open">TICKER\'DA AÇ</string>
+
+    <!-- Settings -->
+    <string name="settings_title">AYARLAR</string>
+    <string name="settings_open">Ayarlar</string>
+    <string name="settings_language">DİL</string>
+    <string name="settings_language_system">Sistem varsayılanı</string>
+    <string name="settings_appearance">GÖRÜNÜM</string>
+    <string name="settings_about">Ticker hakkında</string>
+    <!-- about -->
+    <string name="about_title">HAKKINDA</string>
+    <string name="about_translations">İngilizce ve Macarca dışındaki metinler makine çevirisiyle hazırlandı. Düzeltmeler GitHub\'da memnuniyetle karşılanır.</string>
+    <string name="about_licence">LİSANS</string>
+    <string name="about_back">Hakkında\'ya dön</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_source_code">KAYNAK KOD</string>
+    <string name="about_rates">KURLAR</string>
+    <string name="about_open_source">%1$s sitesini aç</string>
+    <string name="about_privacy_title">GİZLİLİK</string>
+    <string name="about_privacy_policy">GİZLİLİK POLİTİKASI</string>
+    <string name="about_oss_licences">AÇIK KAYNAK LİSANSLARI</string>
+    <string name="about_show_licence">Lisansı göster</string>
+    <string name="about_licence_missing">Lisans metni eksik: %1$s</string>
+    <string name="about_legal">Ticker özgür bir yazılımdır: Free Software Foundation tarafından yayımlanan GNU General Public License\'ın 3. sürümü veya (tercihinize göre) daha sonraki bir sürümünün koşulları altında dağıtabilir ve/veya değiştirebilirsiniz. Ticker HİÇBİR GARANTİ OLMADAN sunulur; ayrıntılar için aşağıdaki lisansa bakın.</string>
+    <string name="about_disclaimer">Kurlar referans kurlardır ve yalnızca bilgi içindir. Bir bankanın, kartın veya döviz bürosunun size vereceği kurlar değildir; güncel olmayabilir veya yanlış olabilir. Kart komisyonu tahminidir. Ticker\'daki hiçbir şey finansal tavsiye değildir; ödemeden önce gerçek kuru kontrol edin.</string>
+    <string name="about_privacy">Hesap, reklam, analiz veya izleme yok. Kamera görüntüleri telefonda okunur, asla saklanmaz veya gönderilmez. Uygulama yalnızca herkese açık döviz kurlarını indirir; o sunucular IP adresinizi görür.</string>
+    <string name="about_source_ecb_detail">Euro döviz referans kurları (kaynak: ECB), Frankfurter üzerinden alınır. Çapraz kurlar, günlük değişimler ve grafikler Ticker\'ın bu kurlardan yaptığı hesaplardır, ECB verisi değildir.</string>
+    <string name="about_source_fawaz_detail">Diğer para birimleri ve tüm kripto fiyatları, günde bir güncellenir. Kamu malı (CC0).</string>
+
+    <!-- camera -->
+    <string name="camera_title">KAMERA</string>
+    <string name="camera_permission_rationale">Ticker, etiketlerdeki fiyatları okuyup çevirmek için kamerayı kullanır. Görüntüler telefonunuzda işlenir ve asla dışarı çıkmaz.</string>
+    <string name="camera_allow">KAMERAYA İZİN VER</string>
+    <string name="camera_open_settings">AYARLARI AÇ</string>
+    <string name="camera_to">şuna</string>
+    <string name="camera_chip_from">Etiketteki para birimi</string>
+    <string name="camera_chip_to">Şuna çevir</string>
+    <string name="camera_swap">Para birimlerini değiştir</string>
+    <string name="camera_torch_off">Feneri kapat</string>
+    <string name="camera_torch_on">Feneri aç</string>
+    <string name="camera_open_in_convert">Çevir\'de aç</string>
+    <string name="camera_tap_to_convert">Çevir\'de açmak için dokunun</string>
+    <string name="camera_locked">KİLİTLİ · deklanşör yeniden okur</string>
+    <string name="camera_hold_still">Sabit tutun…</string>
+    <string name="camera_fit_receipt">Fişin tamamını çerçeveye sığdırın</string>
+    <string name="camera_point_price">Kutuyu bir fiyata doğrultun</string>
+    <string name="camera_open_gallery">Fiş fotoğrafı aç</string>
+    <string name="camera_mode_price">FİYAT</string>
+    <string name="camera_mode_receipt">FİŞ</string>
+    <string name="camera_read_one">Tek fiyat oku</string>
+    <string name="camera_photograph_receipt">Fiş fotoğrafla</string>
+    <string name="camera_shutter_receipt">Fiş fotoğrafı çek</string>
+    <string name="camera_shutter_again">Başka bir fiyat oku</string>
+    <string name="camera_shutter_lock">Bu fiyatı kilitle</string>
+
+    <!-- receipt -->
+    <string name="receipt_title">FİŞ</string>
+    <string name="receipt_retake">YENİDEN</string>
+    <string name="receipt_close">Fişi kapat</string>
+    <string name="receipt_chip_from">Fişteki para birimi</string>
+    <string name="receipt_reading">Fiş okunuyor…</string>
+    <string name="receipt_none">Fiyat bulunamadı. Daha düz ve aydınlık bir fotoğraf deneyin.</string>
+    <string name="receipt_gallery">GALERİDEN</string>
+    <string name="receipt_leave_out">Dışarıda bırak</string>
+    <string name="receipt_include">Dahil et</string>
+    <string name="receipt_included">Dahil</string>
+    <string name="receipt_left_out">Dışarıda</string>
+    <string name="receipt_open_total">Toplamı Çevir\'de aç</string>
+    <string name="receipt_total">TOPLAM</string>
+    <string name="receipt_says">Fişte yazan: %1$s</string>
+    <string name="receipt_misread">Bazı satırlar yanlış okunmuş olabilir — çıkarmak için dokunun</string>
+    <string name="receipt_tap_open">Çevir\'de açmak için dokunun</string>
+
+    <!-- relative times -->
+    <plurals name="sync_minutes_ago">
+        <item quantity="one">%d dk önce</item>
+        <item quantity="other">%d dk önce</item>
+    </plurals>
+    <plurals name="sync_hours_ago">
+        <item quantity="one">%d sa önce</item>
+        <item quantity="other">%d sa önce</item>
+    </plurals>
+    <plurals name="sync_days_ago">
+        <item quantity="one">%d gün önce</item>
+        <item quantity="other">%d gün önce</item>
+    </plurals>
+
+    <string name="trip_add">+ Ekle</string>
+    <string name="trip_add_desc">Bu tutarı geziye ekle</string>
+    <string name="trip_add_blocked_no_rates">Henüz eklenemez: döviz kuru yok</string>
+    <string name="trip_add_blocked_no_pair">Eklenemiyor: bu para biriminin kuru yok</string>
+    <string name="trip_add_blocked_zero">Eklemek için bir tutar yazın</string>
+    <string name="trip_saved">%1$s gezisine kaydedildi</string>
+    <string name="trip_undo">Geri al</string>
+    <string name="trip_editor_new">Yeni gezi</string>
+    <string name="trip_editor_edit">Geziyi düzenle</string>
+    <string name="trip_name_label">Gezi adı</string>
+    <string name="trip_home_label">Ana para birimi</string>
+    <string name="trip_budget_label">Bütçe (isteğe bağlı)</string>
+    <string name="trip_start">Geziyi başlat</string>
+    <string name="trip_save">Kaydet</string>
+    <string name="trip_cancel">İptal</string>
+    <string name="trip_error_name">Bir ad girin</string>
+    <string name="trip_error_budget">Sıfırdan büyük bir bütçe girin veya boş bırakın</string>
+    <string name="trip_home_locked">Gezide kayıt varken para birimi değiştirilemez</string>
+    <string name="trip_conflict">%1$s hâlâ sürüyor.</string>
+    <string name="trip_end_and_start">%1$s gezisini bitir ve başlat</string>
+    <string name="trip_add_to_trip">Geziye ekle</string>
+    <string name="trip_budget_left">%1$s kaldı</string>
+    <string name="trip_budget_over">bütçe %1$s aşıldı</string>
+    <string name="trip_entry_default_convert">Çeviri</string>
+    <string name="trip_entry_default_receipt">Fiş</string>
+    <string name="trip_entry_default_manual">Kayıt</string>
+    <string name="trip_bank_tag">Bankanın çektiği</string>
+    <string name="entry_rate_mixed">Karışık kaynaklar · %1$s</string>
+    <string name="entry_error_amount">Sıfırdan büyük bir tutar girin</string>
+    <string name="entry_error_bank">Bankanın çektiği tutarı girin veya boş bırakın</string>
+    <string name="trip_back">Geri</string>
+    <string name="trip_more">Diğer</string>
+    <string name="trip_menu_edit">Geziyi düzenle</string>
+    <string name="trip_menu_end">Geziyi bitir</string>
+    <string name="trip_menu_csv">CSV kaydet</string>
+    <string name="trip_menu_all">Tüm geziler</string>
+    <string name="trip_add_entry">Ekle</string>
+    <string name="trip_ended">Bitti</string>
+    <string name="trip_total_label">TOPLAM</string>
+    <string name="trip_average_label">Günlük ortalama</string>
+    <string name="trip_entries_label">Kayıtlar</string>
+    <string name="trip_empty">Henüz kayıt yok. Buradan veya Çevir\'den ekleyin.</string>
+    <string name="trip_end_title">Bu gezi bitirilsin mi?</string>
+    <string name="trip_end_text">%1$s artık etkin gezi olmayacak. Yine de açıp dışa aktarabilirsiniz.</string>
+    <string name="trip_csv_saved">CSV kaydedildi</string>
+    <string name="trip_file_error">Bu dosya kullanılamadı</string>
+    <string name="trip_payment_card">Kart</string>
+    <string name="trip_payment_cash">Nakit</string>
+    <string name="entry_title_new">Yeni kayıt</string>
+    <string name="entry_title_edit">Kayıt</string>
+    <string name="entry_amount_label">Ödenen tutar</string>
+    <string name="entry_currency_label">Para birimi</string>
+    <string name="entry_payment_label">Ödeme şekli</string>
+    <string name="entry_note_label">Not</string>
+    <string name="entry_date_label">Tarih</string>
+    <string name="entry_bank_label">Bankanın çektiği (isteğe bağlı)</string>
+    <string name="entry_rate_label">Kayıtlı kur</string>
+    <string name="entry_estimate_label">Tahmin</string>
+    <string name="entry_diff_label">Fark</string>
+    <string name="entry_fee_note">Kart veya nakit, kayıtlı tutarı değiştirmez. Bunun yerine bankanın çektiği tutarı girin.</string>
+    <string name="entry_save">Kaydet</string>
+    <string name="entry_delete">Sil</string>
+    <string name="entry_delete_confirm">Bu kayıt silinsin mi?</string>
+    <string name="entry_keep">Sakla</string>
+    <string name="trips_title">Tüm geziler</string>
+    <string name="trips_menu_backup">Tüm gezileri yedekle</string>
+    <string name="trips_menu_restore">Yedekten geri yükle</string>
+    <string name="trips_active">Etkin</string>
+    <string name="trips_empty">Henüz gezi yok. Çevir\'den bir tane başlatın.</string>
+    <string name="trips_delete">Sil</string>
+    <string name="trips_delete_desc">%1$s gezisini sil</string>
+    <string name="trips_delete_title">Bu gezi silinsin mi?</string>
+    <string name="trips_delete_text">%1$s ve tüm kayıtları silinecek. Bu geri alınamaz.</string>
+    <string name="trips_backup_saved">Yedek kaydedildi</string>
+    <string name="trips_restored">Geri yüklendi: %1$s, %2$s</string>
+    <string name="trips_restore_nothing">Geri yüklenecek yeni bir şey yok</string>
+    <string name="trips_restore_error_not_a_backup">Bu dosya bir Ticker gezi yedeği değil</string>
+    <string name="trips_restore_error_newer_version">Bu yedek Ticker\'ın daha yeni bir sürümünden</string>
+    <string name="trips_restore_error_corrupt">Yedek dosyası bozuk</string>
+    <plurals name="trips_count">
+        <item quantity="one">%d gezi</item>
+        <item quantity="other">%d gezi</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">%d kayıt</item>
+        <item quantity="other">%d kayıt</item>
+    </plurals>
+    <string name="entry_error_trip_gone">Bu gezi artık yok</string>
+    <string name="tab_trips">Geziler</string>
+    <string name="shortcut_trips_short">Geziler</string>
+    <string name="shortcut_trips_long">Gezilerinizi açın</string>
+    <string name="trips_start">Yeni gezi</string>
+</resources>

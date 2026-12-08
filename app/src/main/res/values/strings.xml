@@ -97,7 +97,7 @@
     <string name="settings_about">About Ticker</string>
     <!-- about -->
     <string name="about_title">ABOUT</string>
-    <string name="about_translations">The German, French, Spanish, Italian and Portuguese texts were drafted with machine translation. Corrections are welcome on GitHub.</string>
+    <string name="about_translations">Texts in languages other than English and Hungarian were drafted with machine translation. Corrections are welcome on GitHub.</string>
     <string name="about_licence">LICENCE</string>
     <string name="about_back">Back to About</string>
     <string name="about_version">Version %1$s</string>

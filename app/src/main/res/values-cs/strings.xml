@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app -->
+    <string name="widget_description">Vaše oblíbené kurzy</string>
+    <string name="selection_label">Převést</string>
+    <string name="widget_label">Kurzy Ticker</string>
+    <string name="shortcut_scan_short">Skenovat cenu</string>
+    <string name="shortcut_scan_long">Naskenujte cenu fotoaparátem</string>
+    <string name="shortcut_charts_short">Grafy</string>
+    <string name="shortcut_charts_long">Otevřít grafy kurzů</string>
+    <string name="tile_label">Ticker</string>
+    <string name="tab_convert">Převod</string>
+    <string name="tab_charts">Grafy</string>
+    <string name="tab_camera">Kamera</string>
+
+    <!-- common -->
+    <string name="common_close">Zavřít</string>
+    <string name="common_retry">ZNOVU</string>
+    <string name="common_on">Zapnuto</string>
+    <string name="common_off">Vypnuto</string>
+    <string name="common_selected">Vybráno</string>
+    <string name="incl_fee">vč. poplatku %1$s</string>
+
+    <!-- keypad -->
+    <string name="keypad_backspace">Smazat (podržením vymažete vše)</string>
+
+    <!-- picker -->
+    <string name="picker_search_hint">Hledat kód nebo název</string>
+    <string name="picker_fiat">FIAT</string>
+    <string name="picker_crypto">KRYPTO</string>
+    <string name="picker_no_match">Žádná měna neodpovídá \"%1$s\"</string>
+
+    <!-- sync -->
+    <string name="sync_live">AKTUÁLNÍ %1$s</string>
+    <string name="sync_partial">ČÁSTEČNĚ · SYNC %1$s</string>
+    <string name="sync_offline">OFFLINE · naposledy %1$s</string>
+    <string name="sync_no_data">ŽÁDNÁ DATA</string>
+    <string name="sync_syncing">NAČÍTÁNÍ…</string>
+    <string name="sync_just_now">právě teď</string>
+
+    <!-- fee -->
+    <string name="fee_set">Nastavit poplatek</string>
+    <string name="fee_card_desc">Poplatek za kartu %1$s</string>
+    <string name="fee_chip_on">POPL. +%1$s</string>
+    <string name="fee_chip_off">POPL.</string>
+    <string name="fee_sheet_title">POPLATEK ZA KARTU</string>
+    <string name="fee_sheet_hint">Přičítá se k převedeným částkám jako přirážka vaší banky</string>
+    <string name="fee_lower">Snížit poplatek</string>
+    <string name="fee_raise">Zvýšit poplatek</string>
+
+    <!-- theme -->
+    <string name="theme_system">Systémový</string>
+    <string name="theme_light">Světlý</string>
+    <string name="theme_dark">Tmavý</string>
+
+    <!-- rows -->
+    <string name="row_drag">Přetažením přesunete %1$s</string>
+    <string name="row_remove">Odebrat %1$s</string>
+
+    <!-- convert -->
+    <string name="convert_title">PŘEVOD</string>
+    <string name="convert_done">HOTOVO</string>
+    <string name="convert_edit">Upravit oblíbené</string>
+    <string name="convert_refresh">Obnovit kurzy</string>
+    <string name="convert_add">Přidat měnu</string>
+    <string name="convert_no_internet">Kurzy načtete po připojení k internetu</string>
+
+    <!-- widget -->
+    <string name="widget_open_ticker">Otevřete Ticker a načtěte kurzy</string>
+    <string name="widget_add_favourites">Přidejte oblíbené v aplikaci Ticker</string>
+
+    <!-- charts -->
+    <string name="charts_title">GRAFY</string>
+    <string name="charts_unsave">Odebrat z uložených párů</string>
+    <string name="charts_save">Uložit pár</string>
+    <string name="charts_swap">Prohodit pár</string>
+    <string name="charts_stale">Obnovení se nezdařilo · uložená data</string>
+    <string name="charts_no_data">Pro tento pár teď nejsou data grafu</string>
+    <string name="charts_daily_only">Pro tento pár jen denní data</string>
+    <string name="charts_high">MAX</string>
+    <string name="charts_low">MIN</string>
+    <string name="charts_avg">PRŮM.</string>
+    <string name="charts_saved_pairs">ULOŽENÉ PÁRY · %1$s</string>
+    <string name="charts_choose_currency">Vyberte měnu</string>
+
+    <!-- selection -->
+    <string name="selection_change">Změnit měnu</string>
+    <string name="selection_no_amount">Ve vybraném textu není částka</string>
+    <string name="selection_open">OTEVŘÍT V TICKER</string>
+
+    <!-- Settings -->
+    <string name="settings_title">NASTAVENÍ</string>
+    <string name="settings_open">Nastavení</string>
+    <string name="settings_language">JAZYK</string>
+    <string name="settings_language_system">Výchozí podle systému</string>
+    <string name="settings_appearance">VZHLED</string>
+    <string name="settings_about">O aplikaci Ticker</string>
+    <!-- about -->
+    <string name="about_title">O APLIKACI</string>
+    <string name="about_translations">Texty v jiných jazycích než angličtině a maďarštině vznikly strojovým překladem. Opravy na GitHubu vítáme.</string>
+    <string name="about_licence">LICENCE</string>
+    <string name="about_back">Zpět na O aplikaci</string>
+    <string name="about_version">Verze %1$s</string>
+    <string name="about_source_code">ZDROJOVÝ KÓD</string>
+    <string name="about_rates">KURZY</string>
+    <string name="about_open_source">Otevřít %1$s</string>
+    <string name="about_privacy_title">SOUKROMÍ</string>
+    <string name="about_privacy_policy">ZÁSADY OCHRANY SOUKROMÍ</string>
+    <string name="about_oss_licences">OPEN SOURCE LICENCE</string>
+    <string name="about_show_licence">Zobrazit licenci</string>
+    <string name="about_licence_missing">Chybí text licence: %1$s</string>
+    <string name="about_legal">Ticker je svobodný software: můžete jej šířit a/nebo upravovat za podmínek GNU General Public License vydané Free Software Foundation, a to verze 3 nebo (dle svého uvážení) kterékoli pozdější. Ticker je poskytován BEZ JAKÉKOLI ZÁRUKY; podrobnosti najdete v licenci níže.</string>
+    <string name="about_disclaimer">Kurzy jsou referenční a slouží pouze pro informaci. Nejsou to kurzy, které vám dá banka, karta nebo směnárna, a mohou být zastaralé či chybné. Poplatek za kartu je odhad. Nic v aplikaci Ticker není finanční rada; před platbou ověřte skutečný kurz.</string>
+    <string name="about_privacy">Žádný účet, reklamy, analytika ani sledování. Obraz z fotoaparátu se čte v telefonu a nikdy se neukládá ani neodesílá. Aplikace stahuje jen veřejné směnné kurzy; tyto servery vidí vaši IP adresu.</string>
+    <string name="about_source_ecb_detail">Referenční kurzy eura (zdroj: ECB), získávané přes Frankfurter. Křížové kurzy, denní změny a grafy jsou vlastní výpočty aplikace Ticker z těchto kurzů, nejde o údaje ECB.</string>
+    <string name="about_source_fawaz_detail">Ostatní měny a všechny ceny kryptoměn, aktualizované jednou denně. Volné dílo (CC0).</string>
+
+    <!-- camera -->
+    <string name="camera_title">KAMERA</string>
+    <string name="camera_permission_rationale">Ticker používá fotoaparát ke čtení cen na cenovkách a jejich převodu. Obraz se zpracovává v telefonu a nikdy ho neopustí.</string>
+    <string name="camera_allow">POVOLIT FOTOAPARÁT</string>
+    <string name="camera_open_settings">OTEVŘÍT NASTAVENÍ</string>
+    <string name="camera_to">na</string>
+    <string name="camera_chip_from">Měna na cenovce</string>
+    <string name="camera_chip_to">Převést na</string>
+    <string name="camera_swap">Prohodit měny</string>
+    <string name="camera_torch_off">Vypnout svítilnu</string>
+    <string name="camera_torch_on">Zapnout svítilnu</string>
+    <string name="camera_open_in_convert">Otevřít v Převodu</string>
+    <string name="camera_tap_to_convert">klepnutím otevřete v Převodu</string>
+    <string name="camera_locked">ZAMČENO · spoušť čte znovu</string>
+    <string name="camera_hold_still">Nehýbejte…</string>
+    <string name="camera_fit_receipt">Umístěte celou účtenku do rámečku</string>
+    <string name="camera_point_price">Namiřte rámeček na cenu</string>
+    <string name="camera_open_gallery">Otevřít fotku účtenky</string>
+    <string name="camera_mode_price">CENA</string>
+    <string name="camera_mode_receipt">ÚČTENKA</string>
+    <string name="camera_read_one">Přečíst jednu cenu</string>
+    <string name="camera_photograph_receipt">Vyfotit účtenku</string>
+    <string name="camera_shutter_receipt">Vyfotit účtenku</string>
+    <string name="camera_shutter_again">Přečíst další cenu</string>
+    <string name="camera_shutter_lock">Zamknout tuto cenu</string>
+
+    <!-- receipt -->
+    <string name="receipt_title">ÚČTENKA</string>
+    <string name="receipt_retake">ZNOVU</string>
+    <string name="receipt_close">Zavřít účtenku</string>
+    <string name="receipt_chip_from">Měna na účtence</string>
+    <string name="receipt_reading">Čtení účtenky…</string>
+    <string name="receipt_none">Nenašly se žádné ceny. Zkuste rovnější fotku s lepším světlem.</string>
+    <string name="receipt_gallery">Z GALERIE</string>
+    <string name="receipt_leave_out">Vynechat</string>
+    <string name="receipt_include">Započítat</string>
+    <string name="receipt_included">Započítáno</string>
+    <string name="receipt_left_out">Vynecháno</string>
+    <string name="receipt_open_total">Otevřít součet v Převodu</string>
+    <string name="receipt_total">CELKEM</string>
+    <string name="receipt_says">Na účtence: %1$s</string>
+    <string name="receipt_misread">Některé řádky mohou být přečteny chybně — klepnutím je vynecháte</string>
+    <string name="receipt_tap_open">Klepnutím otevřete v Převodu</string>
+
+    <!-- relative times -->
+    <plurals name="sync_minutes_ago">
+        <item quantity="one">před %d min</item>
+        <item quantity="few">před %d min</item>
+        <item quantity="many">před %d min</item>
+        <item quantity="other">před %d min</item>
+    </plurals>
+    <plurals name="sync_hours_ago">
+        <item quantity="one">před %d h</item>
+        <item quantity="few">před %d h</item>
+        <item quantity="many">před %d h</item>
+        <item quantity="other">před %d h</item>
+    </plurals>
+    <plurals name="sync_days_ago">
+        <item quantity="one">před %d dnem</item>
+        <item quantity="few">před %d dny</item>
+        <item quantity="many">před %d dne</item>
+        <item quantity="other">před %d dny</item>
+    </plurals>
+
+    <string name="trip_add">+ Přidat</string>
+    <string name="trip_add_desc">Přidat tuto částku k cestě</string>
+    <string name="trip_add_blocked_no_rates">Zatím nelze přidat: chybí kurzy</string>
+    <string name="trip_add_blocked_no_pair">Nelze přidat: pro tuto měnu není kurz</string>
+    <string name="trip_add_blocked_zero">Zadejte částku k přidání</string>
+    <string name="trip_saved">Uloženo do: %1$s</string>
+    <string name="trip_undo">Zpět</string>
+    <string name="trip_editor_new">Nová cesta</string>
+    <string name="trip_editor_edit">Upravit cestu</string>
+    <string name="trip_name_label">Název cesty</string>
+    <string name="trip_home_label">Domácí měna</string>
+    <string name="trip_budget_label">Rozpočet (nepovinný)</string>
+    <string name="trip_start">Zahájit cestu</string>
+    <string name="trip_save">Uložit</string>
+    <string name="trip_cancel">Zrušit</string>
+    <string name="trip_error_name">Zadejte název</string>
+    <string name="trip_error_budget">Zadejte rozpočet větší než nula, nebo nechte prázdné</string>
+    <string name="trip_home_locked">Měnu nelze změnit, když má cesta záznamy</string>
+    <string name="trip_conflict">%1$s stále probíhá.</string>
+    <string name="trip_end_and_start">Ukončit %1$s a zahájit</string>
+    <string name="trip_add_to_trip">Přidat k cestě</string>
+    <string name="trip_budget_left">zbývá %1$s</string>
+    <string name="trip_budget_over">%1$s nad rozpočet</string>
+    <string name="trip_entry_default_convert">Převod</string>
+    <string name="trip_entry_default_receipt">Účtenka</string>
+    <string name="trip_entry_default_manual">Záznam</string>
+    <string name="trip_bank_tag">Strženo bankou</string>
+    <string name="entry_rate_mixed">Různé zdroje · %1$s</string>
+    <string name="entry_error_amount">Zadejte částku větší než nula</string>
+    <string name="entry_error_bank">Zadejte, kolik strhla banka, nebo nechte prázdné</string>
+    <string name="trip_back">Zpět</string>
+    <string name="trip_more">Více</string>
+    <string name="trip_menu_edit">Upravit cestu</string>
+    <string name="trip_menu_end">Ukončit cestu</string>
+    <string name="trip_menu_csv">Uložit CSV</string>
+    <string name="trip_menu_all">Všechny cesty</string>
+    <string name="trip_add_entry">Přidat</string>
+    <string name="trip_ended">Ukončeno</string>
+    <string name="trip_total_label">CELKEM</string>
+    <string name="trip_average_label">Denní průměr</string>
+    <string name="trip_entries_label">Záznamy</string>
+    <string name="trip_empty">Zatím žádné záznamy. Přidejte je tady nebo z Převodu.</string>
+    <string name="trip_end_title">Ukončit tuto cestu?</string>
+    <string name="trip_end_text">%1$s přestane být aktivní cestou. Stále ji můžete otevřít a exportovat.</string>
+    <string name="trip_csv_saved">CSV uloženo</string>
+    <string name="trip_file_error">Tento soubor se nepodařilo použít</string>
+    <string name="trip_payment_card">Karta</string>
+    <string name="trip_payment_cash">Hotovost</string>
+    <string name="entry_title_new">Nový záznam</string>
+    <string name="entry_title_edit">Záznam</string>
+    <string name="entry_amount_label">Zaplacená částka</string>
+    <string name="entry_currency_label">Měna</string>
+    <string name="entry_payment_label">Placeno</string>
+    <string name="entry_note_label">Poznámka</string>
+    <string name="entry_date_label">Datum</string>
+    <string name="entry_bank_label">Strženo bankou (nepovinné)</string>
+    <string name="entry_rate_label">Uložený kurz</string>
+    <string name="entry_estimate_label">Odhad</string>
+    <string name="entry_diff_label">Rozdíl</string>
+    <string name="entry_fee_note">Karta ani hotovost uloženou částku nemění. Zadejte místo toho, kolik strhla banka.</string>
+    <string name="entry_save">Uložit</string>
+    <string name="entry_delete">Smazat</string>
+    <string name="entry_delete_confirm">Smazat tento záznam?</string>
+    <string name="entry_keep">Ponechat</string>
+    <string name="trips_title">Všechny cesty</string>
+    <string name="trips_menu_backup">Zálohovat všechny cesty</string>
+    <string name="trips_menu_restore">Obnovit ze zálohy</string>
+    <string name="trips_active">Aktivní</string>
+    <string name="trips_empty">Zatím žádné cesty. Zahajte ji z Převodu.</string>
+    <string name="trips_delete">Smazat</string>
+    <string name="trips_delete_desc">Smazat %1$s</string>
+    <string name="trips_delete_title">Smazat tuto cestu?</string>
+    <string name="trips_delete_text">%1$s a všechny její záznamy budou smazány. Nelze vrátit zpět.</string>
+    <string name="trips_backup_saved">Záloha uložena</string>
+    <string name="trips_restored">Obnoveno: %1$s, %2$s</string>
+    <string name="trips_restore_nothing">Není co nového obnovit</string>
+    <string name="trips_restore_error_not_a_backup">Tento soubor není záloha cest Ticker</string>
+    <string name="trips_restore_error_newer_version">Tato záloha pochází z novější verze Ticker</string>
+    <string name="trips_restore_error_corrupt">Soubor zálohy je poškozený</string>
+    <plurals name="trips_count">
+        <item quantity="one">%d cesta</item>
+        <item quantity="few">%d cesty</item>
+        <item quantity="many">%d cesty</item>
+        <item quantity="other">%d cest</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">%d záznam</item>
+        <item quantity="few">%d záznamy</item>
+        <item quantity="many">%d záznamu</item>
+        <item quantity="other">%d záznamů</item>
+    </plurals>
+    <string name="entry_error_trip_gone">Tato cesta už neexistuje</string>
+    <string name="tab_trips">Cesty</string>
+    <string name="shortcut_trips_short">Cesty</string>
+    <string name="shortcut_trips_long">Otevřít vaše cesty</string>
+    <string name="trips_start">Nová cesta</string>
+</resources>
