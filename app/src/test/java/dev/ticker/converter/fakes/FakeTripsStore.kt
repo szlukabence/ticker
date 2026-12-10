@@ -1,5 +1,6 @@
 package dev.ticker.converter.fakes
 
+import dev.ticker.converter.trips.Category
 import dev.ticker.converter.trips.Entry
 import dev.ticker.converter.trips.Trip
 import dev.ticker.converter.trips.data.TripsStore
@@ -18,6 +19,9 @@ class FakeTripsStore : TripsStore {
     override suspend fun allEntries(): List<Entry> = entryMap.value.values.toList()
     override suspend fun upsertTrip(t: Trip) { tripMap.value = tripMap.value + (t.id to t) }
     override suspend fun upsertEntry(e: Entry) { entryMap.value = entryMap.value + (e.id to e) }
+    override suspend fun setCategory(id: String, category: Category?) {
+        entryMap.value[id]?.let { upsertEntry(it.copy(category = category)) }
+    }
     override suspend fun deleteEntry(id: String) { entryMap.value = entryMap.value - id }
     override suspend fun deleteTrip(id: String) {
         tripMap.value = tripMap.value - id

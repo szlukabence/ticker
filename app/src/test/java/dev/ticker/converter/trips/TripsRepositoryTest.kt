@@ -133,4 +133,14 @@ class TripsRepositoryTest {
         assertEquals(1, results.count { it is TripsRepository.StartResult.Started })
         assertEquals(1, store.allTrips().count { it.active })
     }
+
+    @Test fun setCategoryUpdatesOnlyThatEntry() = runTest {
+        repo.add(entry("a", "t"))
+        repo.add(entry("b", "t"))
+        repo.setCategory("a", Category.TRANSPORT)
+        assertEquals(Category.TRANSPORT, store.allEntries().single { it.id == "a" }.category)
+        assertNull(store.allEntries().single { it.id == "b" }.category)
+        repo.setCategory("a", null)
+        assertNull(store.allEntries().single { it.id == "a" }.category)
+    }
 }

@@ -69,7 +69,7 @@ class TripCsvTest {
     @Test fun columnsAndFormats() {
         val row = split(lines(TripCsv.write(trip, listOf(e("a", "2026-11-18T22:30:00Z", "17083.31", "17120.00", "Taxi")), zone))[1])
         assertEquals(
-            listOf("2026-11-18", "23:30", "Taxi", "42.50", "EUR", "396.02", "2026-11-18T09:41:00+01:00", "ECB", "1.5", "17083.31", "17120.00", "17120.00", "HUF", "CARD", "CONVERT"),
+            listOf("2026-11-18", "23:30", "Taxi", "42.50", "EUR", "396.02", "2026-11-18T09:41:00+01:00", "ECB", "1.5", "17083.31", "17120.00", "17120.00", "HUF", "CARD", "CONVERT", ""),
             row,
         )
     }
@@ -100,5 +100,13 @@ class TripCsvTest {
         assertTrue(csv.contains("42.50"))
         assertTrue(csv.contains("17083.31"))
         assertTrue(!csv.contains("42,50"))
+    }
+
+    @Test fun categoryIsLastColumn() {
+        assertTrue(TripCsv.HEADER.endsWith(",source,category"))
+        val es = listOf(e("a", "2026-11-18T10:00:00Z", "1.00").copy(category = Category.FOOD), e("b", "2026-11-18T11:00:00Z", "1.00"))
+        val rows = lines(TripCsv.write(trip, es, zone)).drop(1)
+        assertTrue(rows[0].endsWith(",CONVERT,FOOD"))
+        assertTrue(rows[1].endsWith(",CONVERT,"))
     }
 }

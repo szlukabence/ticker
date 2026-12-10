@@ -68,6 +68,7 @@ class TripsRepository(
 
     suspend fun add(e: Entry) = store.upsertEntry(e)
     suspend fun updateEntry(e: Entry) = store.upsertEntry(e)
+    suspend fun setCategory(id: String, category: Category?) = store.setCategory(id, category)
     suspend fun deleteEntry(id: String) = store.deleteEntry(id)
     suspend fun deleteTrip(id: String) = store.deleteTrip(id)
 

@@ -5,6 +5,7 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.nullable
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import java.math.BigDecimal
@@ -29,6 +30,25 @@ enum class RateOrigin { ECB, FAWAZ, MIXED }
 
 @Serializable
 enum class EntrySource { CONVERT, RECEIPT, MANUAL }
+
+/** What an entry was for. A fixed list, in the order shown everywhere; no category is null, never [OTHER]. */
+enum class Category {
+    FOOD, GROCERIES, TRANSPORT, LODGING, ACTIVITIES, SHOPPING, OTHER;
+
+    companion object {
+        /** Null for null, and for a key a later version added. */
+        fun fromKey(key: String?): Category? = entries.firstOrNull { it.name == key }
+    }
+}
+
+object CategoryAsKey : KSerializer<Category?> {
+    override val descriptor = PrimitiveSerialDescriptor("CategoryAsKey", PrimitiveKind.STRING).nullable
+    override fun serialize(encoder: Encoder, value: Category?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeString(value.name)
+    }
+    override fun deserialize(decoder: Decoder): Category? =
+        if (decoder.decodeNotNullMark()) Category.fromKey(decoder.decodeString()) else decoder.decodeNull()
+}
 
 @Serializable
 data class Trip(
@@ -60,4 +80,5 @@ data class Entry(
     val payment: Payment,
     val note: String?,
     val source: EntrySource,
+    @Serializable(with = CategoryAsKey::class) val category: Category? = null,
 )

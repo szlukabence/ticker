@@ -1,5 +1,6 @@
 package dev.ticker.converter.trips.data
 
+import dev.ticker.converter.trips.Category
 import dev.ticker.converter.trips.Entry
 import dev.ticker.converter.trips.Trip
 import kotlinx.coroutines.flow.Flow
@@ -14,6 +15,8 @@ interface TripsStore {
     suspend fun allEntries(): List<Entry>
     suspend fun upsertTrip(t: Trip)
     suspend fun upsertEntry(e: Entry)
+    /** Changes only the category; does nothing for an entry that is gone. */
+    suspend fun setCategory(id: String, category: Category?)
     suspend fun deleteEntry(id: String)
     /** Cascades to the trip's entries. */
     suspend fun deleteTrip(id: String)
@@ -29,6 +32,7 @@ class RoomTripsStore(private val dao: TripDao) : TripsStore {
     override suspend fun allEntries() = dao.allEntries().map { it.toEntry() }
     override suspend fun upsertTrip(t: Trip) = dao.upsertTrip(t.toEntity())
     override suspend fun upsertEntry(e: Entry) = dao.upsertEntry(e.toEntity())
+    override suspend fun setCategory(id: String, category: Category?) = dao.setCategory(id, category?.name)
     override suspend fun deleteEntry(id: String) = dao.deleteEntry(id)
     override suspend fun deleteTrip(id: String) = dao.deleteTrip(id)
     override suspend fun insertAll(trips: List<Trip>, entries: List<Entry>) =

@@ -97,4 +97,35 @@ class TripBackupTest {
         val m = TripBackup.merge(snap(listOf(trip("a")), emptyList()), snap(listOf(trip("a")), listOf(entry("e9", "a"))), "a")
         assertEquals(listOf("e9"), m.entries.map { it.id })
     }
+
+    @Test fun categoryRoundTrips() {
+        val entries = listOf(entry("e1", "a").copy(category = Category.LODGING), entry("e2", "a"))
+        assertEquals(entries, ok(TripBackup.decode(TripBackup.encode(listOf(trip("a")), entries, now))).entries)
+    }
+
+    private fun v1(entries: String) =
+        """{"format":"ticker-trips","version":1,"exportedAt":1,"trips":[{"id":"a","name":"Wien","homeCode":"HUF","startedAt":1,"endedAt":null,"budgetHome":null,"entries":[$entries]}]}"""
+
+    private fun v1Entry(id: String, extra: String = "") =
+        """{"id":"$id","tripId":"a","at":2,"amount":"1","code":"EUR","rateToHome":"400","rateAt":1,"rateSource":"ECB","feeBps":0,"homeAmount":"400.00","actualHome":null,"payment":"CASH","note":null,"source":"MANUAL"$extra}"""
+
+    @Test fun versionOneFileWithoutCategoryDecodes() =
+        assertNull(ok(TripBackup.decode(v1(v1Entry("e1")))).entries.single().category)
+
+    @Test fun unknownCategoryKeyDecodesAsNull() {
+        val es = ok(TripBackup.decode(v1(v1Entry("e1", ""","category":"PETS"""") + "," + v1Entry("e2", ""","category":"FOOD"""")))).entries
+        assertEquals(listOf(null, Category.FOOD), es.map { it.category })
+    }
+
+    @Test fun encodedFileStaysVersionOne() {
+        val json = TripBackup.encode(listOf(trip("a")), listOf(entry("e1", "a").copy(category = Category.FOOD)), now)
+        assertTrue(json.contains("\"version\":1"))
+        assertTrue(json.contains("\"category\":\"FOOD\""))
+    }
+
+    @Test fun mergeNeverClearsCategory() {
+        val existing = snap(listOf(trip("a")), listOf(entry("e1", "a").copy(category = Category.FOOD)))
+        val m = TripBackup.merge(existing, snap(listOf(trip("a")), listOf(entry("e1", "a"))), "a")
+        assertTrue(m.entries.isEmpty())
+    }
 }

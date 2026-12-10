@@ -7,7 +7,7 @@ import java.util.Locale
 
 /** One trip as a spreadsheet file: UTF-8 BOM, comma separated, CRLF, `.` as the decimal mark. */
 object TripCsv {
-    const val HEADER = "date,time,note,amount,currency,rate_to_home,rate_time,rate_source,fee_percent,home_amount,bank_charged,counted,home_currency,payment,source"
+    const val HEADER = "date,time,note,amount,currency,rate_to_home,rate_time,rate_source,fee_percent,home_amount,bank_charged,counted,home_currency,payment,source,category"
 
     private val DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd", Locale.ROOT)
     private val TIME = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)
@@ -22,6 +22,7 @@ object TripCsv {
                 e.rateSource.name, Fee.label(e.feeBps).removeSuffix("%"), e.homeAmount.toPlainString(),
                 e.actualHome?.toPlainString().orEmpty(), TripMath.counted(e).toPlainString(),
                 trip.homeCode, e.payment.name, e.source.name,
+                e.category?.name.orEmpty(),
             )
             sb.append(fields.joinToString(",") { quote(it) }).append("\r\n")
         }

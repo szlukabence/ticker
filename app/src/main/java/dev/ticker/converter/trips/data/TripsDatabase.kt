@@ -1,6 +1,7 @@
 package dev.ticker.converter.trips.data
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
@@ -14,6 +15,7 @@ import androidx.room.RoomDatabase
 import androidx.room.Transaction
 import androidx.room.Upsert
 import dev.ticker.converter.core.model.Payment
+import dev.ticker.converter.trips.Category
 import dev.ticker.converter.trips.Entry
 import dev.ticker.converter.trips.EntrySource
 import dev.ticker.converter.trips.RateOrigin
@@ -53,6 +55,8 @@ data class EntryEntity(
     val payment: String,
     val note: String?,
     val source: String,
+    /** A [Category] name; null when not sorted. */
+    val category: String?,
 )
 
 fun Trip.toEntity() = TripEntity(id, name, homeCode, startedAt.toEpochMilli(), endedAt?.toEpochMilli(), budgetHome?.toPlainString())
@@ -60,13 +64,13 @@ fun TripEntity.toTrip() = Trip(id, name, homeCode, Instant.ofEpochMilli(startedA
 
 fun Entry.toEntity() = EntryEntity(
     id, tripId, at.toEpochMilli(), amount.toPlainString(), code, rateToHome.toPlainString(), rateAt.toEpochMilli(),
-    rateSource.name, feeBps, homeAmount.toPlainString(), actualHome?.toPlainString(), payment.name, note, source.name,
+    rateSource.name, feeBps, homeAmount.toPlainString(), actualHome?.toPlainString(), payment.name, note, source.name, category?.name,
 )
 
 fun EntryEntity.toEntry() = Entry(
     id, tripId, Instant.ofEpochMilli(at), BigDecimal(amount), code, BigDecimal(rateToHome), Instant.ofEpochMilli(rateAt),
     RateOrigin.valueOf(rateSource), feeBps, BigDecimal(homeAmount), actualHome?.let(::BigDecimal),
-    Payment.valueOf(payment), note, EntrySource.valueOf(source),
+    Payment.valueOf(payment), note, EntrySource.valueOf(source), Category.fromKey(category),
 )
 
 @Dao
@@ -80,6 +84,7 @@ abstract class TripDao {
     @Upsert abstract suspend fun upsertEntry(e: EntryEntity)
     @Upsert protected abstract suspend fun upsertTrips(t: List<TripEntity>)
     @Upsert protected abstract suspend fun upsertEntries(e: List<EntryEntity>)
+    @Query("UPDATE entry SET category = :category WHERE id = :id") abstract suspend fun setCategory(id: String, category: String?)
     @Query("DELETE FROM entry WHERE id = :id") abstract suspend fun deleteEntry(id: String)
     @Query("DELETE FROM trip WHERE id = :id") abstract suspend fun deleteTrip(id: String)
 
@@ -92,7 +97,7 @@ abstract class TripDao {
 }
 
 /** Separate from the rate-cache database, and with no destructive fallback: this is the person's data. */
-@Database(entities = [TripEntity::class, EntryEntity::class], version = 1, exportSchema = true)
+@Database(entities = [TripEntity::class, EntryEntity::class], version = 2, exportSchema = true, autoMigrations = [AutoMigration(from = 1, to = 2)])
 abstract class TripsDatabase : RoomDatabase() {
     abstract fun dao(): TripDao
 
