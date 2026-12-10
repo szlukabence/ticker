@@ -26,12 +26,12 @@ fun tripsTabContent(loaded: Boolean, activeId: String?): TripsTabContent = when 
 
 /** Tab root: follows the active trip, so ending or starting a trip switches the screen in place. */
 @Composable
-fun TripsTabRoute(container: AppContainer, onOpenTrip: (String) -> Unit, onOpenAll: () -> Unit) {
+fun TripsTabRoute(container: AppContainer, onOpenTrip: (String) -> Unit, onOpenAll: () -> Unit, onSort: (String) -> Unit) {
     val flow = remember(container) { container.trips.active.map { Pair(true, it?.id) } }
     val (loaded, activeId) = flow.collectAsStateWithLifecycle(Pair(false, null as String?)).value
     when (val c = tripsTabContent(loaded, activeId)) {
         TripsTabContent.Loading -> Box(Modifier.fillMaxSize())
         TripsTabContent.List -> TripsRoute(container, onBack = null, onOpenTrip = onOpenTrip)
-        is TripsTabContent.Trip -> TripRoute(container, c.id, onBack = null, onOpenTrips = onOpenAll)
+        is TripsTabContent.Trip -> TripRoute(container, c.id, onBack = null, onOpenTrips = onOpenAll, onSort = { onSort(c.id) })
     }
 }

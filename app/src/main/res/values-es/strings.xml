@@ -286,4 +286,14 @@
     <string name="trip_sort">Clasificar</string>
     <string name="category_percent">%1$d %%</string>
     <string name="category_percent_small">&lt;1 %%</string>
+    <string name="sort_title">Clasificar gastos</string>
+    <string name="sort_progress">%1$d de %2$d</string>
+    <string name="sort_skip">Saltar</string>
+    <string name="sort_all_sorted">Todo clasificado</string>
+    <plurals name="sort_skipped">
+        <item quantity="one">%1$d sin clasificar</item>
+        <item quantity="many">%1$d sin clasificar</item>
+        <item quantity="other">%1$d sin clasificar</item>
+    </plurals>
+    <string name="sort_done">Listo</string>
 </resources>

@@ -14,6 +14,7 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
+import dev.ticker.converter.ui.trips.QuickSortRoute
 import dev.ticker.converter.ui.trips.TripRoute
 import dev.ticker.converter.ui.trips.TripsRoute
 import dev.ticker.converter.ui.trips.TripsTabRoute
@@ -70,10 +71,15 @@ fun TickerNavHost(container: AppContainer, appDark: Boolean, activity: Component
                 NavHost(nav, startDestination = Tab.CONVERT.route, modifier = Modifier.padding(padding)) {
                     composable(Tab.CONVERT.route) { ConvertRoute(container) }
                     composable("trip/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
+                        val id = back.arguments?.getString("id").orEmpty()
                         TripRoute(
-                            container, back.arguments?.getString("id").orEmpty(),
+                            container, id,
                             onBack = { nav.popBackStack() }, onOpenTrips = { nav.navigate("trips/all") { launchSingleTop = true } },
+                            onSort = { nav.navigate("trip/$id/sort") { launchSingleTop = true } },
                         )
+                    }
+                    composable("trip/{id}/sort", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
+                        QuickSortRoute(container, back.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
                     }
                     composable("trips/all") {
                         TripsRoute(container, onBack = { nav.popBackStack() }, onOpenTrip = { nav.navigate("trip/$it") })
@@ -82,6 +88,7 @@ fun TickerNavHost(container: AppContainer, appDark: Boolean, activity: Component
                         TripsTabRoute(
                             container, onOpenTrip = { nav.navigate("trip/$it") },
                             onOpenAll = { nav.navigate("trips/all") { launchSingleTop = true } },
+                            onSort = { nav.navigate("trip/$it/sort") { launchSingleTop = true } },
                         )
                     }
                     composable(Tab.CHARTS.route) { ChartsRoute(container) }

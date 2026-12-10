@@ -280,4 +280,13 @@
     <string name="trip_sort">Sınıflandır</string>
     <string name="category_percent">%%%1$d</string>
     <string name="category_percent_small">&lt;%%1</string>
+    <string name="sort_title">Harcamaları sınıflandır</string>
+    <string name="sort_progress">%1$d / %2$d</string>
+    <string name="sort_skip">Atla</string>
+    <string name="sort_all_sorted">Hepsi sınıflandırıldı</string>
+    <plurals name="sort_skipped">
+        <item quantity="one">%1$d atlandı</item>
+        <item quantity="other">%1$d atlandı</item>
+    </plurals>
+    <string name="sort_done">Bitti</string>
 </resources>

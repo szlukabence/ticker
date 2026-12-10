@@ -292,4 +292,15 @@
     <string name="trip_sort">Розібрати</string>
     <string name="category_percent">%1$d%%</string>
     <string name="category_percent_small">&lt;1%%</string>
+    <string name="sort_title">Розбір витрат</string>
+    <string name="sort_progress">%1$d з %2$d</string>
+    <string name="sort_skip">Пропустити</string>
+    <string name="sort_all_sorted">Усе розібрано</string>
+    <plurals name="sort_skipped">
+        <item quantity="one">Пропущено: %1$d</item>
+        <item quantity="few">Пропущено: %1$d</item>
+        <item quantity="many">Пропущено: %1$d</item>
+        <item quantity="other">Пропущено: %1$d</item>
+    </plurals>
+    <string name="sort_done">Готово</string>
 </resources>

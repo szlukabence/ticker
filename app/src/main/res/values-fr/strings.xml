@@ -286,4 +286,14 @@
     <string name="trip_sort">Trier</string>
     <string name="category_percent">%1$d %%</string>
     <string name="category_percent_small">&lt;1 %%</string>
+    <string name="sort_title">Trier les dépenses</string>
+    <string name="sort_progress">%1$d sur %2$d</string>
+    <string name="sort_skip">Passer</string>
+    <string name="sort_all_sorted">Tout est trié</string>
+    <plurals name="sort_skipped">
+        <item quantity="one">%1$d ignorée</item>
+        <item quantity="many">%1$d ignorées</item>
+        <item quantity="other">%1$d ignorées</item>
+    </plurals>
+    <string name="sort_done">Terminé</string>
 </resources>

@@ -69,16 +69,19 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun TripRoute(container: AppContainer, tripId: String, onBack: (() -> Unit)?, onOpenTrips: () -> Unit) {
+fun TripRoute(container: AppContainer, tripId: String, onBack: (() -> Unit)?, onOpenTrips: () -> Unit, onSort: () -> Unit) {
     val vm: TripViewModel = viewModel(key = "trip-$tripId") {
         TripViewModel(container.trips, container.rates, container.settings, container.catalog, container.formatter, tripId, container.clock, ZoneId.systemDefault())
     }
     val state by vm.state.collectAsStateWithLifecycle()
-    TripScreen(state, vm, container, tripId, onBack, onOpenTrips)
+    TripScreen(state, vm, container, tripId, onBack, onOpenTrips, onSort)
 }
 
 @Composable
-private fun TripScreen(state: TripUiState, vm: TripViewModel, container: AppContainer, tripId: String, onBack: (() -> Unit)?, onOpenTrips: () -> Unit) {
+private fun TripScreen(
+    state: TripUiState, vm: TripViewModel, container: AppContainer, tripId: String,
+    onBack: (() -> Unit)?, onOpenTrips: () -> Unit, onSort: () -> Unit,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf(false) }
@@ -142,7 +145,7 @@ private fun TripScreen(state: TripUiState, vm: TripViewModel, container: AppCont
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item(key = "summary") { Summary(state, trip?.homeCode.orEmpty()) }
             if (state.breakdown.isNotEmpty() || state.uncategorisedCount > 0) {
-                item(key = "where") { WhereItWent(state, onSort = {}) }
+                item(key = "where") { WhereItWent(state, onSort) }
             }
             if (state.days.isEmpty()) {
                 item(key = "empty") {

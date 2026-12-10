@@ -249,4 +249,13 @@
     <string name="trip_sort">Besorolás</string>
     <string name="category_percent">%1$d%%</string>
     <string name="category_percent_small">&lt;1%%</string>
+    <string name="sort_title">Tételek besorolása</string>
+    <string name="sort_progress">%1$d / %2$d</string>
+    <string name="sort_skip">Kihagyás</string>
+    <string name="sort_all_sorted">Minden besorolva</string>
+    <plurals name="sort_skipped">
+        <item quantity="one">%1$d kihagyva</item>
+        <item quantity="other">%1$d kihagyva</item>
+    </plurals>
+    <string name="sort_done">Kész</string>
 </resources>

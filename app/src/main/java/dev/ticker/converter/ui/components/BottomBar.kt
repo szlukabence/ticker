@@ -42,7 +42,7 @@ enum class Tab(val route: String, @StringRes val label: Int, val icon: ImageVect
 
         /** The tab a navigation route belongs to; every Trips screen keeps the Trips tab lit. */
         fun forRoute(route: String?): Tab = when (route) {
-            "trips", "trips/all", "trip/{id}" -> TRIPS
+            "trips", "trips/all", "trip/{id}", "trip/{id}/sort" -> TRIPS
             else -> entries.firstOrNull { it.route == route } ?: CONVERT
         }
     }

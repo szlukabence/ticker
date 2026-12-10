@@ -22,6 +22,7 @@ class LaunchTabTest {
         assertEquals(Tab.TRIPS, Tab.forRoute("trips"))
         assertEquals(Tab.TRIPS, Tab.forRoute("trips/all"))
         assertEquals(Tab.TRIPS, Tab.forRoute("trip/{id}"))
+        assertEquals(Tab.TRIPS, Tab.forRoute("trip/{id}/sort"))
         assertEquals(Tab.CHARTS, Tab.forRoute("charts"))
         assertEquals(Tab.CAMERA, Tab.forRoute("camera"))
         assertEquals(Tab.CONVERT, Tab.forRoute("convert"))

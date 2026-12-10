@@ -72,6 +72,15 @@ data class TripUiState(
     val uncategorisedText: String = "",
 )
 
+/** The note, or a default label by where the entry came from. */
+fun entryLabel(e: Entry): UiText = e.note?.takeIf { it.isNotBlank() }?.let { UiText.Raw(it) } ?: UiText.Res(
+    when (e.source) {
+        EntrySource.CONVERT -> R.string.trip_entry_default_convert
+        EntrySource.RECEIPT -> R.string.trip_entry_default_receipt
+        EntrySource.MANUAL -> R.string.trip_entry_default_manual
+    },
+)
+
 class TripViewModel(
     private val trips: TripsRepository,
     rates: RatesRepository,
@@ -154,13 +163,7 @@ class TripViewModel(
 
     private fun row(e: Entry, home: Currency?) = EntryRowUi(
         id = e.id,
-        label = e.note?.takeIf { it.isNotBlank() }?.let { UiText.Raw(it) } ?: UiText.Res(
-            when (e.source) {
-                EntrySource.CONVERT -> R.string.trip_entry_default_convert
-                EntrySource.RECEIPT -> R.string.trip_entry_default_receipt
-                EntrySource.MANUAL -> R.string.trip_entry_default_manual
-            },
-        ),
+        label = entryLabel(e),
         original = money(e.amount, catalog.get(e.code)) + " " + e.code,
         payment = e.payment,
         counted = money(TripMath.counted(e), home),

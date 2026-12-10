@@ -280,4 +280,13 @@
     <string name="trip_sort">Sortieren</string>
     <string name="category_percent">%1$d %%</string>
     <string name="category_percent_small">&lt;1 %%</string>
+    <string name="sort_title">Einträge sortieren</string>
+    <string name="sort_progress">%1$d von %2$d</string>
+    <string name="sort_skip">Überspringen</string>
+    <string name="sort_all_sorted">Alles sortiert</string>
+    <plurals name="sort_skipped">
+        <item quantity="one">%1$d übersprungen</item>
+        <item quantity="other">%1$d übersprungen</item>
+    </plurals>
+    <string name="sort_done">Fertig</string>
 </resources>

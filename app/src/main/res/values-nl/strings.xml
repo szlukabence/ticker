@@ -280,4 +280,13 @@
     <string name="trip_sort">Sorteren</string>
     <string name="category_percent">%1$d%%</string>
     <string name="category_percent_small">&lt;1%%</string>
+    <string name="sort_title">Uitgaven sorteren</string>
+    <string name="sort_progress">%1$d van %2$d</string>
+    <string name="sort_skip">Overslaan</string>
+    <string name="sort_all_sorted">Alles gesorteerd</string>
+    <plurals name="sort_skipped">
+        <item quantity="one">%1$d overgeslagen</item>
+        <item quantity="other">%1$d overgeslagen</item>
+    </plurals>
+    <string name="sort_done">Klaar</string>
 </resources>
