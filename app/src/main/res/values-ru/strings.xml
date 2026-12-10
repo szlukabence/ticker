@@ -275,4 +275,21 @@
     <string name="shortcut_trips_short">Поездки</string>
     <string name="shortcut_trips_long">Открыть ваши поездки</string>
     <string name="trips_start">Новая</string>
+    <string name="category_food">Еда и напитки</string>
+    <string name="category_groceries">Продукты</string>
+    <string name="category_transport">Транспорт</string>
+    <string name="category_lodging">Жильё</string>
+    <string name="category_activities">Развлечения</string>
+    <string name="category_shopping">Покупки</string>
+    <string name="category_other">Другое</string>
+    <string name="trip_where_label">КУДА УШЛИ ДЕНЬГИ</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">Без категории: %1$d</item>
+        <item quantity="few">Без категории: %1$d</item>
+        <item quantity="many">Без категории: %1$d</item>
+        <item quantity="other">Без категории: %1$d</item>
+    </plurals>
+    <string name="trip_sort">Разобрать</string>
+    <string name="category_percent">%1$d %%</string>
+    <string name="category_percent_small">&lt;1 %%</string>
 </resources>

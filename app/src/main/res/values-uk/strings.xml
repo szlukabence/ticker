@@ -275,4 +275,21 @@
     <string name="shortcut_trips_short">Поїздки</string>
     <string name="shortcut_trips_long">Відкрити ваші поїздки</string>
     <string name="trips_start">Нова</string>
+    <string name="category_food">Їжа та напої</string>
+    <string name="category_groceries">Продукти</string>
+    <string name="category_transport">Транспорт</string>
+    <string name="category_lodging">Житло</string>
+    <string name="category_activities">Розваги</string>
+    <string name="category_shopping">Покупки</string>
+    <string name="category_other">Інше</string>
+    <string name="trip_where_label">КУДИ ПІШЛИ ГРОШІ</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">Без категорії: %1$d</item>
+        <item quantity="few">Без категорії: %1$d</item>
+        <item quantity="many">Без категорії: %1$d</item>
+        <item quantity="other">Без категорії: %1$d</item>
+    </plurals>
+    <string name="trip_sort">Розібрати</string>
+    <string name="category_percent">%1$d%%</string>
+    <string name="category_percent_small">&lt;1%%</string>
 </resources>

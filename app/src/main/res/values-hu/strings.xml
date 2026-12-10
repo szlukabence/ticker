@@ -234,4 +234,19 @@
     <string name="shortcut_trips_short">Utazások</string>
     <string name="shortcut_trips_long">Utazások megnyitása</string>
     <string name="trips_start">Utazás indítása</string>
+    <string name="category_food">Étel és ital</string>
+    <string name="category_groceries">Élelmiszer</string>
+    <string name="category_transport">Közlekedés</string>
+    <string name="category_lodging">Szállás</string>
+    <string name="category_activities">Programok</string>
+    <string name="category_shopping">Vásárlás</string>
+    <string name="category_other">Egyéb</string>
+    <string name="trip_where_label">MIRE MENT EL</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">%1$d kategória nélkül</item>
+        <item quantity="other">%1$d kategória nélkül</item>
+    </plurals>
+    <string name="trip_sort">Besorolás</string>
+    <string name="category_percent">%1$d%%</string>
+    <string name="category_percent_small">&lt;1%%</string>
 </resources>

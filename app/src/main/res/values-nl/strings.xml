@@ -265,4 +265,19 @@
     <string name="shortcut_trips_short">Reizen</string>
     <string name="shortcut_trips_long">Je reizen openen</string>
     <string name="trips_start">Nieuwe reis</string>
+    <string name="category_food">Eten &amp; drinken</string>
+    <string name="category_groceries">Boodschappen</string>
+    <string name="category_transport">Vervoer</string>
+    <string name="category_lodging">Verblijf</string>
+    <string name="category_activities">Activiteiten</string>
+    <string name="category_shopping">Winkelen</string>
+    <string name="category_other">Overig</string>
+    <string name="trip_where_label">WAAR HET HEEN GING</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">%1$d zonder categorie</item>
+        <item quantity="other">%1$d zonder categorie</item>
+    </plurals>
+    <string name="trip_sort">Sorteren</string>
+    <string name="category_percent">%1$d%%</string>
+    <string name="category_percent_small">&lt;1%%</string>
 </resources>

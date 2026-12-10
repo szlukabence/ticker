@@ -265,4 +265,19 @@
     <string name="shortcut_trips_short">Geziler</string>
     <string name="shortcut_trips_long">Gezilerinizi açın</string>
     <string name="trips_start">Yeni gezi</string>
+    <string name="category_food">Yeme içme</string>
+    <string name="category_groceries">Market</string>
+    <string name="category_transport">Ulaşım</string>
+    <string name="category_lodging">Konaklama</string>
+    <string name="category_activities">Etkinlik</string>
+    <string name="category_shopping">Alışveriş</string>
+    <string name="category_other">Diğer</string>
+    <string name="trip_where_label">NEREYE GİTTİ</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">%1$d kategorisiz</item>
+        <item quantity="other">%1$d kategorisiz</item>
+    </plurals>
+    <string name="trip_sort">Sınıflandır</string>
+    <string name="category_percent">%%%1$d</string>
+    <string name="category_percent_small">&lt;%%1</string>
 </resources>

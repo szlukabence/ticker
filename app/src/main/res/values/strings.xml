@@ -265,4 +265,19 @@
     <string name="shortcut_trips_short">Trips</string>
     <string name="shortcut_trips_long">Open your trips</string>
     <string name="trips_start">Start trip</string>
+    <string name="category_food">Food &amp; drink</string>
+    <string name="category_groceries">Groceries</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_lodging">Lodging</string>
+    <string name="category_activities">Activities</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_other">Other</string>
+    <string name="trip_where_label">WHERE IT WENT</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">%1$d uncategorised</item>
+        <item quantity="other">%1$d uncategorised</item>
+    </plurals>
+    <string name="trip_sort">Sort</string>
+    <string name="category_percent">%1$d%%</string>
+    <string name="category_percent_small">&lt;1%%</string>
 </resources>

@@ -10,6 +10,7 @@ import dev.ticker.converter.core.model.Payment
 import dev.ticker.converter.data.catalog.CurrencyCatalog
 import dev.ticker.converter.data.local.SettingsRepository
 import dev.ticker.converter.data.repo.RatesRepository
+import dev.ticker.converter.trips.Category
 import dev.ticker.converter.trips.Entry
 import dev.ticker.converter.trips.EntrySource
 import dev.ticker.converter.trips.Trip
@@ -45,6 +46,15 @@ data class EntryRowUi(
 
 data class DayUi(val date: LocalDate, val rows: List<EntryRowUi>)
 
+data class CategoryRowUi(
+    val category: Category,
+    /** In the trip's home currency. */
+    val amountText: String,
+    /** Share of the total, 0..1, for the bar. */
+    val fraction: Float,
+    val percent: UiText,
+)
+
 data class TripUiState(
     val trip: Trip? = null,
     val totalText: String = "",
@@ -56,6 +66,10 @@ data class TripUiState(
     val budgetLeftText: UiText? = null,
     val overBudget: Boolean = false,
     val days: List<DayUi> = emptyList(),
+    /** Empty when the total is 0, like [uncategorisedCount]. */
+    val breakdown: List<CategoryRowUi> = emptyList(),
+    val uncategorisedCount: Int = 0,
+    val uncategorisedText: String = "",
 )
 
 class TripViewModel(
@@ -106,7 +120,12 @@ class TripViewModel(
             val v = snap?.let { Converter.convert(total, trip.homeCode, code, it) }
             if (other != null && v != null) "≈ " + formatter.format(v, other) + " " + code else null
         }
+        val shares = if (total.signum() == 0) emptyList() else TripMath.byCategory(entries)
+        val unsorted = shares.firstOrNull { it.category == null }
         return TripUiState(
+            breakdown = shares.mapNotNull { share -> share.category?.let { categoryRow(it, share.total, total, home) } },
+            uncategorisedCount = unsorted?.count ?: 0,
+            uncategorisedText = unsorted?.let { money(it.total, home) }.orEmpty(),
             trip = trip,
             totalText = money(total, home),
             totalAltText = alt,
@@ -119,6 +138,17 @@ class TripViewModel(
             },
             overBudget = left != null && left.signum() < 0,
             days = TripMath.byDay(entries, zone).map { (date, list) -> DayUi(date, list.map { row(it, home) }) },
+        )
+    }
+
+    private fun categoryRow(category: Category, part: BigDecimal, total: BigDecimal, home: Currency?): CategoryRowUi {
+        val percent = TripMath.percent(part, total) ?: 0
+        return CategoryRowUi(
+            category = category,
+            amountText = money(part, home),
+            fraction = part.toFloat() / total.toFloat(),
+            percent = if (percent == 0 && part.signum() > 0) UiText.Res(R.string.category_percent_small)
+            else UiText.Res(R.string.category_percent, listOf(percent)),
         )
     }
 

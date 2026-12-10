@@ -265,4 +265,19 @@
     <string name="shortcut_trips_short">Reisen</string>
     <string name="shortcut_trips_long">Deine Reisen öffnen</string>
     <string name="trips_start">Reise starten</string>
+    <string name="category_food">Essen &amp; Trinken</string>
+    <string name="category_groceries">Lebensmittel</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_lodging">Unterkunft</string>
+    <string name="category_activities">Aktivitäten</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_other">Sonstiges</string>
+    <string name="trip_where_label">WOFÜR AUSGEGEBEN</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">%1$d ohne Kategorie</item>
+        <item quantity="other">%1$d ohne Kategorie</item>
+    </plurals>
+    <string name="trip_sort">Sortieren</string>
+    <string name="category_percent">%1$d %%</string>
+    <string name="category_percent_small">&lt;1 %%</string>
 </resources>

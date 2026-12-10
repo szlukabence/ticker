@@ -270,4 +270,20 @@
     <string name="shortcut_trips_short">Voyages</string>
     <string name="shortcut_trips_long">Ouvrir vos voyages</string>
     <string name="trips_start">Nouveau voyage</string>
+    <string name="category_food">Repas et boissons</string>
+    <string name="category_groceries">Courses</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_lodging">Hébergement</string>
+    <string name="category_activities">Activités</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_other">Autre</string>
+    <string name="trip_where_label">OÙ EST PASSÉ L’ARGENT</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">%1$d sans catégorie</item>
+        <item quantity="many">%1$d sans catégorie</item>
+        <item quantity="other">%1$d sans catégorie</item>
+    </plurals>
+    <string name="trip_sort">Trier</string>
+    <string name="category_percent">%1$d %%</string>
+    <string name="category_percent_small">&lt;1 %%</string>
 </resources>

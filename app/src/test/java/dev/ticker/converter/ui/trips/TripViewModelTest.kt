@@ -25,6 +25,7 @@ import dev.ticker.converter.ui.text.UiText
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
+import dev.ticker.converter.trips.Category
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -166,5 +167,31 @@ class TripViewModelTest {
         val vm = vm()
         store.deleteTrip("t")
         assertNull(vm.csv())
+    }
+
+    @Test fun breakdownRows() = runTest {
+        store.upsertEntry(entry("a", "2026-11-18T10:00:00Z", "100000.00").copy(category = Category.TRANSPORT))
+        store.upsertEntry(entry("b", "2026-11-18T11:00:00Z", "300000.00").copy(category = Category.FOOD))
+        store.upsertEntry(entry("c", "2026-11-18T12:00:00Z", "1.00").copy(category = Category.OTHER))
+        store.upsertEntry(entry("d", "2026-11-18T13:00:00Z", "60.00"))
+        store.upsertEntry(entry("e", "2026-11-18T14:00:00Z", "40.00"))
+        val s = vm().state.value
+        assertEquals(listOf(Category.FOOD, Category.TRANSPORT, Category.OTHER), s.breakdown.map { it.category })
+        assertEquals(formatter.format(BigDecimal("300000.00"), huf), s.breakdown[0].amountText)
+        assertEquals(UiText.Res(R.string.category_percent, listOf(75)), s.breakdown[0].percent)
+        assertEquals(UiText.Res(R.string.category_percent_small), s.breakdown[2].percent)
+        assertEquals(0.25f, s.breakdown[1].fraction, 0.001f)
+        assertEquals(2, s.uncategorisedCount)
+        assertEquals(formatter.format(BigDecimal("100.00"), huf), s.uncategorisedText)
+    }
+
+    @Test fun noBreakdownWhenTotalZero() = runTest {
+        val vm = vm()
+        assertTrue(vm.state.value.breakdown.isEmpty())
+        assertEquals(0, vm.state.value.uncategorisedCount)
+        store.upsertEntry(entry("a", "2026-11-18T10:00:00Z", "0.00"))
+        testScheduler.runCurrent()
+        assertTrue(vm.state.value.breakdown.isEmpty())
+        assertEquals(0, vm.state.value.uncategorisedCount)
     }
 }

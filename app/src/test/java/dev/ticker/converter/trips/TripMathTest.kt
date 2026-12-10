@@ -86,4 +86,36 @@ class TripMathTest {
         assertNull(TripMath.budgetLeft(trip(), BigDecimal("5")))
         assertNull(TripMath.budgetFraction(trip(), BigDecimal("5")))
     }
+
+    private fun c(category: Category?, home: String, actual: String? = null) =
+        e("x", "2026-11-18T10:00:00Z", home, actual).copy(category = category)
+
+    @Test fun byCategorySumsToTotal() {
+        val es = listOf(c(Category.FOOD, "1200.00", "1250.00"), c(Category.FOOD, "300.00"), c(Category.TRANSPORT, "800.00"), c(null, "50.00"))
+        val rows = TripMath.byCategory(es)
+        assertEquals(
+            listOf(
+                CategoryShare(Category.FOOD, BigDecimal("1550.00"), 2),
+                CategoryShare(Category.TRANSPORT, BigDecimal("800.00"), 1),
+                CategoryShare(null, BigDecimal("50.00"), 1),
+            ),
+            rows,
+        )
+        assertEquals(0, rows.fold(BigDecimal.ZERO) { a, r -> a + r.total }.compareTo(TripMath.total(es)))
+    }
+
+    @Test fun byCategoryTiesFollowEnumOrderUncategorisedLast() {
+        val es = listOf(c(null, "100"), c(Category.SHOPPING, "100"), c(Category.FOOD, "100"))
+        assertEquals(listOf(Category.FOOD, Category.SHOPPING, null), TripMath.byCategory(es).map { it.category })
+    }
+
+    @Test fun byCategoryEmpty() = assertEquals(emptyList<CategoryShare>(), TripMath.byCategory(emptyList()))
+
+    @Test fun percentRounding() {
+        fun p(a: Int, b: Int) = TripMath.percent(BigDecimal(a), BigDecimal(b))
+        assertEquals(33, p(1, 3))
+        assertEquals(67, p(2, 3))
+        assertEquals(0, p(1, 1000))
+        assertNull(p(1, 0))
+    }
 }

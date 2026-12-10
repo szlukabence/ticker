@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,9 +40,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -138,6 +141,9 @@ private fun TripScreen(state: TripUiState, vm: TripViewModel, container: AppCont
 
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item(key = "summary") { Summary(state, trip?.homeCode.orEmpty()) }
+            if (state.breakdown.isNotEmpty() || state.uncategorisedCount > 0) {
+                item(key = "where") { WhereItWent(state, onSort = {}) }
+            }
             if (state.days.isEmpty()) {
                 item(key = "empty") {
                     Text(stringResource(R.string.trip_empty), Modifier.padding(16.dp), color = TickerColors.Dim, style = MaterialTheme.typography.bodyMedium)
@@ -233,6 +239,44 @@ private fun Summary(state: TripUiState, code: String) {
                 Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(color))
             }
             state.budgetLeftText?.let { Text(it.resolve(), Modifier.padding(top = 6.dp), color = color, style = MaterialTheme.typography.labelMedium) }
+        }
+    }
+}
+
+@Composable
+private fun WhereItWent(state: TripUiState, onSort: () -> Unit) {
+    Column(Modifier.fillMaxWidth().tile().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(stringResource(R.string.trip_where_label), style = MaterialTheme.typography.labelSmall, color = TickerColors.Dim, letterSpacing = 1.5.sp)
+        state.breakdown.forEach { row ->
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // The name gives way first, so the money is never cut.
+                    Text(
+                        stringResource(row.category.label()), Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(row.amountText, Modifier.padding(start = 8.dp), style = TextStyle(fontFamily = MonoFamily, fontSize = 14.sp), maxLines = 1)
+                    Text(
+                        row.percent.resolve(), Modifier.widthIn(min = 44.dp), color = TickerColors.Dim,
+                        style = TextStyle(fontFamily = MonoFamily, fontSize = 12.sp), textAlign = TextAlign.End, maxLines = 1,
+                    )
+                }
+                Box(Modifier.padding(top = 4.dp).fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(Neon.Chip)) {
+                    Box(Modifier.fillMaxWidth(row.fraction.coerceIn(0f, 1f)).fillMaxHeight().background(TickerColors.Accent))
+                }
+            }
+        }
+        if (state.uncategorisedCount > 0) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        pluralStringResource(R.plurals.trip_uncategorised, state.uncategorisedCount, state.uncategorisedCount),
+                        style = MaterialTheme.typography.bodyMedium, color = TickerColors.Dim,
+                    )
+                    Text(state.uncategorisedText, style = TextStyle(fontFamily = MonoFamily, fontSize = 14.sp))
+                }
+                NeonPillButton(stringResource(R.string.trip_sort), onSort, Modifier.padding(start = 8.dp), maxLines = 1)
+            }
         }
     }
 }

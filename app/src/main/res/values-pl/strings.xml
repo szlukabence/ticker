@@ -275,4 +275,21 @@
     <string name="shortcut_trips_short">Podróże</string>
     <string name="shortcut_trips_long">Otwórz swoje podróże</string>
     <string name="trips_start">Nowa</string>
+    <string name="category_food">Jedzenie i napoje</string>
+    <string name="category_groceries">Spożywcze</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_lodging">Noclegi</string>
+    <string name="category_activities">Atrakcje</string>
+    <string name="category_shopping">Zakupy</string>
+    <string name="category_other">Inne</string>
+    <string name="trip_where_label">NA CO POSZŁO</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">%1$d bez kategorii</item>
+        <item quantity="few">%1$d bez kategorii</item>
+        <item quantity="many">%1$d bez kategorii</item>
+        <item quantity="other">%1$d bez kategorii</item>
+    </plurals>
+    <string name="trip_sort">Sortuj</string>
+    <string name="category_percent">%1$d%%</string>
+    <string name="category_percent_small">&lt;1%%</string>
 </resources>

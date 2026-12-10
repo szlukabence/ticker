@@ -275,4 +275,21 @@
     <string name="shortcut_trips_short">Cesty</string>
     <string name="shortcut_trips_long">Otevřít vaše cesty</string>
     <string name="trips_start">Nová cesta</string>
+    <string name="category_food">Jídlo a pití</string>
+    <string name="category_groceries">Potraviny</string>
+    <string name="category_transport">Doprava</string>
+    <string name="category_lodging">Ubytování</string>
+    <string name="category_activities">Zábava</string>
+    <string name="category_shopping">Nákupy</string>
+    <string name="category_other">Ostatní</string>
+    <string name="trip_where_label">KAM TO ŠLO</string>
+    <plurals name="trip_uncategorised">
+        <item quantity="one">%1$d bez kategorie</item>
+        <item quantity="few">%1$d bez kategorie</item>
+        <item quantity="many">%1$d bez kategorie</item>
+        <item quantity="other">%1$d bez kategorie</item>
+    </plurals>
+    <string name="trip_sort">Roztřídit</string>
+    <string name="category_percent">%1$d %%</string>
+    <string name="category_percent_small">&lt;1 %%</string>
 </resources>
