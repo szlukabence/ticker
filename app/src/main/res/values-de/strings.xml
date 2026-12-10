@@ -289,4 +289,5 @@
         <item quantity="other">%1$d übersprungen</item>
     </plurals>
     <string name="sort_done">Fertig</string>
+    <string name="entry_category_label">Kategorie</string>
 </resources>

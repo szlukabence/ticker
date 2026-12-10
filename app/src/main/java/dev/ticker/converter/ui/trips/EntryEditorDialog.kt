@@ -105,6 +105,11 @@ fun EntryEditorDialog(vm: EntryEditorViewModel, catalog: CurrencyCatalog, onDism
                             Text(stringResource(R.string.entry_fee_note), Modifier.padding(top = 6.dp), color = TickerColors.Dim, style = MaterialTheme.typography.labelSmall)
                         }
                     }
+                    Column {
+                        Text(stringResource(R.string.entry_category_label), color = TickerColors.Dim, style = MaterialTheme.typography.labelMedium)
+                        Spacer(Modifier.height(6.dp))
+                        CategoryChips(state.category, vm::onCategory)
+                    }
                     EntryField(state.note, vm::onNote, stringResource(R.string.entry_note_label), KeyboardOptions.Default)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.entry_date_label), Modifier.weight(1f), color = TickerColors.Dim, style = MaterialTheme.typography.labelMedium)

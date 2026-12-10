@@ -258,4 +258,5 @@
         <item quantity="other">%1$d kihagyva</item>
     </plurals>
     <string name="sort_done">Kész</string>
+    <string name="entry_category_label">Kategória</string>
 </resources>

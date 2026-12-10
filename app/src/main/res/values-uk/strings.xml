@@ -303,4 +303,5 @@
         <item quantity="other">Пропущено: %1$d</item>
     </plurals>
     <string name="sort_done">Готово</string>
+    <string name="entry_category_label">Категорія</string>
 </resources>

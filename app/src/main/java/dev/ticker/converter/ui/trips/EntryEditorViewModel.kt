@@ -10,6 +10,7 @@ import dev.ticker.converter.core.math.AmountFormatter
 import dev.ticker.converter.data.catalog.CurrencyCatalog
 import dev.ticker.converter.data.local.SettingsRepository
 import dev.ticker.converter.data.repo.RatesRepository
+import dev.ticker.converter.trips.Category
 import dev.ticker.converter.trips.Entry
 import dev.ticker.converter.trips.EntryFactory
 import dev.ticker.converter.trips.EntryResult
@@ -49,6 +50,7 @@ data class EntryEditorState(
     /** "+37 HUF": the bank's figure against the estimate. */
     val diffText: String? = null,
     val error: UiText? = null,
+    val category: Category? = null,
     val confirmDelete: Boolean = false,
 )
 
@@ -72,6 +74,7 @@ class EntryEditorViewModel(
             payment = editing?.payment ?: Payment.CARD,
             note = editing?.note.orEmpty(),
             at = editing?.at ?: clock.instant(),
+            category = editing?.category,
             bankText = editing?.actualHome?.toPlainString().orEmpty(),
         ),
     )
@@ -101,6 +104,8 @@ class EntryEditorViewModel(
     fun onCode(code: String) = _state.update { if (catalog.get(code) == null) it else it.copy(code = code, error = null) }
     fun onPayment(p: Payment) = _state.update { it.copy(payment = p) }
     fun onNote(v: String) = _state.update { it.copy(note = v) }
+    /** Tapping the chosen one clears it. */
+    fun onCategory(c: Category) = _state.update { it.copy(category = if (it.category == c) null else c) }
     fun onDate(d: LocalDate) = _state.update { st ->
         val time = st.at.atZone(zone).toLocalTime()
         st.copy(at = d.atTime(time).atZone(zone).toInstant())
@@ -130,7 +135,7 @@ class EntryEditorViewModel(
         val actual = if (s.bankText.isBlank()) null else parseAmount(s.bankText) ?: return fail(R.string.entry_error_bank)
         val note = s.note.trim().ifEmpty { null }
         val saved: Entry = if (editing != null) {
-            editing.copy(note = note, payment = s.payment, at = s.at, actualHome = actual).also { trips.updateEntry(it) }
+            editing.copy(note = note, payment = s.payment, at = s.at, actualHome = actual, category = s.category).also { trips.updateEntry(it) }
         } else {
             val amount = parseAmount(s.amountText) ?: return fail(R.string.entry_error_amount)
             val trip = trips.trips.first().firstOrNull { it.id == tripId } ?: return fail(R.string.entry_error_trip_gone)
@@ -146,7 +151,7 @@ class EntryEditorViewModel(
                         Reason.ZERO_AMOUNT -> R.string.entry_error_amount
                     },
                 )
-                is EntryResult.Ok -> r.entry.copy(actualHome = actual).also { trips.add(it) }
+                is EntryResult.Ok -> r.entry.copy(actualHome = actual, category = s.category).also { trips.add(it) }
             }
         }
         settings.update { it.copy(lastPayment = saved.payment) }

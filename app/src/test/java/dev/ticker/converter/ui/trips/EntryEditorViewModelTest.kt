@@ -14,6 +14,7 @@ import dev.ticker.converter.fakes.InMemorySnapshotStore
 import dev.ticker.converter.fakes.MutableClock
 import dev.ticker.converter.fakes.testCatalog
 import dev.ticker.converter.fixtures.Fixtures
+import dev.ticker.converter.trips.Category
 import dev.ticker.converter.trips.Entry
 import dev.ticker.converter.trips.EntrySource
 import dev.ticker.converter.trips.RateOrigin
@@ -211,5 +212,33 @@ class EntryEditorViewModelTest {
         vm.onAmount("10"); vm.onCode("EUR")
         assertFalse(vm.save())
         assertEquals(UiText.Res(R.string.entry_error_trip_gone), vm.state.value.error)
+    }
+
+    @Test fun editShowsSavedCategory() = runTest {
+        assertEquals(Category.LODGING, vm(existing.copy(category = Category.LODGING)).state.value.category)
+    }
+
+    @Test fun pickAndSaveStoresCategory() = runTest {
+        val vm = vm(existing)
+        vm.onCategory(Category.FOOD)
+        assertTrue(vm.save())
+        assertEquals(existing.copy(category = Category.FOOD), store.allEntries().single())
+    }
+
+    @Test fun tappingSelectedClears() = runTest {
+        val vm = vm(existing.copy(category = Category.FOOD))
+        vm.onCategory(Category.FOOD)
+        assertNull(vm.state.value.category)
+        assertTrue(vm.save())
+        assertNull(store.allEntries().single().category)
+    }
+
+    @Test fun newManualEntryKeepsCategory() = runTest {
+        val vm = vm()
+        vm.onAmount("10"); vm.onCategory(Category.ACTIVITIES)
+        assertTrue(vm.save())
+        val e = store.allEntries().single()
+        assertEquals(Category.ACTIVITIES, e.category)
+        assertEquals(EntrySource.MANUAL, e.source)
     }
 }

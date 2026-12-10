@@ -296,4 +296,5 @@
         <item quantity="other">%1$d sin clasificar</item>
     </plurals>
     <string name="sort_done">Listo</string>
+    <string name="entry_category_label">Categoría</string>
 </resources>

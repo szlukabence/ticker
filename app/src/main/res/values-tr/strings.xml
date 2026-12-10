@@ -289,4 +289,5 @@
         <item quantity="other">%1$d atlandı</item>
     </plurals>
     <string name="sort_done">Bitti</string>
+    <string name="entry_category_label">Kategori</string>
 </resources>

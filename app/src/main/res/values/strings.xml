@@ -289,4 +289,5 @@
         <item quantity="other">%1$d skipped</item>
     </plurals>
     <string name="sort_done">Done</string>
+    <string name="entry_category_label">Category</string>
 </resources>

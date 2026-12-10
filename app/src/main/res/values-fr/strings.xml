@@ -296,4 +296,5 @@
         <item quantity="other">%1$d ignorées</item>
     </plurals>
     <string name="sort_done">Terminé</string>
+    <string name="entry_category_label">Catégorie</string>
 </resources>

@@ -296,4 +296,5 @@
         <item quantity="other">%1$d saltate</item>
     </plurals>
     <string name="sort_done">Fine</string>
+    <string name="entry_category_label">Categoria</string>
 </resources>

@@ -303,4 +303,5 @@
         <item quantity="other">Pominięte: %1$d</item>
     </plurals>
     <string name="sort_done">Gotowe</string>
+    <string name="entry_category_label">Kategoria</string>
 </resources>

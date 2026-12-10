@@ -289,4 +289,5 @@
         <item quantity="other">%1$d overgeslagen</item>
     </plurals>
     <string name="sort_done">Klaar</string>
+    <string name="entry_category_label">Categorie</string>
 </resources>

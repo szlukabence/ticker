@@ -303,4 +303,5 @@
         <item quantity="other">Přeskočeno: %1$d</item>
     </plurals>
     <string name="sort_done">Hotovo</string>
+    <string name="entry_category_label">Kategorie</string>
 </resources>
