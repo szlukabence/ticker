@@ -24,6 +24,7 @@ Ticker è un convertitore di valute gratuito, senza pubblicità, senza account e
 <ul>
 <li>Inizia un viaggio, poi salvaci una conversione o il totale di uno scontrino con un tocco.</li>
 <li>Vedi il totale nella tua valuta di casa, la media giornaliera e quanto resta di un budget facoltativo.</li>
+<li>Ordina le spese per categoria con un tocco ciascuna e scopri dove sono andati i soldi.</li>
 <li>Correggi una voce con quanto ha addebitato davvero la tua banca.</li>
 <li>Esporta un viaggio in CSV, e fai il backup o il ripristino di tutti i viaggi in un file. Tutto resta sul tuo telefono.</li>
 </ul>

@@ -24,6 +24,7 @@ Ticker is een gratis valutaomrekener zonder advertenties, zonder account en zond
 <ul>
 <li>Start een reis en bewaar er met één tik een omrekening of bontotaal in.</li>
 <li>Zie het totaal in je eigen valuta, het daggemiddelde en wat er over is van een optioneel budget.</li>
+<li>Sorteer uitgaven in categorieën met één tik per stuk en zie waar het geld heen ging.</li>
 <li>Corrigeer een post met wat je bank werkelijk afschreef.</li>
 <li>Exporteer een reis als CSV, en maak of herstel een back-up van alle reizen. Alles blijft op je telefoon.</li>
 </ul>

@@ -24,6 +24,7 @@ Ticker est un convertisseur de devises gratuit, sans publicité, sans compte et 
 <ul>
 <li>Démarrez un voyage, puis enregistrez-y une conversion ou le total d'un ticket d'un seul geste.</li>
 <li>Voyez le total dans votre devise de référence, la moyenne par jour et ce qui reste d'un budget facultatif.</li>
+<li>Triez les dépenses par catégorie, un toucher à la fois, et voyez où est passé l’argent.</li>
 <li>Corrigez une entrée avec ce que votre banque a réellement débité.</li>
 <li>Exportez un voyage en CSV, et sauvegardez ou restaurez tous les voyages dans un fichier. Tout reste sur votre téléphone.</li>
 </ul>

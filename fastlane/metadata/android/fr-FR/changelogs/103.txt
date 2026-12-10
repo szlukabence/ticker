@@ -1,0 +1,1 @@
+Nouveau : les catégories de voyage. Triez les dépenses d’un voyage en sept catégories, un toucher par dépense, et voyez où est passé l’argent.

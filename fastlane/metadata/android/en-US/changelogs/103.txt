@@ -1,0 +1,1 @@
+New: trip categories. Sort a trip's spending into seven categories with a quick one-tap run, and see where the money went.

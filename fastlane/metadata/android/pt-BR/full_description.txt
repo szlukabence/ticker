@@ -24,6 +24,7 @@ O Ticker é um conversor de moedas gratuito, sem anúncios, sem conta e sem rast
 <ul>
 <li>Inicie uma viagem e salve nela uma conversão ou o total de um recibo com um toque.</li>
 <li>Veja o total na sua moeda de casa, a média diária e quanto resta de um orçamento opcional.</li>
+<li>Classifique os gastos por categoria com um toque cada e veja para onde foi o dinheiro.</li>
 <li>Corrija um lançamento com o que o seu banco realmente cobrou.</li>
 <li>Exporte uma viagem em CSV, e faça backup ou restaure todas as viagens em um arquivo. Tudo fica no seu celular.</li>
 </ul>

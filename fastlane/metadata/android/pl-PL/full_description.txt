@@ -24,6 +24,7 @@ Ticker to darmowy przelicznik walut bez reklam, bez konta i bez śledzenia.
 <ul>
 <li>Rozpocznij podróż i zapisuj w niej przeliczenia lub sumy z paragonów jednym dotknięciem.</li>
 <li>Zobacz sumę w swojej walucie, średnią dzienną i to, co zostało z opcjonalnego budżetu.</li>
+<li>Sortuj wydatki do kategorii jednym dotknięciem i zobacz, na co poszły pieniądze.</li>
 <li>Popraw wpis o kwotę faktycznie pobraną przez bank.</li>
 <li>Eksportuj podróż do CSV, twórz i przywracaj kopię wszystkich podróży. Wszystko zostaje w telefonie.</li>
 </ul>

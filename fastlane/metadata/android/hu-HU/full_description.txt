@@ -24,6 +24,7 @@ A Ticker ingyenes valutaátváltó, reklámok, fiók és követés nélkül.
 <ul>
 <li>Indíts egy utazást, majd egyetlen koppintással mentsd bele az átváltásokat és a blokkok végösszegét.</li>
 <li>Lásd a végösszeget a saját pénznemedben, a napi átlagot és az opcionális keretből megmaradt összeget.</li>
+<li>Sorold kategóriákba a költéseket egy gyors, koppintásos körben, és lásd, mire ment el a pénz.</li>
 <li>Javítsd a tételt azzal, amennyit a bank ténylegesen terhelt.</li>
 <li>Exportáld az utazást CSV-ként, az összes utazást pedig fájlként mentheted és állíthatod vissza. Minden a telefonodon marad.</li>
 </ul>

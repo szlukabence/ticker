@@ -24,6 +24,7 @@ Ticker is a free currency converter with no ads, no account and no tracking.
 <ul>
 <li>Start a trip, then save a conversion or a receipt total to it with one tap.</li>
 <li>See the total in your home currency, the daily average and what is left of an optional budget.</li>
+<li>Sort spending into categories with a quick one-tap run, and see where the money went.</li>
 <li>Correct an entry with what your bank actually charged.</li>
 <li>Export a trip as CSV, and back up or restore all trips as a file. Everything stays on your phone.</li>
 </ul>

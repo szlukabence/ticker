@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.szlukabence.ticker"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.5.0"
+        versionCode = 10
+        versionName = "0.6.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // F-Droid builds one APK per processor type with -Pabi=<abi>. Each gets versionCode*10 + n; the

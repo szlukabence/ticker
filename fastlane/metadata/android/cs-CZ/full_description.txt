@@ -24,6 +24,7 @@ Ticker je bezplatný převodník měn bez reklam, bez účtu a bez sledování.
 <ul>
 <li>Zahajte cestu a jedním klepnutím do ní uložte převod nebo součet z účtenky.</li>
 <li>Uvidíte součet v domácí měně, denní průměr a zbytek z volitelného rozpočtu.</li>
+<li>Třiďte výdaje do kategorií jedním klepnutím a podívejte se, kam peníze šly.</li>
 <li>Opravte záznam podle toho, kolik banka skutečně strhla.</li>
 <li>Exportujte cestu jako CSV a zálohujte či obnovte všechny cesty ze souboru. Vše zůstává v telefonu.</li>
 </ul>

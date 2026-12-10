@@ -24,6 +24,7 @@ Ticker reklamsız, hesapsız ve izlemesiz, ücretsiz bir döviz çeviricidir.
 <ul>
 <li>Bir gezi başlatın, çeviriyi veya fiş toplamını tek dokunuşla kaydedin.</li>
 <li>Toplamı kendi para biriminizde, günlük ortalamayı ve isteğe bağlı bütçeden kalanı görün.</li>
+<li>Harcamaları tek dokunuşla kategorilere ayırın ve paranın nereye gittiğini görün.</li>
 <li>Bir kaydı bankanızın gerçekten çektiği tutarla düzeltin.</li>
 <li>Geziyi CSV olarak dışa aktarın, tüm gezileri dosyaya yedekleyin veya geri yükleyin. Her şey telefonunuzda kalır.</li>
 </ul>

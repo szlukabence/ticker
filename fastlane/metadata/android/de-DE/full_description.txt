@@ -24,6 +24,7 @@ Ticker ist ein kostenloser Währungsrechner ohne Werbung, ohne Konto und ohne Tr
 <ul>
 <li>Starte eine Reise und speichere eine Umrechnung oder eine Belegsumme mit einem Tipp darin.</li>
 <li>Sieh die Summe in deiner Heimatwährung, den Tagesdurchschnitt und den Rest eines optionalen Budgets.</li>
+<li>Sortiere Ausgaben in einem schnellen Durchgang in Kategorien und sieh, wofür das Geld draufging.</li>
 <li>Korrigiere einen Eintrag mit dem Betrag, den deine Bank tatsächlich belastet hat.</li>
 <li>Exportiere eine Reise als CSV und sichere oder stelle alle Reisen als Datei wieder her. Alles bleibt auf deinem Handy.</li>
 </ul>
