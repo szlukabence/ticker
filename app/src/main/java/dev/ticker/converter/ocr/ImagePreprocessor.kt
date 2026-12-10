@@ -266,6 +266,83 @@ object ImagePreprocessor {
         return out
     }
 
+    /** A shape covering at least this share of the image is background (a label or the paper); smaller ones may be digits. */
+    private const val LABEL_SHARE = 0.15
+
+    /**
+     * Light digits on a dark label inside a light crop (a ribbon or sticker on a tag): [binarize] picks one
+     * polarity for the whole crop, so those digits come out as white holes in a black shape, and Tesseract
+     * skipped them (seen on device: "4,350" on a black ribbon read as "350" or nothing).
+     *
+     * A dark shape of at least [LABEL_SHARE] of the image that encloses a light shape which itself encloses
+     * something (a digit with a hole: 0, 4, 6, 8, 9) is a label: it becomes paper, the shapes it encloses
+     * become ink and their holes paper again. Bold dark digits that run together enclose only empty holes,
+     * so they stay ink. Everything else is left as [binarize] made it.
+     */
+    fun localPolarity(bin: IntArray, w: Int, h: Int): IntArray {
+        val label = IntArray(w * h) { -1 }
+        val queue = IntArray(w * h)
+        val area = ArrayList<Int>()
+        val value = ArrayList<Int>()
+        val box = ArrayList<IntArray>() // minX, minY, maxX, maxY
+        val onEdge = ArrayList<Boolean>()
+        val touching = ArrayList<HashSet<Int>>()
+        for (start in bin.indices) {
+            if (label[start] >= 0) continue
+            val c = area.size
+            val v = bin[start]
+            // Ink joins diagonally and paper doesn't, so a hole never leaks out through a corner of its digit.
+            val diagonal = v == 0
+            var head = 0; var tail = 0
+            label[start] = c; queue[tail++] = start
+            var a = 0; var edge = false
+            val b = intArrayOf(w, h, -1, -1)
+            val near = HashSet<Int>()
+            while (head < tail) {
+                val i = queue[head++]; a++
+                val x = i % w; val y = i / w
+                if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y
+                if (x == 0 || y == 0 || x == w - 1 || y == h - 1) edge = true
+                for (dy in -1..1) for (dx in -1..1) {
+                    if ((dx == 0 && dy == 0) || (!diagonal && dx != 0 && dy != 0)) continue
+                    val nx = x + dx; val ny = y + dy
+                    if (nx !in 0 until w || ny !in 0 until h) continue
+                    val j = ny * w + nx
+                    if (bin[j] == v) { if (label[j] < 0) { label[j] = c; queue[tail++] = j } }
+                    else if (label[j] >= 0) near += label[j]
+                }
+            }
+            area += a; value += v; box += b; onEdge += edge; touching += near
+        }
+        val n = area.size
+        for (c in 0 until n) for (m in touching[c].toList()) touching[m] += c
+
+        // The shape that encloses c: its only neighbour that doesn't lie inside c's bounding box.
+        val parent = IntArray(n) { c ->
+            val b = box[c]
+            val outer = touching[c].filter { m -> val o = box[m]; o[0] < b[0] || o[1] < b[1] || o[2] > b[2] || o[3] > b[3] }
+            if (!onEdge[c] && outer.size == 1) outer[0] else -1
+        }
+        val big = BooleanArray(n) { area[it] >= LABEL_SHARE * w * h }
+        val hasChild = BooleanArray(n)
+        for (c in 0 until n) if (parent[c] >= 0) hasChild[parent[c]] = true
+        val isLabel = BooleanArray(n)
+        for (c in 0 until n) {
+            val p = parent[c]
+            if (p >= 0 && big[p] && !big[c] && hasChild[c] && value[p] == 0) isLabel[p] = true
+        }
+        val out = IntArray(n) { c ->
+            val p = parent[c]
+            when {
+                isLabel[c] -> 255
+                p >= 0 && isLabel[p] -> 0
+                p >= 0 && parent[p] >= 0 && isLabel[parent[p]] -> 255
+                else -> value[c]
+            }
+        }
+        return IntArray(bin.size) { out[label[it]] }
+    }
+
     /** Grey pixels → denoised, scaled, binarised bitmap ready for Tesseract. */
     fun prepare(gray: IntArray, w: Int, h: Int, scale: Float): Bitmap {
         val clean = median3(gray, w, h)
@@ -276,7 +353,8 @@ object ImagePreprocessor {
             val sh = (h * scale).toInt().coerceAtLeast(1)
             bmp = Bitmap.createScaledBitmap(bmp, sw, sh, true)
         }
-        val (padded, pw, ph) = padWhite(binarize(grayOf(bmp)), bmp.width, bmp.height, BORDER_PX)
+        val bin = localPolarity(binarize(grayOf(bmp)), bmp.width, bmp.height)
+        val (padded, pw, ph) = padWhite(bin, bmp.width, bmp.height, BORDER_PX)
         return toBitmap(padded, pw, ph)
     }
 

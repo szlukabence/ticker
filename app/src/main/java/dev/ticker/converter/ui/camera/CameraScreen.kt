@@ -169,7 +169,8 @@ private fun PermissionScreen(asked: Boolean, retry: () -> Unit) {
 
 private enum class Picking { FROM, TO }
 
-@OptIn(TransformExperimental::class, ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@androidx.annotation.OptIn(markerClass = [TransformExperimental::class])
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun CameraScreen(vm: CameraViewModel, container: AppContainer, onOpenConvert: () -> Unit) {
     val state by vm.state.collectAsStateWithLifecycle()

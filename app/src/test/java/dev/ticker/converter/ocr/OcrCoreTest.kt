@@ -117,6 +117,48 @@ class ImagePreprocessorTest {
         assertEquals(4, w); assertEquals(3, h)
         assertEquals(listOf(255, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 255), px.toList())
     }
+
+    /** An 80×40 binarised image: paper (255), then each rect (x0, y0, x1, y1 inclusive) painted with its value in order. */
+    private fun shapes(vararg rects: Pair<IntArray, Int>, base: Int = 255): IntArray {
+        val px = IntArray(80 * 40) { base }
+        for ((r, v) in rects) for (y in r[1]..r[3]) for (x in r[0]..r[2]) px[y * 80 + x] = v
+        return px
+    }
+
+    // Light digits on a dark ribbon that sits on light paper (seen on device: "4,350" read as "350").
+    private fun ribbon() = shapes(
+        intArrayOf(20, 5, 79, 34) to 0,     // ribbon, runs off the right edge
+        intArrayOf(30, 10, 41, 29) to 255,  // a digit with a hole, like 4 or 0
+        intArrayOf(34, 15, 37, 24) to 0,    // its hole
+        intArrayOf(50, 10, 55, 29) to 255,  // a digit without a hole, like 1
+    )
+
+    @Test fun lightDigitsOnDarkRibbonBecomeInk() {
+        val out = ImagePreprocessor.localPolarity(ribbon(), 80, 40)
+        fun at(x: Int, y: Int) = out[y * 80 + x]
+        assertEquals("ribbon", 255, at(70, 20))
+        assertEquals("digit", 0, at(31, 12))
+        assertEquals("hole", 255, at(35, 20))
+        assertEquals("digit without hole", 0, at(52, 20))
+        assertEquals("paper around the ribbon", 255, at(5, 20))
+    }
+
+    @Test fun darkDigitsOnPaperUnchanged() {
+        val px = shapes(intArrayOf(30, 10, 41, 29) to 0, intArrayOf(34, 15, 37, 24) to 255, intArrayOf(50, 10, 55, 29) to 0)
+        assertEquals(px.toList(), ImagePreprocessor.localPolarity(px, 80, 40).toList())
+    }
+
+    // Bold digits that run together form one big dark shape; its holes are empty, so it is not a label.
+    @Test fun mergedDarkDigitsStayInk() {
+        val px = shapes(intArrayOf(5, 5, 74, 34) to 0, intArrayOf(15, 12, 22, 27) to 255, intArrayOf(40, 12, 47, 27) to 255)
+        assertEquals(px.toList(), ImagePreprocessor.localPolarity(px, 80, 40).toList())
+    }
+
+    // Dark majority already inverted: the surround is dark, the label light, its digits dark. Left alone.
+    @Test fun darkSurroundAroundLightLabelUnchanged() {
+        val px = shapes(intArrayOf(10, 5, 69, 34) to 255, intArrayOf(30, 10, 41, 29) to 0, intArrayOf(34, 15, 37, 24) to 255, base = 0)
+        assertEquals(px.toList(), ImagePreprocessor.localPolarity(px, 80, 40).toList())
+    }
 }
 
 class PriceCandidatePickerTest {

@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * maps the box from preview pixels into the camera frame, crops the luma plane, rotates it
  * upright, scales/binarises it and runs Tesseract. Frames arriving while OCR is busy are dropped.
  */
-@OptIn(TransformExperimental::class)
+@androidx.annotation.OptIn(markerClass = [TransformExperimental::class])
 class PriceFrameAnalyzer(
     private val engine: OcrEngine,
     private val scope: CoroutineScope,
