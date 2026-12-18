@@ -322,4 +322,17 @@
         <item quantity="many">Додайте, скільки списав банк, ще для %1$d платежів карткою, щоб побачити, скільки коштує ваша картка</item>
         <item quantity="other">Додайте, скільки списав банк, ще для %1$d платежів карткою, щоб побачити, скільки коштує ваша картка</item>
     </plurals>
+    <string name="check_open">Перевірити пропозицію термінала</string>
+    <string name="check_title">ПЕРЕВІРКА ПРОПОЗИЦІЇ</string>
+    <string name="check_price">Ціна</string>
+    <string name="check_offer">Термінал просить</string>
+    <string name="check_pick">Валюта</string>
+    <string name="check_pay">Платіть у %1$s</string>
+    <string name="check_saves">Економія близько %1$s</string>
+    <string name="check_either">Різниці майже немає</string>
+    <string name="check_odd">Перевірте суми</string>
+    <string name="check_no_pair">Немає курсу для цієї пари</string>
+    <string name="check_terminal">Термінал</string>
+    <string name="check_card">Ваша картка</string>
+    <string name="check_note">За денними курсами. Курс вашого банку може відрізнятися.</string>
 </resources>

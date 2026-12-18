@@ -50,6 +50,7 @@ import dev.ticker.converter.ui.theme.TickerColors
 import dev.ticker.converter.ui.theme.TickerIcons
 import dev.ticker.converter.ui.theme.tile
 import dev.ticker.converter.trips.Reason
+import dev.ticker.converter.ui.trips.EditorKeys
 import dev.ticker.converter.ui.trips.SavedLine
 import dev.ticker.converter.ui.trips.TripAddButton
 import androidx.compose.ui.text.style.TextOverflow
@@ -78,6 +79,8 @@ fun ConvertRoute(container: AppContainer) {
 private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container: AppContainer) {
     var picking by remember { mutableStateOf(false) }
     var feeSheet by remember { mutableStateOf(false) }
+    // The open terminal check's ViewModel key; a new one per opening, the same one across rotation.
+    var checkKey by rememberSaveable { mutableStateOf<Int?>(null) }
     // Saveable: Settings is still open after a language change recreates the activity.
     var settings by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -92,13 +95,13 @@ private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container
             } else {
                 FeeChip(state.feeOn, state.feeBps, vm::onToggleFee, { feeSheet = true }, Modifier.padding(end = 4.dp))
                 NeonIconButton(TickerIcons.Edit, stringResource(R.string.convert_edit), vm::onToggleEdit)
-                NeonIconButton(TickerIcons.Refresh, stringResource(R.string.convert_refresh), vm::onRefresh)
+                NeonIconButton(TickerIcons.CardCheck, stringResource(R.string.check_open), { checkKey = EditorKeys.next() })
                 NeonIconButton(TickerIcons.Settings, stringResource(R.string.settings_open), { settings = true })
             }
         }
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                SyncBadge(state.status)
+                SyncBadge(state.status, onRefresh = vm::onRefresh)
                 if (state.feeOn) {
                     Text(
                         "  ·  " + stringResource(R.string.incl_fee, Fee.label(state.feeBps)), color = TickerColors.Dim,
@@ -171,6 +174,15 @@ private fun ConvertScreen(state: ConvertUiState, vm: ConvertViewModel, container
     }
     if (feeSheet) {
         FeeSheet(state.feeBps, vm::onSetFee) { feeSheet = false }
+    }
+    checkKey?.takeIf { state.loaded }?.let { key ->
+        val check: OfferCheckViewModel = viewModel(key = "check-$key") {
+            OfferCheckViewModel(
+                container.rates, container.settings, container.trips, container.catalog, container.formatter,
+                checkNotNull(vm.checkStart()),
+            )
+        }
+        OfferCheckSheet(check, container.catalog, state.feeBps, vm::onSetFee) { checkKey = null }
     }
     if (picking) {
         CurrencyPicker(

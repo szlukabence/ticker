@@ -1,0 +1,84 @@
+package dev.ticker.converter.ui.convert
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dev.ticker.converter.core.math.AmountFormatter
+import dev.ticker.converter.core.math.OfferCheck
+import dev.ticker.converter.core.math.OfferVerdict
+import dev.ticker.converter.core.math.PayIn
+import dev.ticker.converter.data.catalog.CurrencyCatalog
+import dev.ticker.converter.data.local.SettingsRepository
+import dev.ticker.converter.data.repo.RatesRepository
+import dev.ticker.converter.trips.TripsRepository
+import dev.ticker.converter.ui.trips.parseAmount
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+/** What the check sheet opens with: Convert's active amount and currency. */
+data class CheckStart(val amountText: String, val code: String)
+
+data class OfferCheckState(
+    val priceText: String,
+    val priceCode: String,
+    val offerText: String = "",
+    val offerCode: String? = null,
+    val verdict: OfferVerdict = OfferVerdict.Incomplete,
+    /** "755 HUF", formatted for the offer's currency; empty without advice or for EITHER. */
+    val savesText: String = "",
+)
+
+/** One opening of the terminal check. Nothing here is saved; the fee is read, and written by Convert. */
+class OfferCheckViewModel(
+    private val rates: RatesRepository,
+    settings: SettingsRepository,
+    trips: TripsRepository,
+    private val catalog: CurrencyCatalog,
+    private val formatter: AmountFormatter,
+    start: CheckStart,
+) : ViewModel() {
+
+    private var feeBps = 0
+
+    private val _state = MutableStateFlow(OfferCheckState(start.amountText, start.code))
+    val state: StateFlow<OfferCheckState> = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch { rates.snapshot.collect { change { it } } }
+        viewModelScope.launch {
+            settings.settings.collect { s ->
+                feeBps = s.feeBps
+                change { it }
+            }
+        }
+        // The terminal offers the home currency: the trip's, else the first favourite that isn't the price's.
+        viewModelScope.launch {
+            val price = _state.value.priceCode
+            val home = trips.active.first()?.homeCode?.takeIf { it != price }
+            val code = home ?: settings.settings.first().favorites.firstOrNull { it != price }
+            change { if (it.offerCode == null) it.copy(offerCode = code) else it }
+        }
+    }
+
+    fun onPrice(text: String) = change { it.copy(priceText = text) }
+    fun onPriceCode(code: String) = change { it.copy(priceCode = code) }
+    fun onOffer(text: String) = change { it.copy(offerText = text) }
+    fun onOfferCode(code: String) = change { it.copy(offerCode = code) }
+
+    private fun change(edit: (OfferCheckState) -> OfferCheckState) = _state.update { judged(edit(it)) }
+
+    private fun judged(s: OfferCheckState): OfferCheckState {
+        val verdict = OfferCheck.evaluate(
+            parseAmount(s.priceText), s.priceCode, parseAmount(s.offerText), s.offerCode, feeBps, rates.snapshot.value,
+        )
+        val saves = (verdict as? OfferVerdict.Advice)?.takeIf { it.pay != PayIn.EITHER }?.saves
+        val currency = s.offerCode?.let { catalog.get(it) }
+        return s.copy(
+            verdict = verdict,
+            savesText = if (saves != null && currency != null) formatter.format(saves, currency) + " " + currency.code else "",
+        )
+    }
+}

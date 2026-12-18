@@ -304,4 +304,17 @@
         <item quantity="one">Vul bij nog %1$d kaartbetaling in wat de bank afschreef om te zien wat je kaart kost</item>
         <item quantity="other">Vul bij nog %1$d kaartbetalingen in wat de bank afschreef om te zien wat je kaart kost</item>
     </plurals>
+    <string name="check_open">Aanbod van betaalautomaat controleren</string>
+    <string name="check_title">AANBOD CONTROLEREN</string>
+    <string name="check_price">Prijs</string>
+    <string name="check_offer">Automaat vraagt</string>
+    <string name="check_pick">Valuta</string>
+    <string name="check_pay">Betaal in %1$s</string>
+    <string name="check_saves">Scheelt ongeveer %1$s</string>
+    <string name="check_either">Maakt weinig verschil</string>
+    <string name="check_odd">Controleer de bedragen</string>
+    <string name="check_no_pair">Geen koers voor dit paar</string>
+    <string name="check_terminal">Automaat</string>
+    <string name="check_card">Je kaart</string>
+    <string name="check_note">Op basis van dagkoersen. De koers van je bank kan afwijken.</string>
 </resources>

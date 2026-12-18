@@ -313,4 +313,17 @@
         <item quantity="many">Indiquez le débit de la banque pour encore %1$d paiements par carte pour voir ce que coûte votre carte</item>
         <item quantity="other">Indiquez le débit de la banque pour encore %1$d paiements par carte pour voir ce que coûte votre carte</item>
     </plurals>
+    <string name="check_open">Vérifier l’offre d’un terminal</string>
+    <string name="check_title">VÉRIFIER L’OFFRE</string>
+    <string name="check_price">Prix</string>
+    <string name="check_offer">Le terminal demande</string>
+    <string name="check_pick">Devise</string>
+    <string name="check_pay">Payez en %1$s</string>
+    <string name="check_saves">Économise environ %1$s</string>
+    <string name="check_either">À peu près pareil</string>
+    <string name="check_odd">Vérifiez les montants</string>
+    <string name="check_no_pair">Pas de taux pour cette paire</string>
+    <string name="check_terminal">Terminal</string>
+    <string name="check_card">Votre carte</string>
+    <string name="check_note">D’après les taux du jour. Le taux de votre banque peut différer.</string>
 </resources>

@@ -304,4 +304,17 @@
         <item quantity="one">Gib bei noch %1$d Kartenzahlung ein, was die Bank belastet hat, um zu sehen, was deine Karte kostet</item>
         <item quantity="other">Gib bei noch %1$d Kartenzahlungen ein, was die Bank belastet hat, um zu sehen, was deine Karte kostet</item>
     </plurals>
+    <string name="check_open">Angebot des Terminals prüfen</string>
+    <string name="check_title">ANGEBOT PRÜFEN</string>
+    <string name="check_price">Preis</string>
+    <string name="check_offer">Terminal verlangt</string>
+    <string name="check_pick">Währung</string>
+    <string name="check_pay">Zahle in %1$s</string>
+    <string name="check_saves">Spart etwa %1$s</string>
+    <string name="check_either">Etwa gleich, egal wie</string>
+    <string name="check_odd">Prüfe die Beträge</string>
+    <string name="check_no_pair">Kein Kurs für dieses Paar</string>
+    <string name="check_terminal">Terminal</string>
+    <string name="check_card">Deine Karte</string>
+    <string name="check_note">Auf Basis von Tageskursen. Der Kurs deiner Bank kann abweichen.</string>
 </resources>

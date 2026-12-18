@@ -304,4 +304,17 @@
         <item quantity="one">Add what the bank charged to %1$d more card payment to see what your card costs</item>
         <item quantity="other">Add what the bank charged to %1$d more card payments to see what your card costs</item>
     </plurals>
+    <string name="check_open">Check a terminal\'s offer</string>
+    <string name="check_title">CHECK THE OFFER</string>
+    <string name="check_price">Price</string>
+    <string name="check_offer">Terminal asks</string>
+    <string name="check_pick">Currency</string>
+    <string name="check_pay">Pay in %1$s</string>
+    <string name="check_saves">Saves about %1$s</string>
+    <string name="check_either">About the same either way</string>
+    <string name="check_odd">Check the amounts</string>
+    <string name="check_no_pair">No rate for this pair</string>
+    <string name="check_terminal">Terminal</string>
+    <string name="check_card">Your card</string>
+    <string name="check_note">Based on daily rates. Your bank\'s rate can differ.</string>
 </resources>

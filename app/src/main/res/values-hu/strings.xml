@@ -273,4 +273,17 @@
         <item quantity="one">Írd be a bank terhelését még %1$d kártyás fizetéshez, hogy lásd, mennyibe kerül a kártyád</item>
         <item quantity="other">Írd be a bank terhelését még %1$d kártyás fizetéshez, hogy lásd, mennyibe kerül a kártyád</item>
     </plurals>
+    <string name="check_open">Terminál ajánlatának ellenőrzése</string>
+    <string name="check_title">AJÁNLAT ELLENŐRZÉSE</string>
+    <string name="check_price">Ár</string>
+    <string name="check_offer">A terminál ennyit kér</string>
+    <string name="check_pick">Pénznem</string>
+    <string name="check_pay">Fizess ebben: %1$s</string>
+    <string name="check_saves">Kb. %1$s megtakarítás</string>
+    <string name="check_either">Nagyjából mindegy</string>
+    <string name="check_odd">Ellenőrizd az összegeket</string>
+    <string name="check_no_pair">Ehhez a párhoz nincs árfolyam</string>
+    <string name="check_terminal">Terminál</string>
+    <string name="check_card">A kártyád</string>
+    <string name="check_note">Napi árfolyamok alapján. A bankod árfolyama eltérhet.</string>
 </resources>

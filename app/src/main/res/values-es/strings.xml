@@ -313,4 +313,17 @@
         <item quantity="many">Añade el cargo del banco a %1$d pagos con tarjeta más para ver cuánto cuesta tu tarjeta</item>
         <item quantity="other">Añade el cargo del banco a %1$d pagos con tarjeta más para ver cuánto cuesta tu tarjeta</item>
     </plurals>
+    <string name="check_open">Comprobar la oferta de un datáfono</string>
+    <string name="check_title">COMPROBAR LA OFERTA</string>
+    <string name="check_price">Precio</string>
+    <string name="check_offer">El datáfono pide</string>
+    <string name="check_pick">Moneda</string>
+    <string name="check_pay">Paga en %1$s</string>
+    <string name="check_saves">Ahorras unos %1$s</string>
+    <string name="check_either">Casi lo mismo</string>
+    <string name="check_odd">Revisa los importes</string>
+    <string name="check_no_pair">No hay tipo para este par</string>
+    <string name="check_terminal">Datáfono</string>
+    <string name="check_card">Tu tarjeta</string>
+    <string name="check_note">Según tipos diarios. El tipo de tu banco puede variar.</string>
 </resources>

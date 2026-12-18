@@ -30,6 +30,7 @@ object TickerIcons {
     val Camera = icon("Camera", "M4 8h3l2-3h6l2 3h3v11H4z", "M15.5 13a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0")
     val Edit = icon("Edit", "M4 20h4L19 9l-4-4L4 16z")
     val Refresh = icon("Refresh", "M20 11a8 8 0 1 0-2.3 5.7", "M20 4v7h-7")
+    val CardCheck = icon("CardCheck", "M3 6h18v12H3z", "M3 10h18", "M12.5 14.5l2 2 3.5-3.5")
     val Backspace = icon("Backspace", "M9 6h11v12H9l-6-6z", "M13 10l4 4M17 10l-4 4")
     val Star = icon("Star", "M12 4l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z")
     val StarFilled = icon("StarFilled", "M12 4l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z", filled = true)

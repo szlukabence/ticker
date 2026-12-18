@@ -322,4 +322,17 @@
         <item quantity="many">Doplňte, kolik strhla banka, u dalších %1$d plateb kartou a uvidíte, kolik vás karta stojí</item>
         <item quantity="other">Doplňte, kolik strhla banka, u dalších %1$d plateb kartou a uvidíte, kolik vás karta stojí</item>
     </plurals>
+    <string name="check_open">Zkontrolovat nabídku terminálu</string>
+    <string name="check_title">KONTROLA NABÍDKY</string>
+    <string name="check_price">Cena</string>
+    <string name="check_offer">Terminál chce</string>
+    <string name="check_pick">Měna</string>
+    <string name="check_pay">Plaťte v %1$s</string>
+    <string name="check_saves">Ušetříte asi %1$s</string>
+    <string name="check_either">Vyjde to skoro nastejno</string>
+    <string name="check_odd">Zkontrolujte částky</string>
+    <string name="check_no_pair">Pro tento pár není kurz</string>
+    <string name="check_terminal">Terminál</string>
+    <string name="check_card">Vaše karta</string>
+    <string name="check_note">Podle denních kurzů. Kurz vaší banky se může lišit.</string>
 </resources>

@@ -313,4 +313,17 @@
         <item quantity="many">Aggiungi l’addebito della banca ad altri %1$d pagamenti con carta per vedere quanto costa la tua carta</item>
         <item quantity="other">Aggiungi l’addebito della banca ad altri %1$d pagamenti con carta per vedere quanto costa la tua carta</item>
     </plurals>
+    <string name="check_open">Controlla l’offerta di un POS</string>
+    <string name="check_title">CONTROLLA L’OFFERTA</string>
+    <string name="check_price">Prezzo</string>
+    <string name="check_offer">Il POS chiede</string>
+    <string name="check_pick">Valuta</string>
+    <string name="check_pay">Paga in %1$s</string>
+    <string name="check_saves">Risparmi circa %1$s</string>
+    <string name="check_either">Più o meno uguale</string>
+    <string name="check_odd">Controlla gli importi</string>
+    <string name="check_no_pair">Nessun cambio per questa coppia</string>
+    <string name="check_terminal">POS</string>
+    <string name="check_card">La tua carta</string>
+    <string name="check_note">In base ai cambi giornalieri. Il cambio della tua banca può essere diverso.</string>
 </resources>

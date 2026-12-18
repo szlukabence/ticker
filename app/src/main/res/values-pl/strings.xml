@@ -322,4 +322,17 @@
         <item quantity="many">Wpisz, ile pobrał bank, przy jeszcze %1$d płatnościach kartą, aby zobaczyć, ile kosztuje twoja karta</item>
         <item quantity="other">Wpisz, ile pobrał bank, przy jeszcze %1$d płatnościach kartą, aby zobaczyć, ile kosztuje twoja karta</item>
     </plurals>
+    <string name="check_open">Sprawdź ofertę terminala</string>
+    <string name="check_title">SPRAWDŹ OFERTĘ</string>
+    <string name="check_price">Cena</string>
+    <string name="check_offer">Terminal chce</string>
+    <string name="check_pick">Waluta</string>
+    <string name="check_pay">Zapłać w %1$s</string>
+    <string name="check_saves">Oszczędzasz około %1$s</string>
+    <string name="check_either">Wychodzi prawie to samo</string>
+    <string name="check_odd">Sprawdź kwoty</string>
+    <string name="check_no_pair">Brak kursu dla tej pary</string>
+    <string name="check_terminal">Terminal</string>
+    <string name="check_card">Twoja karta</string>
+    <string name="check_note">Na podstawie kursów dziennych. Kurs twojego banku może być inny.</string>
 </resources>

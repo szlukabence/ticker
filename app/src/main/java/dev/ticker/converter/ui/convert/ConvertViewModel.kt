@@ -163,6 +163,16 @@ class ConvertViewModel(
         if (v) viewModelScope.launch { reloadShared() }
     }
 
+    /** What the terminal check opens with; null before settings have loaded. */
+    fun checkStart(): CheckStart? {
+        val s = local.value ?: return null
+        val code = s.activeCode ?: s.favorites.firstOrNull() ?: return null
+        val currency = catalog.get(code) ?: return null
+        val value = if (s.expression.isBlank()) null else ExpressionEvaluator.evaluate(s.expression)
+        val text = value?.takeIf { it.signum() > 0 }?.let { keypadText(it, currency).replace('.', decimalSeparator) }
+        return CheckStart(text.orEmpty(), code)
+    }
+
     /** Saves the active row's amount to the active trip in one tap, then shows the undo line. */
     fun onAddToTrip() {
         val s = local.value ?: return

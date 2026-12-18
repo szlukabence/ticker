@@ -487,4 +487,24 @@ class ConvertViewModelTest {
         assertEquals("7", vm.row("EUR").amount)
         assertEquals(220, stored.state.value.feeBps)
     }
+
+    // ---- what the terminal check starts with ----------------------------------------------
+
+    private suspend fun TestScope.start(expr: String, decimal: Char = '.') = vm(seeded(expr = expr), decimal = decimal).checkStart()
+
+    @Test fun checkStartUsesWhatIsTyped() = runTest {
+        assertEquals(CheckStart("100", "EUR"), start("100"))
+        assertEquals("100", start("25×4")!!.amountText)
+        assertEquals("42,5", start("42.5", decimal = ',')!!.amountText)
+        for (bad in listOf("", "0", "5−9", "5÷0")) assertEquals(bad, CheckStart("", "EUR"), start(bad))
+    }
+
+    @Test fun setFeeLeavesTheSwitchAlone() = runTest {
+        val s = feeSeeded(on = false)
+        val vm = vm(s)
+        vm.onSetFee(190)
+        testScheduler.advanceUntilIdle()
+        assertEquals(190, s.state.value.feeBps)
+        assertFalse(s.state.value.feeOn)
+    }
 }

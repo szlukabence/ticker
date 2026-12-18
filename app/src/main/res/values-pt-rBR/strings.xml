@@ -313,4 +313,17 @@
         <item quantity="many">Informe o valor cobrado pelo banco em mais %1$d pagamentos no cartão para ver quanto seu cartão custa</item>
         <item quantity="other">Informe o valor cobrado pelo banco em mais %1$d pagamentos no cartão para ver quanto seu cartão custa</item>
     </plurals>
+    <string name="check_open">Conferir a oferta da maquininha</string>
+    <string name="check_title">CONFERIR A OFERTA</string>
+    <string name="check_price">Preço</string>
+    <string name="check_offer">A maquininha pede</string>
+    <string name="check_pick">Moeda</string>
+    <string name="check_pay">Pague em %1$s</string>
+    <string name="check_saves">Economiza cerca de %1$s</string>
+    <string name="check_either">Quase o mesmo</string>
+    <string name="check_odd">Confira os valores</string>
+    <string name="check_no_pair">Sem cotação para este par</string>
+    <string name="check_terminal">Maquininha</string>
+    <string name="check_card">Seu cartão</string>
+    <string name="check_note">Com base em cotações diárias. A cotação do seu banco pode ser diferente.</string>
 </resources>

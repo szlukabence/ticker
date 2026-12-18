@@ -304,4 +304,17 @@
         <item quantity="one">Kartınızın maliyetini görmek için %1$d kart ödemesine daha bankanın çektiği tutarı ekleyin</item>
         <item quantity="other">Kartınızın maliyetini görmek için %1$d kart ödemesine daha bankanın çektiği tutarı ekleyin</item>
     </plurals>
+    <string name="check_open">POS teklifini kontrol et</string>
+    <string name="check_title">TEKLİFİ KONTROL ET</string>
+    <string name="check_price">Fiyat</string>
+    <string name="check_offer">POS’un istediği</string>
+    <string name="check_pick">Para birimi</string>
+    <string name="check_pay">%1$s ile ödeyin</string>
+    <string name="check_saves">Yaklaşık %1$s kazandırır</string>
+    <string name="check_either">İkisi de hemen hemen aynı</string>
+    <string name="check_odd">Tutarları kontrol edin</string>
+    <string name="check_no_pair">Bu çift için kur yok</string>
+    <string name="check_terminal">POS</string>
+    <string name="check_card">Kartınız</string>
+    <string name="check_note">Günlük kurlara göredir. Bankanızın kuru farklı olabilir.</string>
 </resources>

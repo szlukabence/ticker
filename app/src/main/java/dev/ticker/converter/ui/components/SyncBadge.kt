@@ -20,6 +20,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import dev.ticker.converter.core.model.SyncStatus
 import dev.ticker.converter.ui.theme.TickerColors
 import dev.ticker.converter.ui.theme.glow
@@ -48,7 +52,7 @@ private fun relative(d: Duration): UiText = when {
 }
 
 @Composable
-fun SyncBadge(status: SyncStatus, modifier: Modifier = Modifier) {
+fun SyncBadge(status: SyncStatus, modifier: Modifier = Modifier, onRefresh: (() -> Unit)? = null) {
     var now by remember { mutableStateOf(Instant.now()) }
     LaunchedEffect(status) {
         while (true) { now = Instant.now(); delay(30_000) }
@@ -58,7 +62,12 @@ fun SyncBadge(status: SyncStatus, modifier: Modifier = Modifier) {
         is SyncStatus.Partial, is SyncStatus.Offline -> TickerColors.Warning
         else -> TickerColors.Dim
     }
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    // Pulling down is hard with a screen reader, so the status line offers the refresh too.
+    val refreshLabel = stringResource(R.string.convert_refresh)
+    val actions = if (onRefresh == null) Modifier else Modifier.semantics(mergeDescendants = true) {
+        customActions = listOf(CustomAccessibilityAction(refreshLabel) { onRefresh(); true })
+    }
+    Row(modifier.then(actions), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.glow(color, alpha = 0.8f, blur = 6.dp, corner = 4.dp).size(7.dp).background(color, CircleShape))
         Text(syncBadgeText(status, now, ZoneId.systemDefault()).resolve(), style = MaterialTheme.typography.labelMedium, color = color)
     }
