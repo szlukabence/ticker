@@ -1,7 +1,11 @@
 package dev.ticker.converter.trips
 
+import dev.ticker.converter.core.math.Markup
+import dev.ticker.converter.core.model.Payment
 import java.math.BigDecimal
+import java.math.MathContext
 import java.math.RoundingMode
+import java.time.Duration
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -9,7 +13,34 @@ import java.time.temporal.ChronoUnit
 /** One slice of a trip's spending; [category] is null for entries not sorted yet. */
 data class CategoryShare(val category: Category?, val total: BigDecimal, val count: Int)
 
+/** [count] payments that can be compared; [bps] is null until there are [TripMath.CARD_COST_MIN]. */
+data class CardCost(val count: Int, val bps: Int?)
+
 object TripMath {
+    const val CARD_COST_MIN = 3
+    private val MAX_RATE_GAP = Duration.ofHours(72)
+
+    /**
+     * What the card really cost over the reference rate: all bank charges against all the same amounts
+     * at the saved rate, so big payments weigh more. Entries that can't be compared are left out.
+     */
+    fun cardCost(trip: Trip, es: List<Entry>): CardCost {
+        var count = 0
+        var charged = BigDecimal.ZERO
+        var reference = BigDecimal.ZERO
+        for (e in es) {
+            val bank = e.actualHome ?: continue
+            if (e.payment != Payment.CARD || e.code == trip.homeCode) continue
+            if (Duration.between(e.rateAt, e.at).abs() > MAX_RATE_GAP) continue
+            val atRate = e.amount.multiply(e.rateToHome, MathContext.DECIMAL64)
+            if (!Markup.plausible(bank, atRate)) continue
+            count++
+            charged += bank
+            reference += atRate
+        }
+        return CardCost(count, if (count < CARD_COST_MIN) null else Markup.bps(charged, reference))
+    }
+
     /** What the entry counts as: the bank's real charge when known, else the saved estimate. */
     fun counted(e: Entry): BigDecimal = e.actualHome ?: e.homeAmount
 

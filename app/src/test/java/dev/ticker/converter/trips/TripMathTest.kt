@@ -118,4 +118,57 @@ class TripMathTest {
         assertEquals(0, p(1, 1000))
         assertNull(p(1, 0))
     }
+
+    private val rateAt = Instant.parse("2026-11-20T08:00:00Z")
+
+    private fun paid(
+        actual: String?, amount: String = "100", home: String = "40000", feeBps: Int = 0,
+        code: String = "EUR", payment: Payment = Payment.CARD, at: Instant = rateAt,
+    ) = e("x", at.toString(), home, actual).copy(
+        amount = BigDecimal(amount), code = code, rateToHome = BigDecimal("400"), rateAt = rateAt,
+        feeBps = feeBps, payment = payment,
+    )
+
+    private fun cost(es: List<Entry>) = TripMath.cardCost(trip(), es)
+    private val three = listOf(paid("40800"), paid("41000"), paid("40960"))
+    private val threeDays = 72L * 3600
+
+    @Test fun cardCostComparesSums() = assertEquals(CardCost(3, 230), cost(three))
+
+    @Test fun cardCostWeighsBigPaymentsMore() = assertEquals(
+        CardCost(3, 100),
+        cost(listOf(paid("4400", amount = "10"), paid("404000", amount = "1000"), paid("404000", amount = "1000"))),
+    )
+
+    @Test fun cardCostIgnoresTheSavedFee() {
+        val es = List(3) { paid("40800", home = "40800", feeBps = 200) }
+        assertEquals(200, cost(es).bps)
+    }
+
+    @Test fun cardCostCountsOnlyComparablePayments() {
+        val others = listOf(
+            paid("40800", payment = Payment.CASH),
+            paid("40800", code = "HUF"),
+            paid(null),
+            paid("40800", at = rateAt.plusSeconds(threeDays + 1)),
+            paid("40800", at = rateAt.minusSeconds(threeDays + 1)),
+            paid("408000"),
+        )
+        assertEquals(cost(three), cost(three + others))
+    }
+
+    @Test fun cardCostAcceptsExactlyThreeDays() {
+        val es = listOf(paid("40800", at = rateAt.plusSeconds(threeDays)), paid("40800", at = rateAt.minusSeconds(threeDays)))
+        assertEquals(2, cost(es).count)
+    }
+
+    @Test fun cardCostNeedsThree() {
+        assertEquals(CardCost(0, null), cost(emptyList()))
+        assertEquals(CardCost(2, null), cost(three.take(2)))
+    }
+
+    @Test fun cardCostCanBeZeroOrUnder() {
+        assertEquals(0, cost(List(3) { paid("40000") }).bps)
+        assertEquals(-40, cost(List(3) { paid("39840") }).bps)
+    }
 }
