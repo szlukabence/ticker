@@ -290,4 +290,18 @@
     </plurals>
     <string name="sort_done">Fertig</string>
     <string name="entry_category_label">Kategorie</string>
+    <string name="card_cost_label">DEINE KARTE</string>
+    <string name="markup_over">Etwa %1$s über dem Kurs</string>
+    <string name="markup_under">Etwa %1$s unter dem Kurs</string>
+    <string name="markup_same">Etwa zum Kurs</string>
+    <string name="card_cost_use_fee">Als Gebühr nutzen</string>
+    <string name="card_cost_fee_set">Als Kartengebühr gesetzt</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">Aus %1$d Kartenzahlung</item>
+        <item quantity="other">Aus %1$d Kartenzahlungen</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Gib bei noch %1$d Kartenzahlung ein, was die Bank belastet hat, um zu sehen, was deine Karte kostet</item>
+        <item quantity="other">Gib bei noch %1$d Kartenzahlungen ein, was die Bank belastet hat, um zu sehen, was deine Karte kostet</item>
+    </plurals>
 </resources>

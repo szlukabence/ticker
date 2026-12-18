@@ -290,4 +290,18 @@
     </plurals>
     <string name="sort_done">Done</string>
     <string name="entry_category_label">Category</string>
+    <string name="card_cost_label">YOUR CARD</string>
+    <string name="markup_over">About %1$s over the rate</string>
+    <string name="markup_under">About %1$s under the rate</string>
+    <string name="markup_same">About the same as the rate</string>
+    <string name="card_cost_use_fee">Use as my fee</string>
+    <string name="card_cost_fee_set">Set as your card fee</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">From %1$d card payment</item>
+        <item quantity="other">From %1$d card payments</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Add what the bank charged to %1$d more card payment to see what your card costs</item>
+        <item quantity="other">Add what the bank charged to %1$d more card payments to see what your card costs</item>
+    </plurals>
 </resources>

@@ -259,4 +259,18 @@
     </plurals>
     <string name="sort_done">Kész</string>
     <string name="entry_category_label">Kategória</string>
+    <string name="card_cost_label">A KÁRTYÁD</string>
+    <string name="markup_over">Kb. %1$s-kal az árfolyam felett</string>
+    <string name="markup_under">Kb. %1$s-kal az árfolyam alatt</string>
+    <string name="markup_same">Nagyjából az árfolyamon</string>
+    <string name="card_cost_use_fee">Legyen ez a díjam</string>
+    <string name="card_cost_fee_set">Beállítva kártyadíjnak</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">%1$d kártyás fizetés alapján</item>
+        <item quantity="other">%1$d kártyás fizetés alapján</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Írd be a bank terhelését még %1$d kártyás fizetéshez, hogy lásd, mennyibe kerül a kártyád</item>
+        <item quantity="other">Írd be a bank terhelését még %1$d kártyás fizetéshez, hogy lásd, mennyibe kerül a kártyád</item>
+    </plurals>
 </resources>

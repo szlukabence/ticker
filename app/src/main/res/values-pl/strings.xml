@@ -304,4 +304,22 @@
     </plurals>
     <string name="sort_done">Gotowe</string>
     <string name="entry_category_label">Kategoria</string>
+    <string name="card_cost_label">TWOJA KARTA</string>
+    <string name="markup_over">Około %1$s powyżej kursu</string>
+    <string name="markup_under">Około %1$s poniżej kursu</string>
+    <string name="markup_same">Mniej więcej po kursie</string>
+    <string name="card_cost_use_fee">Ustaw jako prowizję</string>
+    <string name="card_cost_fee_set">Ustawiona jako prowizja karty</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">Na podstawie %1$d płatności kartą</item>
+        <item quantity="few">Na podstawie %1$d płatności kartą</item>
+        <item quantity="many">Na podstawie %1$d płatności kartą</item>
+        <item quantity="other">Na podstawie %1$d płatności kartą</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Wpisz, ile pobrał bank, przy jeszcze %1$d płatności kartą, aby zobaczyć, ile kosztuje twoja karta</item>
+        <item quantity="few">Wpisz, ile pobrał bank, przy jeszcze %1$d płatnościach kartą, aby zobaczyć, ile kosztuje twoja karta</item>
+        <item quantity="many">Wpisz, ile pobrał bank, przy jeszcze %1$d płatnościach kartą, aby zobaczyć, ile kosztuje twoja karta</item>
+        <item quantity="other">Wpisz, ile pobrał bank, przy jeszcze %1$d płatnościach kartą, aby zobaczyć, ile kosztuje twoja karta</item>
+    </plurals>
 </resources>

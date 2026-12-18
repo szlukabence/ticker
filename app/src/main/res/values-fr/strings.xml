@@ -297,4 +297,20 @@
     </plurals>
     <string name="sort_done">Terminé</string>
     <string name="entry_category_label">Catégorie</string>
+    <string name="card_cost_label">VOTRE CARTE</string>
+    <string name="markup_over">Environ %1$s au-dessus du taux</string>
+    <string name="markup_under">Environ %1$s en dessous du taux</string>
+    <string name="markup_same">À peu près au taux</string>
+    <string name="card_cost_use_fee">Définir mes frais</string>
+    <string name="card_cost_fee_set">Défini comme frais de carte</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">D’après %1$d paiement par carte</item>
+        <item quantity="many">D’après %1$d paiements par carte</item>
+        <item quantity="other">D’après %1$d paiements par carte</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Indiquez le débit de la banque pour encore %1$d paiement par carte pour voir ce que coûte votre carte</item>
+        <item quantity="many">Indiquez le débit de la banque pour encore %1$d paiements par carte pour voir ce que coûte votre carte</item>
+        <item quantity="other">Indiquez le débit de la banque pour encore %1$d paiements par carte pour voir ce que coûte votre carte</item>
+    </plurals>
 </resources>

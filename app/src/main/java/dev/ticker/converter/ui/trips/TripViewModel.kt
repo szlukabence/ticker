@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import dev.ticker.converter.R
 import dev.ticker.converter.core.math.AmountFormatter
 import dev.ticker.converter.core.math.Converter
+import dev.ticker.converter.core.math.Fee
+import dev.ticker.converter.core.model.Settings
 import dev.ticker.converter.core.model.Currency
 import dev.ticker.converter.core.model.Payment
 import dev.ticker.converter.data.catalog.CurrencyCatalog
@@ -18,6 +20,7 @@ import dev.ticker.converter.trips.TripCsv
 import dev.ticker.converter.trips.TripMath
 import dev.ticker.converter.trips.TripsRepository
 import dev.ticker.converter.ui.text.UiText
+import dev.ticker.converter.ui.text.markupText
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -55,6 +58,11 @@ data class CategoryRowUi(
     val percent: UiText,
 )
 
+enum class FeeAction { NONE, OFFER, SET }
+
+/** [missing] > 0: too few payments yet, and [markup] is null. */
+data class CardCostUi(val count: Int, val missing: Int, val markup: UiText?, val feeAction: FeeAction)
+
 data class TripUiState(
     val trip: Trip? = null,
     val totalText: String = "",
@@ -70,6 +78,8 @@ data class TripUiState(
     val breakdown: List<CategoryRowUi> = emptyList(),
     val uncategorisedCount: Int = 0,
     val uncategorisedText: String = "",
+    /** Null when no payment can be compared with the rate. */
+    val cardCost: CardCostUi? = null,
 )
 
 /** The note, or a default label by where the entry came from. */
@@ -84,7 +94,7 @@ fun entryLabel(e: Entry): UiText = e.note?.takeIf { it.isNotBlank() }?.let { UiT
 class TripViewModel(
     private val trips: TripsRepository,
     rates: RatesRepository,
-    settings: SettingsRepository,
+    private val settings: SettingsRepository,
     private val catalog: CurrencyCatalog,
     private val formatter: AmountFormatter,
     private val tripId: String,
@@ -95,11 +105,20 @@ class TripViewModel(
     val state: StateFlow<TripUiState> =
         combine(trips.trips, trips.entries(tripId), rates.snapshot, settings.settings) { all, entries, snap, s ->
             val trip = all.firstOrNull { it.id == tripId } ?: return@combine TripUiState()
-            build(trip, entries, snap, s.favorites)
+            build(trip, entries, snap, s)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TripUiState())
 
     fun onEnd() {
         viewModelScope.launch { trips.end(tripId) }
+    }
+
+    /** Saves the card's real cost, worked out from the entries, as the card fee. */
+    fun onUseCardFee() {
+        viewModelScope.launch {
+            val trip = trips.trips.first().firstOrNull { it.id == tripId } ?: return@launch
+            val bps = TripMath.cardCost(trip, trips.entries(tripId).first()).bps?.takeIf { it in 0..Fee.MAX_BPS } ?: return@launch
+            settings.update { it.copy(feeBps = bps, feeOn = true) }
+        }
     }
 
     /** File name and content for Save CSV; null when the trip is gone. */
@@ -119,12 +138,12 @@ class TripViewModel(
 
     private fun money(v: BigDecimal, c: Currency?): String = c?.let { formatter.format(v, it) } ?: v.toPlainString()
 
-    private fun build(trip: Trip, entries: List<Entry>, snap: dev.ticker.converter.core.model.RateSnapshot?, favorites: List<String>): TripUiState {
+    private fun build(trip: Trip, entries: List<Entry>, snap: dev.ticker.converter.core.model.RateSnapshot?, s: Settings): TripUiState {
         val home = catalog.get(trip.homeCode)
         val total = TripMath.total(entries)
         val average = TripMath.dailyAverage(trip, entries, today(), zone, home?.decimals ?: 2)
         val left = TripMath.budgetLeft(trip, total)
-        val alt = favorites.firstOrNull { it != trip.homeCode }?.let { code ->
+        val alt = s.favorites.firstOrNull { it != trip.homeCode }?.let { code ->
             val other = catalog.get(code)
             val v = snap?.let { Converter.convert(total, trip.homeCode, code, it) }
             if (other != null && v != null) "≈ " + formatter.format(v, other) + " " + code else null
@@ -135,6 +154,7 @@ class TripViewModel(
             breakdown = shares.mapNotNull { share -> share.category?.let { categoryRow(it, share.total, total, home) } },
             uncategorisedCount = unsorted?.count ?: 0,
             uncategorisedText = unsorted?.let { money(it.total, home) }.orEmpty(),
+            cardCost = cardCost(trip, entries, s),
             trip = trip,
             totalText = money(total, home),
             totalAltText = alt,
@@ -148,6 +168,18 @@ class TripViewModel(
             overBudget = left != null && left.signum() < 0,
             days = TripMath.byDay(entries, zone).map { (date, list) -> DayUi(date, list.map { row(it, home) }) },
         )
+    }
+
+    private fun cardCost(trip: Trip, entries: List<Entry>, s: Settings): CardCostUi? {
+        val cost = TripMath.cardCost(trip, entries)
+        if (cost.count == 0) return null
+        val bps = cost.bps
+        val action = when {
+            bps == null || bps !in 0..Fee.MAX_BPS -> FeeAction.NONE
+            s.feeOn && s.feeBps == bps -> FeeAction.SET
+            else -> FeeAction.OFFER
+        }
+        return CardCostUi(cost.count, (TripMath.CARD_COST_MIN - cost.count).coerceAtLeast(0), bps?.let { markupText(it) }, action)
     }
 
     private fun categoryRow(category: Category, part: BigDecimal, total: BigDecimal, home: Currency?): CategoryRowUi {

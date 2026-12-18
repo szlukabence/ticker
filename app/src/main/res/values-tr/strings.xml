@@ -290,4 +290,18 @@
     </plurals>
     <string name="sort_done">Bitti</string>
     <string name="entry_category_label">Kategori</string>
+    <string name="card_cost_label">KARTINIZ</string>
+    <string name="markup_over">Kurun yaklaşık %1$s üzerinde</string>
+    <string name="markup_under">Kurun yaklaşık %1$s altında</string>
+    <string name="markup_same">Kurla hemen hemen aynı</string>
+    <string name="card_cost_use_fee">Komisyonum yap</string>
+    <string name="card_cost_fee_set">Kart komisyonu olarak ayarlandı</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">%1$d kart ödemesine göre</item>
+        <item quantity="other">%1$d kart ödemesine göre</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Kartınızın maliyetini görmek için %1$d kart ödemesine daha bankanın çektiği tutarı ekleyin</item>
+        <item quantity="other">Kartınızın maliyetini görmek için %1$d kart ödemesine daha bankanın çektiği tutarı ekleyin</item>
+    </plurals>
 </resources>

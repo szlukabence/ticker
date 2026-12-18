@@ -304,4 +304,22 @@
     </plurals>
     <string name="sort_done">Готово</string>
     <string name="entry_category_label">Категорія</string>
+    <string name="card_cost_label">ВАША КАРТКА</string>
+    <string name="markup_over">Приблизно на %1$s вище курсу</string>
+    <string name="markup_under">Приблизно на %1$s нижче курсу</string>
+    <string name="markup_same">Приблизно за курсом</string>
+    <string name="card_cost_use_fee">Зробити комісією</string>
+    <string name="card_cost_fee_set">Встановлено як комісію картки</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">За %1$d платежем карткою</item>
+        <item quantity="few">За %1$d платежами карткою</item>
+        <item quantity="many">За %1$d платежами карткою</item>
+        <item quantity="other">За %1$d платежами карткою</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Додайте, скільки списав банк, ще для %1$d платежу карткою, щоб побачити, скільки коштує ваша картка</item>
+        <item quantity="few">Додайте, скільки списав банк, ще для %1$d платежів карткою, щоб побачити, скільки коштує ваша картка</item>
+        <item quantity="many">Додайте, скільки списав банк, ще для %1$d платежів карткою, щоб побачити, скільки коштує ваша картка</item>
+        <item quantity="other">Додайте, скільки списав банк, ще для %1$d платежів карткою, щоб побачити, скільки коштує ваша картка</item>
+    </plurals>
 </resources>

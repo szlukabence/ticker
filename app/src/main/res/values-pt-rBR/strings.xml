@@ -297,4 +297,20 @@
     </plurals>
     <string name="sort_done">Concluir</string>
     <string name="entry_category_label">Categoria</string>
+    <string name="card_cost_label">SEU CARTÃO</string>
+    <string name="markup_over">Cerca de %1$s acima da cotação</string>
+    <string name="markup_under">Cerca de %1$s abaixo da cotação</string>
+    <string name="markup_same">Praticamente na cotação</string>
+    <string name="card_cost_use_fee">Usar como taxa</string>
+    <string name="card_cost_fee_set">Definida como taxa do cartão</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">Com base em %1$d pagamento no cartão</item>
+        <item quantity="many">Com base em %1$d pagamentos no cartão</item>
+        <item quantity="other">Com base em %1$d pagamentos no cartão</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Informe o valor cobrado pelo banco em mais %1$d pagamento no cartão para ver quanto seu cartão custa</item>
+        <item quantity="many">Informe o valor cobrado pelo banco em mais %1$d pagamentos no cartão para ver quanto seu cartão custa</item>
+        <item quantity="other">Informe o valor cobrado pelo banco em mais %1$d pagamentos no cartão para ver quanto seu cartão custa</item>
+    </plurals>
 </resources>

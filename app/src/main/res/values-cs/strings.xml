@@ -304,4 +304,22 @@
     </plurals>
     <string name="sort_done">Hotovo</string>
     <string name="entry_category_label">Kategorie</string>
+    <string name="card_cost_label">VAŠE KARTA</string>
+    <string name="markup_over">Asi o %1$s nad kurzem</string>
+    <string name="markup_under">Asi o %1$s pod kurzem</string>
+    <string name="markup_same">Zhruba jako kurz</string>
+    <string name="card_cost_use_fee">Použít jako poplatek</string>
+    <string name="card_cost_fee_set">Nastaveno jako poplatek za kartu</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">Podle %1$d platby kartou</item>
+        <item quantity="few">Podle %1$d plateb kartou</item>
+        <item quantity="many">Podle %1$d plateb kartou</item>
+        <item quantity="other">Podle %1$d plateb kartou</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Doplňte, kolik strhla banka, u další %1$d platby kartou a uvidíte, kolik vás karta stojí</item>
+        <item quantity="few">Doplňte, kolik strhla banka, u dalších %1$d plateb kartou a uvidíte, kolik vás karta stojí</item>
+        <item quantity="many">Doplňte, kolik strhla banka, u dalších %1$d plateb kartou a uvidíte, kolik vás karta stojí</item>
+        <item quantity="other">Doplňte, kolik strhla banka, u dalších %1$d plateb kartou a uvidíte, kolik vás karta stojí</item>
+    </plurals>
 </resources>

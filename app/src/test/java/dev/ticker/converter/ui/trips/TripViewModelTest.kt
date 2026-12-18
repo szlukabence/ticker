@@ -22,6 +22,7 @@ import dev.ticker.converter.trips.Trip
 import dev.ticker.converter.trips.TripCsv
 import dev.ticker.converter.trips.TripsRepository
 import dev.ticker.converter.ui.text.UiText
+import dev.ticker.converter.ui.text.markupText
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -61,11 +62,14 @@ class TripViewModelTest {
         BigDecimal(home), actual?.let(::BigDecimal), payment, note, source,
     )
 
-    private suspend fun TestScope.vm(trip: Trip = trip(), favorites: List<String> = listOf("HUF", "EUR", "USD")): TripViewModel {
+    private suspend fun TestScope.vm(
+        trip: Trip = trip(),
+        favorites: List<String> = listOf("HUF", "EUR", "USD"),
+        settings: FakeSettingsRepository = FakeSettingsRepository(Settings(favorites = favorites, initialized = true)),
+    ): TripViewModel {
         store.upsertTrip(trip)
         val rates = RatesRepository(FakeEcb(), FakeFawaz(), InMemorySnapshotStore(Fixtures.snapshot), catalog, clock, main.dispatcher)
         rates.loadCached()
-        val settings = FakeSettingsRepository(Settings(favorites = favorites, initialized = true))
         val vm = TripViewModel(repo, rates, settings, catalog, formatter, "t", clock, zone)
         backgroundScope.launch { vm.state.collect {} }
         testScheduler.runCurrent()
@@ -193,5 +197,72 @@ class TripViewModelTest {
         testScheduler.runCurrent()
         assertTrue(vm.state.value.breakdown.isEmpty())
         assertEquals(0, vm.state.value.uncategorisedCount)
+    }
+
+    // ---- your card ------------------------------------------------------------------------
+
+    private suspend fun charged(vararg bank: String) = bank.forEachIndexed { i, b ->
+        store.upsertEntry(entry("p$i", "2026-11-18T10:00:00Z", "40000.00", actual = b))
+    }
+
+    private fun fees(on: Boolean = false, bps: Int = 200) =
+        FakeSettingsRepository(Settings(favorites = listOf("HUF", "EUR"), initialized = true, feeOn = on, feeBps = bps))
+
+    @Test fun cardCostHiddenWithoutBankAmounts() = runTest {
+        store.upsertEntry(entry("a", "2026-11-18T10:00:00Z", "40000.00"))
+        assertNull(vm().state.value.cardCost)
+    }
+
+    @Test fun cardCostSaysHowManyAreMissing() = runTest {
+        charged("40800")
+        assertEquals(CardCostUi(1, 2, null, FeeAction.NONE), vm().state.value.cardCost)
+    }
+
+    @Test fun cardCostShowsTheFigure() = runTest {
+        charged("40800", "41000", "40960")
+        assertEquals(CardCostUi(3, 0, markupText(230), FeeAction.OFFER), vm().state.value.cardCost)
+    }
+
+    @Test fun useCardFeeSetsFeeAndTurnsItOn() = runTest {
+        charged("40800", "41000", "40960")
+        val settings = fees()
+        val vm = vm(settings = settings)
+        val before = settings.state.value
+        vm.onUseCardFee()
+        testScheduler.runCurrent()
+        assertEquals(before.copy(feeBps = 230, feeOn = true), settings.state.value)
+        assertEquals(FeeAction.SET, vm.state.value.cardCost!!.feeAction)
+    }
+
+    @Test fun sameFeeTurnedOffIsStillOffered() = runTest {
+        charged("40800", "41000", "40960")
+        assertEquals(FeeAction.OFFER, vm(settings = fees(on = false, bps = 230)).state.value.cardCost!!.feeAction)
+    }
+
+    private fun TestScope.actionFor(vm: TripViewModel) = vm.state.value.cardCost!!.feeAction
+
+    @Test fun noFeeOfferUnderTheRate() = runTest {
+        charged("39840", "39840", "39840")
+        val settings = fees()
+        val vm = vm(settings = settings)
+        assertEquals(FeeAction.NONE, actionFor(vm))
+        vm.onUseCardFee()
+        testScheduler.runCurrent()
+        assertEquals(200, settings.state.value.feeBps)
+    }
+
+    @Test fun noFeeOfferOverTheMaximum() = runTest {
+        charged("44200", "44200", "44200")
+        assertEquals(FeeAction.NONE, actionFor(vm()))
+    }
+
+    @Test fun feeOfferedAtTheMaximum() = runTest {
+        charged("44000", "44000", "44000")
+        assertEquals(FeeAction.OFFER, actionFor(vm()))
+    }
+
+    @Test fun feeOfferedAtZero() = runTest {
+        charged("40000", "40000", "40000")
+        assertEquals(FeeAction.OFFER, actionFor(vm()))
     }
 }

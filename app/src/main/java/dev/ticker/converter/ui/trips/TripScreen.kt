@@ -147,6 +147,9 @@ private fun TripScreen(
             if (state.breakdown.isNotEmpty() || state.uncategorisedCount > 0) {
                 item(key = "where") { WhereItWent(state, onSort) }
             }
+            state.cardCost?.let { cost ->
+                item(key = "card") { YourCard(cost, vm::onUseCardFee) }
+            }
             if (state.days.isEmpty()) {
                 item(key = "empty") {
                     Text(stringResource(R.string.trip_empty), Modifier.padding(16.dp), color = TickerColors.Dim, style = MaterialTheme.typography.bodyMedium)
@@ -279,6 +282,39 @@ private fun WhereItWent(state: TripUiState, onSort: () -> Unit) {
                     Text(state.uncategorisedText, style = TextStyle(fontFamily = MonoFamily, fontSize = 14.sp))
                 }
                 NeonPillButton(stringResource(R.string.trip_sort), onSort, Modifier.padding(start = 8.dp), maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun YourCard(cost: CardCostUi, onUseFee: () -> Unit) {
+    Column(Modifier.fillMaxWidth().tile().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(stringResource(R.string.card_cost_label), style = MaterialTheme.typography.labelSmall, color = TickerColors.Dim, letterSpacing = 1.5.sp)
+        val markup = cost.markup
+        if (markup == null) {
+            Text(
+                pluralStringResource(R.plurals.card_cost_missing, cost.missing, cost.missing),
+                style = MaterialTheme.typography.bodyMedium, color = TickerColors.Dim,
+            )
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // The text takes what is left and wraps, so the button is never squeezed out.
+                Column(Modifier.weight(1f)) {
+                    Text(markup.resolve(), style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        pluralStringResource(R.plurals.card_cost_from, cost.count, cost.count),
+                        style = MaterialTheme.typography.labelMedium, color = TickerColors.Dim,
+                    )
+                }
+                when (cost.feeAction) {
+                    FeeAction.OFFER -> NeonPillButton(stringResource(R.string.card_cost_use_fee), onUseFee, Modifier.padding(start = 8.dp), maxLines = 1)
+                    FeeAction.SET -> Text(
+                        stringResource(R.string.card_cost_fee_set), Modifier.padding(start = 8.dp).widthIn(max = 140.dp),
+                        style = MaterialTheme.typography.labelMedium, color = TickerColors.Dim, textAlign = TextAlign.End,
+                    )
+                    FeeAction.NONE -> Unit
+                }
             }
         }
     }

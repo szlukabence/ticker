@@ -290,4 +290,18 @@
     </plurals>
     <string name="sort_done">Klaar</string>
     <string name="entry_category_label">Categorie</string>
+    <string name="card_cost_label">JE KAART</string>
+    <string name="markup_over">Ongeveer %1$s boven de koers</string>
+    <string name="markup_under">Ongeveer %1$s onder de koers</string>
+    <string name="markup_same">Ongeveer gelijk aan de koers</string>
+    <string name="card_cost_use_fee">Als kosten gebruiken</string>
+    <string name="card_cost_fee_set">Ingesteld als kaartkosten</string>
+    <plurals name="card_cost_from">
+        <item quantity="one">Uit %1$d kaartbetaling</item>
+        <item quantity="other">Uit %1$d kaartbetalingen</item>
+    </plurals>
+    <plurals name="card_cost_missing">
+        <item quantity="one">Vul bij nog %1$d kaartbetaling in wat de bank afschreef om te zien wat je kaart kost</item>
+        <item quantity="other">Vul bij nog %1$d kaartbetalingen in wat de bank afschreef om te zien wat je kaart kost</item>
+    </plurals>
 </resources>
