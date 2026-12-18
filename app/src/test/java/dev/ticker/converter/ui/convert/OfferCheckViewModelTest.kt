@@ -52,7 +52,8 @@ class OfferCheckViewModelTest {
     }
 
     private val hufFor100Eur = Converter.convert(BigDecimal(100), "EUR", "HUF", Fixtures.snapshot)!!
-    private fun times(factor: String) = (hufFor100Eur * BigDecimal(factor)).toPlainString()
+    /** As typed: forints have two decimals. */
+    private fun times(factor: String) = (hufFor100Eur * BigDecimal(factor)).setScale(2, java.math.RoundingMode.HALF_UP).toPlainString()
     private fun OfferCheckViewModel.advice() = state.value.verdict as OfferVerdict.Advice
 
     @Test fun offerCurrencyIsTheTripsHome() = runTest {
@@ -117,5 +118,19 @@ class OfferCheckViewModelTest {
         val vm = vm(snapshot = false)
         vm.onOffer("40000")
         assertEquals(OfferVerdict.NoRates, vm.state.value.verdict)
+    }
+
+    /** "1.250" and "20.900" keep their ratio, so only the decimals give the thousands dots away. */
+    @Test fun thousandsDotInBothAmountsIsOdd() = runTest {
+        val vm = vm(price = "1.000")
+        vm.onOffer("%.3f".format(java.util.Locale.ROOT, hufFor100Eur.toDouble() * 1.1 / 100))
+        assertEquals(OfferVerdict.Odd, vm.state.value.verdict)
+        assertEquals("", vm.state.value.savesText)
+    }
+
+    @Test fun decimalsTheCurrencyHasAreFine() = runTest {
+        val vm = vm(price = "100,00")
+        vm.onOffer(times("1.10"))
+        assertEquals(PayIn.LOCAL, vm.advice().pay)
     }
 }

@@ -6,6 +6,7 @@ import dev.ticker.converter.core.math.AmountFormatter
 import dev.ticker.converter.core.math.OfferCheck
 import dev.ticker.converter.core.math.OfferVerdict
 import dev.ticker.converter.core.math.PayIn
+import dev.ticker.converter.core.model.CurrencyKind
 import dev.ticker.converter.data.catalog.CurrencyCatalog
 import dev.ticker.converter.data.local.SettingsRepository
 import dev.ticker.converter.data.repo.RatesRepository
@@ -70,10 +71,23 @@ class OfferCheckViewModel(
 
     private fun change(edit: (OfferCheckState) -> OfferCheckState) = _state.update { judged(edit(it)) }
 
+    /** More digits after the separator than the currency has: most likely a thousands separator. */
+    private fun tooPrecise(text: String, code: String?): Boolean {
+        val currency = code?.let { catalog.get(it) } ?: return false
+        if (currency.kind == CurrencyKind.CRYPTO) return false
+        val typed = text.filterNot { it.isWhitespace() }
+        val at = typed.indexOfLast { it == '.' || it == ',' }
+        return at >= 0 && typed.length - at - 1 > currency.decimals
+    }
+
     private fun judged(s: OfferCheckState): OfferCheckState {
-        val verdict = OfferCheck.evaluate(
+        var verdict = OfferCheck.evaluate(
             parseAmount(s.priceText), s.priceCode, parseAmount(s.offerText), s.offerCode, feeBps, rates.snapshot.value,
         )
+        // Thousands dots in both amounts keep their ratio, so the range check can't see them.
+        if (verdict is OfferVerdict.Advice && (tooPrecise(s.priceText, s.priceCode) || tooPrecise(s.offerText, s.offerCode))) {
+            verdict = OfferVerdict.Odd
+        }
         val saves = (verdict as? OfferVerdict.Advice)?.takeIf { it.pay != PayIn.EITHER }?.saves
         val currency = s.offerCode?.let { catalog.get(it) }
         return s.copy(
