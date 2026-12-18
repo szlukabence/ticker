@@ -75,7 +75,6 @@ class ConvertViewModel(
     /** In-memory mirror of settings so typing never waits for disk; every change is also persisted. */
     private val local = MutableStateFlow<Settings?>(null)
     private val editing = MutableStateFlow(false)
-    private val visible = MutableStateFlow(false)
     private val timer = SavedNoteTimer(viewModelScope)
 
     private data class Extras(val editing: Boolean, val trip: Trip?, val saved: SavedNote?)
@@ -159,7 +158,10 @@ class ConvertViewModel(
         viewModelScope.launch { rates.refreshAll() }
     }
 
-    fun setVisible(v: Boolean) { visible.value = v }
+    /** The fee and payment type are also changed on other screens, so read them again on the way back. */
+    fun setVisible(v: Boolean) {
+        if (v) viewModelScope.launch { reloadShared() }
+    }
 
     /** Saves the active row's amount to the active trip in one tap, then shows the undo line. */
     fun onAddToTrip() {
@@ -190,6 +192,17 @@ class ConvertViewModel(
                 expression = keypadText(h.amount, currency),
             )
         }
+    }
+
+    private suspend fun reloadShared() {
+        local.filterNotNull().first()
+        do {
+            val before = local.value ?: return
+            var latest = before
+            // Updates run in order, so this read comes after every change already queued here.
+            settings.update { stored -> latest = stored; stored }
+            // A change made while reading fails the swap, and the read starts over.
+        } while (!local.compareAndSet(before, before.copy(feeOn = latest.feeOn, feeBps = latest.feeBps, lastPayment = latest.lastPayment)))
     }
 
     /** Applies [f] to the in-memory settings now and persists the same transform. */

@@ -25,6 +25,9 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -408,5 +411,80 @@ class ConvertViewModelTest {
         assertTrue("second Add must keep the line up for a full 4 s", vm.state.value.saved != null)
         testScheduler.advanceTimeBy(1_100); testScheduler.runCurrent()
         assertEquals(null, vm.state.value.saved)
+    }
+
+    // ---- coming back after a change elsewhere ---------------------------------------------
+
+    private fun TestScope.comeBack(vm: ConvertViewModel) {
+        vm.setVisible(false)
+        vm.setVisible(true)
+        testScheduler.advanceUntilIdle()
+    }
+
+    @Test fun comingBackUsesTheLastPayment() = runTest {
+        val s = seeded()
+        val vm = vm(s)
+        startTrip()
+        s.update { it.copy(lastPayment = Payment.CASH) }
+        comeBack(vm)
+        vm.onAddToTrip()
+        testScheduler.advanceUntilIdle()
+        val entry = tripStore.entryMap.value.values.single()
+        assertEquals(Payment.CASH, entry.payment)
+        assertEquals(0, entry.feeBps)
+    }
+
+    @Test fun comingBackUsesTheNewFee() = runTest {
+        val s = seeded()
+        val vm = vm(s)
+        s.update { it.copy(feeOn = true, feeBps = 230) }
+        comeBack(vm)
+        assertTrue(vm.state.value.feeOn)
+        assertEquals(230, vm.state.value.feeBps)
+    }
+
+    @Test fun comingBackKeepsWhatWasTyped() = runTest {
+        val s = seeded(active = "USD", expr = "")
+        val vm = vm(s)
+        vm.onKey(Key.Digit('4')); vm.onKey(Key.Digit('2'))
+        testScheduler.advanceUntilIdle()
+        s.update { it.copy(expression = "7", activeCode = "EUR") }
+        comeBack(vm)
+        assertEquals("USD", vm.state.value.activeCode)
+        assertEquals("42", vm.row("USD").amount)
+    }
+
+    /** Updates wait for the gate and run first in, first out, like DataStore's queue. */
+    private class HeldSettings(private val inner: FakeSettingsRepository) : dev.ticker.converter.data.local.SettingsRepository {
+        val gate = Mutex()
+        override val settings get() = inner.settings
+        override suspend fun update(transform: (Settings) -> Settings) = gate.withLock { inner.update(transform) }
+    }
+
+    @Test fun comingBackNeverUndoesANewerChange() = runTest {
+        val stored = seeded(expr = "")
+        val s = HeldSettings(stored)
+        val store = InMemorySnapshotStore(Fixtures.snapshot)
+        val rates = RatesRepository(FakeEcb(), FakeFawaz(), store, catalog, MutableClock(Fixtures.T0), main.dispatcher)
+        rates.loadCached()
+        val vm = ConvertViewModel(rates, s, catalog, formatter, handoff, '.', tripRepo, clock)
+        backgroundScope.launch { vm.state.collect {} }
+        testScheduler.advanceUntilIdle()
+
+        s.gate.lock()
+        vm.setVisible(true)
+        testScheduler.advanceUntilIdle()
+        vm.onSetFee(210)
+        vm.onSetFee(220)
+        testScheduler.advanceUntilIdle()
+        val seen = mutableListOf<Int>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.state.collect { seen += it.feeBps } }
+        vm.onKey(Key.Digit('7'))
+        s.gate.unlock()
+        testScheduler.advanceUntilIdle()
+
+        assertEquals(listOf(220), seen.distinct())
+        assertEquals("7", vm.row("EUR").amount)
+        assertEquals(220, stored.state.value.feeBps)
     }
 }
