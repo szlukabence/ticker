@@ -297,8 +297,8 @@
     <string name="card_cost_use_fee">Als kosten gebruiken</string>
     <string name="card_cost_fee_set">Ingesteld als kaartkosten</string>
     <plurals name="card_cost_from">
-        <item quantity="one">Uit %1$d kaartbetaling</item>
-        <item quantity="other">Uit %1$d kaartbetalingen</item>
+        <item quantity="one">Op basis van %1$d kaartbetaling</item>
+        <item quantity="other">Op basis van %1$d kaartbetalingen</item>
     </plurals>
     <plurals name="card_cost_missing">
         <item quantity="one">Vul bij nog %1$d kaartbetaling in wat de bank afschreef om te zien wat je kaart kost</item>

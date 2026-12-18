@@ -294,7 +294,7 @@
     <string name="markup_over">Kurun yaklaşık %1$s üzerinde</string>
     <string name="markup_under">Kurun yaklaşık %1$s altında</string>
     <string name="markup_same">Kurla hemen hemen aynı</string>
-    <string name="card_cost_use_fee">Komisyonum yap</string>
+    <string name="card_cost_use_fee">Komisyonum olarak kullan</string>
     <string name="card_cost_fee_set">Kart komisyonu olarak ayarlandı</string>
     <plurals name="card_cost_from">
         <item quantity="one">%1$d kart ödemesine göre</item>

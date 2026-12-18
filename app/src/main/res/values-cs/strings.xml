@@ -307,7 +307,7 @@
     <string name="card_cost_label">VAŠE KARTA</string>
     <string name="markup_over">Asi o %1$s nad kurzem</string>
     <string name="markup_under">Asi o %1$s pod kurzem</string>
-    <string name="markup_same">Zhruba jako kurz</string>
+    <string name="markup_same">Zhruba stejně jako kurz</string>
     <string name="card_cost_use_fee">Použít jako poplatek</string>
     <string name="card_cost_fee_set">Nastaveno jako poplatek za kartu</string>
     <plurals name="card_cost_from">

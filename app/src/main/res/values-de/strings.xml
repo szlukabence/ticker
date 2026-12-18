@@ -297,12 +297,12 @@
     <string name="card_cost_use_fee">Als Gebühr nutzen</string>
     <string name="card_cost_fee_set">Als Kartengebühr gesetzt</string>
     <plurals name="card_cost_from">
-        <item quantity="one">Aus %1$d Kartenzahlung</item>
-        <item quantity="other">Aus %1$d Kartenzahlungen</item>
+        <item quantity="one">Basierend auf %1$d Kartenzahlung</item>
+        <item quantity="other">Basierend auf %1$d Kartenzahlungen</item>
     </plurals>
     <plurals name="card_cost_missing">
-        <item quantity="one">Gib bei noch %1$d Kartenzahlung ein, was die Bank belastet hat, um zu sehen, was deine Karte kostet</item>
-        <item quantity="other">Gib bei noch %1$d Kartenzahlungen ein, was die Bank belastet hat, um zu sehen, was deine Karte kostet</item>
+        <item quantity="one">Gib bei %1$d weiterer Kartenzahlung ein, was die Bank abgebucht hat, um zu sehen, was deine Karte kostet</item>
+        <item quantity="other">Gib bei %1$d weiteren Kartenzahlungen ein, was die Bank abgebucht hat, um zu sehen, was deine Karte kostet</item>
     </plurals>
     <string name="check_open">Angebot des Terminals prüfen</string>
     <string name="check_title">ANGEBOT PRÜFEN</string>
@@ -311,7 +311,7 @@
     <string name="check_pick">Währung</string>
     <string name="check_pay">Zahle in %1$s</string>
     <string name="check_saves">Spart etwa %1$s</string>
-    <string name="check_either">Etwa gleich, egal wie</string>
+    <string name="check_either">Macht kaum einen Unterschied</string>
     <string name="check_odd">Prüfe die Beträge</string>
     <string name="check_no_pair">Kein Kurs für dieses Paar</string>
     <string name="check_terminal">Terminal</string>

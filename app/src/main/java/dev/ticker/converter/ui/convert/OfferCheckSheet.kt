@@ -27,11 +27,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -64,14 +67,16 @@ fun OfferCheckSheet(vm: OfferCheckViewModel, catalog: CurrencyCatalog, feeBps: I
     ) {
         val priceFocus = remember { FocusRequester() }
         val offerFocus = remember { FocusRequester() }
-        LaunchedEffect(Unit) { (if (vm.state.value.priceText.isEmpty()) priceFocus else offerFocus).requestFocus() }
+        // Saved, so rebuilding the screen puts the cursor back in the field it was in.
+        var focused by rememberSaveable { mutableStateOf(if (vm.state.value.priceText.isEmpty()) Side.PRICE else Side.OFFER) }
+        LaunchedEffect(Unit) { (if (focused == Side.PRICE) priceFocus else offerFocus).requestFocus() }
         Column(
             Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(stringResource(R.string.check_title), style = MaterialTheme.typography.labelSmall, color = TickerColors.Dim, letterSpacing = 1.5.sp)
-            AmountRow(state.priceText, vm::onPrice, stringResource(R.string.check_price), state.priceCode, priceFocus) { picking = Side.PRICE }
-            AmountRow(state.offerText, vm::onOffer, stringResource(R.string.check_offer), state.offerCode, offerFocus) { picking = Side.OFFER }
+            AmountRow(state.priceText, vm::onPrice, stringResource(R.string.check_price), state.priceCode, priceFocus, { focused = Side.PRICE }) { picking = Side.PRICE }
+            AmountRow(state.offerText, vm::onOffer, stringResource(R.string.check_offer), state.offerCode, offerFocus, { focused = Side.OFFER }) { picking = Side.OFFER }
             Verdict(state, feeBps, onSetFee)
             Text(stringResource(R.string.check_note), style = MaterialTheme.typography.bodySmall, color = TickerColors.Dim)
         }
@@ -90,10 +95,14 @@ fun OfferCheckSheet(vm: OfferCheckViewModel, catalog: CurrencyCatalog, feeBps: I
 }
 
 @Composable
-private fun AmountRow(value: String, onChange: (String) -> Unit, label: String, code: String?, focus: FocusRequester, onPick: () -> Unit) {
+private fun AmountRow(
+    value: String, onChange: (String) -> Unit, label: String, code: String?, focus: FocusRequester, onFocus: () -> Unit, onPick: () -> Unit,
+) {
+    // The field holds its own text and cursor, and saves both: a String field puts the cursor at the start when rebuilt.
+    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         OutlinedTextField(
-            value = value, onValueChange = onChange, singleLine = true,
+            value = field, onValueChange = { field = it; onChange(it.text) }, singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             label = { Text(label, color = TickerColors.Dim) },
             textStyle = MaterialTheme.typography.bodyMedium,
@@ -101,7 +110,7 @@ private fun AmountRow(value: String, onChange: (String) -> Unit, label: String, 
                 focusedBorderColor = TickerColors.Accent.copy(alpha = 0.7f), unfocusedBorderColor = Neon.TileBorder,
                 cursorColor = TickerColors.Accent, focusedContainerColor = Neon.Tile, unfocusedContainerColor = Neon.Tile,
             ),
-            modifier = Modifier.weight(1f).focusRequester(focus),
+            modifier = Modifier.weight(1f).focusRequester(focus).onFocusChanged { if (it.isFocused) onFocus() },
         )
         NeonPillButton(code ?: stringResource(R.string.check_pick), onPick, Modifier.padding(start = 8.dp), maxLines = 1)
     }

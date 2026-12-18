@@ -304,9 +304,9 @@
     <string name="card_cost_use_fee">Usa come commissione</string>
     <string name="card_cost_fee_set">È la tua commissione carta</string>
     <plurals name="card_cost_from">
-        <item quantity="one">Da %1$d pagamento con carta</item>
-        <item quantity="many">Da %1$d pagamenti con carta</item>
-        <item quantity="other">Da %1$d pagamenti con carta</item>
+        <item quantity="one">In base a %1$d pagamento con carta</item>
+        <item quantity="many">In base a %1$d pagamenti con carta</item>
+        <item quantity="other">In base a %1$d pagamenti con carta</item>
     </plurals>
     <plurals name="card_cost_missing">
         <item quantity="one">Aggiungi l’addebito della banca a %1$d altro pagamento con carta per vedere quanto costa la tua carta</item>

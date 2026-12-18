@@ -309,7 +309,7 @@
     <string name="markup_under">Około %1$s poniżej kursu</string>
     <string name="markup_same">Mniej więcej po kursie</string>
     <string name="card_cost_use_fee">Ustaw jako prowizję</string>
-    <string name="card_cost_fee_set">Ustawiona jako prowizja karty</string>
+    <string name="card_cost_fee_set">Ustawiono jako prowizję karty</string>
     <plurals name="card_cost_from">
         <item quantity="one">Na podstawie %1$d płatności kartą</item>
         <item quantity="few">Na podstawie %1$d płatności kartą</item>

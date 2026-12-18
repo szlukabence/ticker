@@ -7,6 +7,7 @@ import dev.ticker.converter.core.math.Fee
 import dev.ticker.converter.core.math.OfferVerdict
 import dev.ticker.converter.core.math.PayIn
 import dev.ticker.converter.core.model.Settings
+import dev.ticker.converter.data.local.SettingsRepository
 import dev.ticker.converter.data.repo.RatesRepository
 import dev.ticker.converter.fakes.FakeEcb
 import dev.ticker.converter.fakes.FakeFawaz
@@ -17,6 +18,9 @@ import dev.ticker.converter.fakes.MutableClock
 import dev.ticker.converter.fakes.testCatalog
 import dev.ticker.converter.fixtures.Fixtures
 import dev.ticker.converter.trips.TripsRepository
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -131,6 +135,39 @@ class OfferCheckViewModelTest {
     @Test fun decimalsTheCurrencyHasAreFine() = runTest {
         val vm = vm(price = "100,00")
         vm.onOffer(times("1.10"))
+        assertEquals(PayIn.LOCAL, vm.advice().pay)
+    }
+
+    @Test fun stopsListeningOnceTheSheetIsGone() = runTest {
+        val s = settings()
+        val rates = RatesRepository(FakeEcb(), FakeFawaz(), InMemorySnapshotStore(Fixtures.snapshot), catalog, MutableClock(Fixtures.T0), main.dispatcher)
+        rates.loadCached()
+        val vm = OfferCheckViewModel(rates, s, tripRepo, catalog, formatter, CheckStart("100", "EUR"))
+        val sheet = launch { vm.state.collect {} }
+        testScheduler.advanceUntilIdle()
+        sheet.cancel()
+        testScheduler.advanceTimeBy(5_001)
+        testScheduler.runCurrent()
+        assertEquals(0, s.state.subscriptionCount.value)
+    }
+
+    @Test fun noAdviceBeforeTheSavedFeeIsKnown() = runTest {
+        val stored = settings()
+        val gate = CompletableDeferred<Unit>()
+        val slow = object : SettingsRepository by stored {
+            override val settings = flow { gate.await(); emitAll(stored.settings) }
+        }
+        val rates = RatesRepository(FakeEcb(), FakeFawaz(), InMemorySnapshotStore(Fixtures.snapshot), catalog, MutableClock(Fixtures.T0), main.dispatcher)
+        rates.loadCached()
+        val vm = OfferCheckViewModel(rates, slow, tripRepo, catalog, formatter, CheckStart("100", "EUR"))
+        backgroundScope.launch { vm.state.collect {} }
+        vm.onOfferCode("HUF")
+        vm.onOffer(times("1.10"))
+        testScheduler.advanceUntilIdle()
+        assertEquals(times("1.10"), vm.state.value.offerText)
+        assertEquals(OfferVerdict.Incomplete, vm.state.value.verdict)
+        gate.complete(Unit)
+        testScheduler.advanceUntilIdle()
         assertEquals(PayIn.LOCAL, vm.advice().pay)
     }
 }

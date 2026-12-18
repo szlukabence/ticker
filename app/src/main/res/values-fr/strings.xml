@@ -301,7 +301,7 @@
     <string name="markup_over">Environ %1$s au-dessus du taux</string>
     <string name="markup_under">Environ %1$s en dessous du taux</string>
     <string name="markup_same">À peu près au taux</string>
-    <string name="card_cost_use_fee">Définir mes frais</string>
+    <string name="card_cost_use_fee">Utiliser comme frais</string>
     <string name="card_cost_fee_set">Défini comme frais de carte</string>
     <plurals name="card_cost_from">
         <item quantity="one">D’après %1$d paiement par carte</item>
