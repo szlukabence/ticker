@@ -6,6 +6,7 @@ Ticker es un conversor de monedas gratuito, sin anuncios, sin cuenta y sin rastr
 <li>Más de 300 monedas fiat y criptomonedas.</li>
 <li>Tipos actualizados cada vez que abres la app, y los últimos tipos siguen disponibles sin conexión.</li>
 <li>Comisión de tarjeta opcional, para ver aproximadamente lo que te cobrará tu banco.</li>
+<li>Comprueba la oferta de un datáfono: mira si conviene pagar en la moneda local o en la tuya.</li>
 </ul>
 
 <b>Gráficos</b>
@@ -26,6 +27,7 @@ Ticker es un conversor de monedas gratuito, sin anuncios, sin cuenta y sin rastr
 <li>Ve el total en tu moneda local, la media diaria y lo que queda de un presupuesto opcional.</li>
 <li>Clasifica los gastos por categoría con un toque cada uno y mira en qué se fue el dinero.</li>
 <li>Corrige una entrada con lo que tu banco cobró de verdad.</li>
+<li>Mira cuánto te costó de verdad la tarjeta sobre el tipo de referencia.</li>
 <li>Exporta un viaje como CSV, y haz copia de seguridad o restaura todos los viajes en un archivo. Todo se queda en tu teléfono.</li>
 </ul>
 

@@ -6,6 +6,7 @@ Ticker reklamsız, hesapsız ve izlemesiz, ücretsiz bir döviz çeviricidir.
 <li>300’den fazla para birimi ve kripto para.</li>
 <li>Uygulamayı her açtığınızda güncel kurlar; son kurlar çevrimdışı da kullanılabilir.</li>
 <li>İsteğe bağlı kart komisyonu ile bankanızın yaklaşık ne çekeceğini görün.</li>
+<li>POS teklifini kontrol edin: yerel para biriminde mi kendi para biriminizde mi ödemeniz gerektiğini görün.</li>
 </ul>
 
 <b>Grafikler</b>
@@ -26,6 +27,7 @@ Ticker reklamsız, hesapsız ve izlemesiz, ücretsiz bir döviz çeviricidir.
 <li>Toplamı kendi para biriminizde, günlük ortalamayı ve isteğe bağlı bütçeden kalanı görün.</li>
 <li>Harcamaları tek dokunuşla kategorilere ayırın ve paranın nereye gittiğini görün.</li>
 <li>Bir kaydı bankanızın gerçekten çektiği tutarla düzeltin.</li>
+<li>Kartınızın referans kurun üzerinde gerçekte ne kadara mal olduğunu görün.</li>
 <li>Geziyi CSV olarak dışa aktarın, tüm gezileri dosyaya yedekleyin veya geri yükleyin. Her şey telefonunuzda kalır.</li>
 </ul>
 

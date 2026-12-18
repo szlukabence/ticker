@@ -6,6 +6,7 @@ Ticker è un convertitore di valute gratuito, senza pubblicità, senza account e
 <li>Oltre 300 valute fiat e criptovalute.</li>
 <li>Cambi aggiornati ogni volta che apri l'app, e gli ultimi cambi restano disponibili offline.</li>
 <li>Commissione della carta facoltativa, per vedere più o meno quanto ti addebiterà la banca.</li>
+<li>Controlla l’offerta di un POS: scopri se pagare nella valuta locale o nella tua.</li>
 </ul>
 
 <b>Grafici</b>
@@ -26,6 +27,7 @@ Ticker è un convertitore di valute gratuito, senza pubblicità, senza account e
 <li>Vedi il totale nella tua valuta di casa, la media giornaliera e quanto resta di un budget facoltativo.</li>
 <li>Ordina le spese per categoria con un tocco ciascuna e scopri dove sono andati i soldi.</li>
 <li>Correggi una voce con quanto ha addebitato davvero la tua banca.</li>
+<li>Scopri quanto ti è costata davvero la carta rispetto al cambio di riferimento.</li>
 <li>Esporta un viaggio in CSV, e fai il backup o il ripristino di tutti i viaggi in un file. Tutto resta sul tuo telefono.</li>
 </ul>
 

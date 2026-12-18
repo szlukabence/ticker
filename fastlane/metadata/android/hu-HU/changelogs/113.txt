@@ -1,0 +1,1 @@
+Új: fizetés előtt ellenőrizheted a kártyaterminál ajánlatát, és láthatod, mennyibe került valójában a kártyád egy úton.

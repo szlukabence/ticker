@@ -6,6 +6,7 @@ Ticker je bezplatný převodník měn bez reklam, bez účtu a bez sledování.
 <li>Přes 300 měn a kryptoměn.</li>
 <li>Čerstvé kurzy při každém otevření aplikace; poslední kurzy zůstávají dostupné i offline.</li>
 <li>Volitelný poplatek za kartu, abyste přibližně viděli, kolik strhne banka.</li>
+<li>Zkontrolujte nabídku platebního terminálu: zjistěte, zda platit v místní měně, nebo ve své.</li>
 </ul>
 
 <b>Grafy</b>
@@ -26,6 +27,7 @@ Ticker je bezplatný převodník měn bez reklam, bez účtu a bez sledování.
 <li>Uvidíte součet v domácí měně, denní průměr a zbytek z volitelného rozpočtu.</li>
 <li>Třiďte výdaje do kategorií jedním klepnutím a podívejte se, kam peníze šly.</li>
 <li>Opravte záznam podle toho, kolik banka skutečně strhla.</li>
+<li>Podívejte se, kolik vás karta opravdu stála nad referenční kurz.</li>
 <li>Exportujte cestu jako CSV a zálohujte či obnovte všechny cesty ze souboru. Vše zůstává v telefonu.</li>
 </ul>
 

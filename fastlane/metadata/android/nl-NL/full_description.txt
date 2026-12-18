@@ -6,6 +6,7 @@ Ticker is een gratis valutaomrekener zonder advertenties, zonder account en zond
 <li>Meer dan 300 valuta en cryptomunten.</li>
 <li>Verse koersen telkens als je de app opent; de laatste koersen blijven offline beschikbaar.</li>
 <li>Optionele kaartkosten, zodat je ongeveer ziet wat je bank rekent.</li>
+<li>Controleer het aanbod van een betaalautomaat: zie of je beter in de lokale valuta of in je eigen valuta betaalt.</li>
 </ul>
 
 <b>Grafieken</b>
@@ -26,6 +27,7 @@ Ticker is een gratis valutaomrekener zonder advertenties, zonder account en zond
 <li>Zie het totaal in je eigen valuta, het daggemiddelde en wat er over is van een optioneel budget.</li>
 <li>Sorteer uitgaven in categorieën met één tik per stuk en zie waar het geld heen ging.</li>
 <li>Corrigeer een post met wat je bank werkelijk afschreef.</li>
+<li>Zie wat je kaart echt kostte boven de referentiekoers.</li>
 <li>Exporteer een reis als CSV, en maak of herstel een back-up van alle reizen. Alles blijft op je telefoon.</li>
 </ul>
 

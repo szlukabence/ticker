@@ -6,6 +6,7 @@ Ticker est un convertisseur de devises gratuit, sans publicité, sans compte et 
 <li>Plus de 300 devises et cryptomonnaies.</li>
 <li>Des taux frais à chaque ouverture de l'application, et les derniers taux restent disponibles hors ligne.</li>
 <li>Frais de carte en option, pour voir à peu près ce que votre banque facturera.</li>
+<li>Vérifiez l’offre d’un terminal de paiement : voyez s’il faut payer dans la devise locale ou dans la vôtre.</li>
 </ul>
 
 <b>Graphiques</b>
@@ -26,6 +27,7 @@ Ticker est un convertisseur de devises gratuit, sans publicité, sans compte et 
 <li>Voyez le total dans votre devise de référence, la moyenne par jour et ce qui reste d'un budget facultatif.</li>
 <li>Triez les dépenses par catégorie, un toucher à la fois, et voyez où est passé l’argent.</li>
 <li>Corrigez une entrée avec ce que votre banque a réellement débité.</li>
+<li>Voyez ce que votre carte a vraiment coûté par rapport au taux de référence.</li>
 <li>Exportez un voyage en CSV, et sauvegardez ou restaurez tous les voyages dans un fichier. Tout reste sur votre téléphone.</li>
 </ul>
 

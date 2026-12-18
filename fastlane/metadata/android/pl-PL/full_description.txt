@@ -6,6 +6,7 @@ Ticker to darmowy przelicznik walut bez reklam, bez konta i bez śledzenia.
 <li>Ponad 300 walut i kryptowalut.</li>
 <li>Świeże kursy przy każdym otwarciu aplikacji, a ostatnie są dostępne offline.</li>
 <li>Opcjonalna prowizja karty, aby zobaczyć w przybliżeniu, ile pobierze bank.</li>
+<li>Sprawdź ofertę terminala płatniczego: zobacz, czy płacić w lokalnej walucie, czy we własnej.</li>
 </ul>
 
 <b>Wykresy</b>
@@ -26,6 +27,7 @@ Ticker to darmowy przelicznik walut bez reklam, bez konta i bez śledzenia.
 <li>Zobacz sumę w swojej walucie, średnią dzienną i to, co zostało z opcjonalnego budżetu.</li>
 <li>Sortuj wydatki do kategorii jednym dotknięciem i zobacz, na co poszły pieniądze.</li>
 <li>Popraw wpis o kwotę faktycznie pobraną przez bank.</li>
+<li>Zobacz, ile naprawdę kosztowała karta w porównaniu z kursem referencyjnym.</li>
 <li>Eksportuj podróż do CSV, twórz i przywracaj kopię wszystkich podróży. Wszystko zostaje w telefonie.</li>
 </ul>
 

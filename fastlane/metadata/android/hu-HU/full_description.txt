@@ -6,6 +6,7 @@ A Ticker ingyenes valutaátváltó, reklámok, fiók és követés nélkül.
 <li>Több mint 300 hagyományos pénznem és kriptovaluta.</li>
 <li>Friss árfolyamok minden megnyitáskor, az utolsó árfolyamok pedig offline is elérhetők.</li>
 <li>Opcionális kártyadíj, hogy nagyjából lásd, mennyit számol fel a bankod.</li>
+<li>Ellenőrizd a kártyaterminál ajánlatát: lásd, hogy a helyi vagy a saját pénznemedben érdemes-e fizetni.</li>
 </ul>
 
 <b>Grafikonok</b>
@@ -26,6 +27,7 @@ A Ticker ingyenes valutaátváltó, reklámok, fiók és követés nélkül.
 <li>Lásd a végösszeget a saját pénznemedben, a napi átlagot és az opcionális keretből megmaradt összeget.</li>
 <li>Sorold kategóriákba a költéseket egy gyors, koppintásos körben, és lásd, mire ment el a pénz.</li>
 <li>Javítsd a tételt azzal, amennyit a bank ténylegesen terhelt.</li>
+<li>Lásd, mennyibe került valójában a kártyád a referencia-árfolyamhoz képest.</li>
 <li>Exportáld az utazást CSV-ként, az összes utazást pedig fájlként mentheted és állíthatod vissza. Minden a telefonodon marad.</li>
 </ul>
 

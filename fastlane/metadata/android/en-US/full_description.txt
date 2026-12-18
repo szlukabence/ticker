@@ -6,6 +6,7 @@ Ticker is a free currency converter with no ads, no account and no tracking.
 <li>Over 300 fiat currencies and cryptocurrencies.</li>
 <li>Fresh rates every time you open the app, and the last rates stay available offline.</li>
 <li>Optional card fee, so you see roughly what your bank will charge.</li>
+<li>Check a card terminal's offer: see whether to pay in the local currency or your own.</li>
 </ul>
 
 <b>Charts</b>
@@ -26,6 +27,7 @@ Ticker is a free currency converter with no ads, no account and no tracking.
 <li>See the total in your home currency, the daily average and what is left of an optional budget.</li>
 <li>Sort spending into categories with a quick one-tap run, and see where the money went.</li>
 <li>Correct an entry with what your bank actually charged.</li>
+<li>See what your card really cost over the reference rate.</li>
 <li>Export a trip as CSV, and back up or restore all trips as a file. Everything stays on your phone.</li>
 </ul>
 

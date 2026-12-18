@@ -6,6 +6,7 @@ Ticker ist ein kostenloser Währungsrechner ohne Werbung, ohne Konto und ohne Tr
 <li>Über 300 Fiat- und Kryptowährungen.</li>
 <li>Frische Kurse bei jedem Öffnen der App, und die letzten Kurse bleiben offline verfügbar.</li>
 <li>Optionale Kartengebühr, damit du ungefähr siehst, was deine Bank berechnet.</li>
+<li>Prüfe das Angebot eines Kartenterminals: sieh, ob du in der Landeswährung oder in deiner eigenen zahlen solltest.</li>
 </ul>
 
 <b>Charts</b>
@@ -26,6 +27,7 @@ Ticker ist ein kostenloser Währungsrechner ohne Werbung, ohne Konto und ohne Tr
 <li>Sieh die Summe in deiner Heimatwährung, den Tagesdurchschnitt und den Rest eines optionalen Budgets.</li>
 <li>Sortiere Ausgaben in einem schnellen Durchgang in Kategorien und sieh, wofür das Geld draufging.</li>
 <li>Korrigiere einen Eintrag mit dem Betrag, den deine Bank tatsächlich belastet hat.</li>
+<li>Sieh, was deine Karte über dem Referenzkurs wirklich gekostet hat.</li>
 <li>Exportiere eine Reise als CSV und sichere oder stelle alle Reisen als Datei wieder her. Alles bleibt auf deinem Handy.</li>
 </ul>
 

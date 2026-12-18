@@ -1,0 +1,1 @@
+New: check a card terminal's offer before you pay, and see what your card really cost on a trip.
